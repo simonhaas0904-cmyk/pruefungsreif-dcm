@@ -55,23 +55,30 @@ function onExternalChange(){
 /* Service Worker nur in der ausgelieferten Website (dist/site), nicht in der Entwicklung und nicht per file:// */
 function registerOffline(){
   if(!IS_BUILD || !('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+  /* Neuer Service Worker hat übernommen → prüfen, ob diese offene Seite älter ist. Gleich anmelden, nicht erst bei „load“:
+     der Browser prüft den Service Worker schon beim Seitenaufruf, der Wechsel kann vor „load“ passieren. */
+  navigator.serviceWorker.addEventListener('controllerchange',()=>checkStaleBuild());
   window.addEventListener('load',()=>{
     navigator.serviceWorker.register('sw.js').then(reg=>{
+      checkStaleBuild();
       /* Installierte App bleibt auf dem iPad oft tagelang offen: beim Zurückholen nach einer neuen Fassung sehen */
-      document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') reg.update().catch(()=>{}); });
+      document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ reg.update().catch(()=>{}); checkStaleBuild(); } });
     }).catch(()=>{});
-    /* Neuer Service Worker hat übernommen → prüfen, ob diese offene Seite älter ist als die neue Fassung */
-    navigator.serviceWorker.addEventListener('controllerchange',()=>checkStaleBuild());
   });
 }
-/* Go-Live G4: stiller Update-Hinweis. Der Service Worker nennt seinen Cache nach dem Build-Hash (= BUILD_ID der Seite).
-   Gibt es nach einem Wechsel nur noch einen Cache mit anderer Kennung, läuft hier eine ältere Fassung.
+/* Go-Live G4: stiller Update-Hinweis. Der veröffentlichte Service Worker trägt den Build-Hash im Cache-Namen
+   (= BUILD_ID der neuesten Seite). Weicht er von der BUILD_ID dieser offenen Seite ab, läuft hier eine ältere Fassung –
+   z. B. weil der Browser die Seite noch aus seinem Cache geholt hat. sw.js ist klein und wird ohne Cache geholt;
+   offline passiert nichts. (Bis 2.7.0 wurden nur die Cache-Namen verglichen – das verpasste den Fall, dass der neue
+   Service Worker schon vor „load“ übernommen hatte.)
    Kein Zwangs-Neuladen: Sitzungen werden über core/session.js gerettet, der Nutzer entscheidet selbst. */
+let staleChecked=0;
 function checkStaleBuild(){
-  if(!window.caches) return;
-  caches.keys().then(keys=>{
-    const ours=keys.filter(k=>k.startsWith('pruefungsreif-'));
-    if(ours.length && !ours.includes('pruefungsreif-'+BUILD_ID)) showUpdateBar();
+  if(document.getElementById('updateBar') || Date.now()-staleChecked<5000) return;
+  staleChecked=Date.now();
+  fetch('sw.js',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
+    const m=/pruefungsreif-([0-9a-f]{6,})/.exec(t);
+    if(m && m[1]!==BUILD_ID) showUpdateBar();
   }).catch(()=>{});
 }
 function showUpdateBar(){

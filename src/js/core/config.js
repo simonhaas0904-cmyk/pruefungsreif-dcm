@@ -1,6 +1,6 @@
 'use strict';
 /* ================= KONFIGURATION ================= */
-const APP_VERSION = '2.7.0';
+const APP_VERSION = '2.7.1';
 const CONTENT_STAND = '30.11.2026';
 /* true nur im ausgelieferten Build (scripts/build.mjs) – schaltet Service Worker und Offline-Modus ein */
 const IS_BUILD = false;

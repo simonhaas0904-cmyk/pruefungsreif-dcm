@@ -19,7 +19,8 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req)
+    /* no-cache: beim Browser-Cache nachfragen (304 ist billig), sonst liefert er bis zu 10 Min. eine alte Seite */
+    e.respondWith(fetch(req.url, {cache:'no-cache', credentials:'same-origin'})
       .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./', copy)); return res; })
       .catch(() => caches.match('./')));
     return;

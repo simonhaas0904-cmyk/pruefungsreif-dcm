@@ -1,6 +1,6 @@
 {
   "name": "pruefungsreif-dcm",
-  "version": "2.7.0",
+  "version": "2.7.1",
   "private": true,
   "description": "Trainer für die mündliche Prüfung im Studiengang Digital Commerce Management (DHBW Mannheim).",
   "type": "module",
