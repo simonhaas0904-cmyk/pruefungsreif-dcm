@@ -14,7 +14,7 @@ const SESSION_MAX_AGE = 3*864e5;   /* ältere Sitzungen werden verworfen */
 function sessionSnapshot(){
   const out={};
   if(Practice.queue.length && Practice.idx < Practice.queue.length){
-    out.practice={queue:Practice.queue, idx:Practice.idx, results:Practice.results, retried:[...Practice.retried], cfg:Practice.cfg, chunk:!!Practice.chunk, chunkSkip:Practice.chunkSkip||[], ts:Date.now()};
+    out.practice={queue:Practice.queue, idx:Practice.idx, results:Practice.results, retried:[...Practice.retried], cfg:Practice.cfg, chunk:!!Practice.chunk, chunkSkip:Practice.chunkSkip||[], group:!!Practice.group, ts:Date.now()};
   }
   if(Exam.active()){
     const r=Exam.run;
@@ -54,7 +54,7 @@ function restoreSession(){
       Practice.queue=p.queue; Practice.idx=p.idx; Practice.results=Array.isArray(p.results)?p.results.filter(r=>r && BY_ID[r.id] && [1,2,3,4].includes(r.g) && (r.miss==null || Array.isArray(r.miss))):[];
       Practice.retried=new Set(Array.isArray(p.retried)?p.retried.filter(id=>BY_ID[id]):[]);
       /* Mini-Runde (Ideen-Team 2): Status und schon geübte Begriffe für „Noch 5“ */
-      Practice.chunk=p.chunk===true; Practice.chunkSkip=Array.isArray(p.chunkSkip)?p.chunkSkip.filter(id=>typeof id==='string' && BY_ID[id]):[];
+      Practice.chunk=p.chunk===true; Practice.group=p.group===true; Practice.chunkSkip=Array.isArray(p.chunkSkip)?p.chunkSkip.filter(id=>typeof id==='string' && BY_ID[id]):[];
       if(p.cfg && typeof p.cfg==='object'){ const c=p.cfg; if(['smart','classics','weak','cat'].includes(c.src)) Practice.cfg.src=c.src; if(c.len==='goal' || [MINI_ROUND,10,20,40].includes(c.len)) Practice.cfg.len=c.len; if(CATS[c.cat]) Practice.cfg.cat=c.cat; Practice.cfg.feynman=!!c.feynman; if(typeof c.deep==='boolean') Practice.cfg.deep=c.deep; Practice.cfg.noRate=!!c.noRate; }
     }
     const e=snap.exam;
@@ -69,6 +69,8 @@ function restoreSession(){
       const mode = e.mode==='exam' ? 'exam' : 'time';
       Exam.run=Object.assign({}, e, {mode, cap: mode==='exam'?EXAM_CAP:null, limit: mode==='exam'?EXAM_MIN*60:e.limit, used:new Set(e.used), done:false, warned:e.warned||{}, pausedAt:Number.isFinite(e.pausedAt)?e.pausedAt:e.ts});
       delete Exam.run.ts;
+      /* U4: feste Begriffsfolge einer Lerngruppen-Runde */
+      if(Array.isArray(Exam.run.fixed)) Exam.run.fixed=Exam.run.fixed.filter(id=>typeof id==='string' && BY_ID[id]); else { delete Exam.run.fixed; delete Exam.run.group; }
       if(drawNext) Exam.run.step = Exam.nextQuestion();
     }
   }catch(err){ Practice.queue=[]; Practice.idx=0; Exam.run=null; }

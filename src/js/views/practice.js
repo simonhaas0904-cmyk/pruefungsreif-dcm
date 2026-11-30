@@ -108,6 +108,8 @@ const Practice = {
           <div id="pSum" aria-live="polite">${this.summaryHTML()}</div>
           <button class="btn primary cta block" type="button" id="pStart">Los geht’s</button>
           <p class="muted kbd-hint">Tastatur: <kbd>Leertaste</kbd> aufdecken · <kbd>1</kbd>–<kbd>4</kbd> bewerten</p>
+          <div class="grp-actions"><button class="link" type="button" id="pGroup">${ico('share')}Mit Lerngruppe teilen</button>
+            <button class="link" type="button" id="pGroupOpen">Runde einer Lerngruppe öffnen</button></div>
         </aside>
       </div>`;
     const upd=()=>{ const s=$('#pSum',v); if(s) s.innerHTML=this.summaryHTML(); };
@@ -117,6 +119,13 @@ const Practice = {
     $('#pFeyn',v).addEventListener('change',e=>{ this.cfg.feynman=e.target.checked; upd(); });
     $('#pDeep',v).addEventListener('change',e=>{ this.cfg.deep=e.target.checked; upd(); });
     $('#pStart',v).addEventListener('click',()=>this.start());
+    /* U4: dieselbe Runde für die Lerngruppe – die Warteschlange wird hier festgelegt und geteilt */
+    $('#pGroup',v).addEventListener('click',()=>{
+      const ids=this.buildQueue(this.cfg.src, this.cfg.cat||CAT_ORDER[0], this.cfg.len).slice(0,GROUP_MAX);
+      if(!ids.length){ toast('Für diese Auswahl gibt es gerade keine Begriffe'); return; }
+      openGroupShare({m:'u', opt:(this.cfg.feynman?'f':'')+(this.cfg.deep?'d':'')||'0', ids, onStart:()=>this.start(ids.slice(),{group:true})});
+    });
+    $('#pGroupOpen',v).addEventListener('click',openGroupPaste);
   },
   /* Zusammenfassung „Deine Runde“: Anzahl (wie die echte Warteschlange), grobe Dauer (~45 s je Begriff), gewählte Optionen */
   summaryHTML(){
@@ -160,7 +169,7 @@ const Practice = {
   start(ids, opts={}){
     if(this.cfg.len==='goal' && this.cfg.src!=='smart') this.cfg.len=20;
     const replaced = this.queue.length && this.idx < this.queue.length && this.results.length;
-    this.flushSwipe(); this.cfg.noRate=!!opts.noRate;
+    this.flushSwipe(); this.cfg.noRate=!!opts.noRate; this.group=!!opts.group;
     if(!opts.more) this.chunkSkip=[];
     this.chunk = !ids && !opts.noRate && this.cfg.len===MINI_ROUND;
     this.queue = ids || this.buildQueue(this.cfg.src, this.cfg.cat, this.cfg.len, this.chunkSkip);
@@ -400,6 +409,7 @@ const Practice = {
     const ent=Object.entries(last).slice(0,8), deepRes=res.filter(r=>r.deep!=null), side=ent.length || wrong.length;
     /* Mini-Runde: „Noch 5?“ – nur wenn es noch etwas gibt; schon Geübtes kommt in den nächsten 5 nicht wieder */
     const chunk=this.chunk; this.chunk=false;
+    const group=this.group; this.group=false;
     if(chunk) this.chunkSkip=[...new Set(this.chunkSkip.concat(ids))];
     /* „Empfohlen“: „Noch 5“ nur innerhalb des Tagesziels – danach ist für heute Schluss (Tagesziel bleibt gleich) */
     const gPlan = chunk && this.cfg.src==='smart' ? dailyPlan() : null, goalLeft = gPlan ? gPlan.total : 0;
@@ -448,6 +458,7 @@ const Practice = {
           ${ent.length?`<section class="wcard" aria-labelledby="missLbl"><div class="wcard-head"><h2 id="missLbl">Diese Kernpunkte fehlten</h2></div><ul class="miss-list">${ent.map(([id,m])=>`<li><b>${termHTML(BY_ID[id])}</b><span>${m.map(i=>esc(BY_ID[id].kp[i]||'')).filter(Boolean).join(' · ')}</span></li>`).join('')}</ul></section>`:''}
           ${wrong.length?`<section class="wcard" aria-labelledby="wrongLbl"><div class="wcard-head"><h2 id="wrongLbl">Noch einmal anschauen</h2><span class="fine">${wrong.length} ${wrong.length===1?'Begriff':'Begriffe'}</span></div><ul class="mini-list">${wrong.map(id=>`<li><button type="button" class="link" data-id="${id}">${termHTML(BY_ID[id])}</button></li>`).join('')}</ul></section>`:''}
         </div>`:''}
+        ${group?`<div class="c-12">${groupTalkHTML(ids.filter(id=>firstTry[id]<=2).sort((a,b)=>firstTry[a]-firstTry[b]))}</div>`:''}
       </div>`;
     v.querySelectorAll('.link[data-id]').forEach(b=>b.addEventListener('click',()=>go('lernen',{focusId:b.dataset.id, focus:false})));
     if(wrong.length) $('#pRetry',v).addEventListener('click',()=>this.start(shuffle(wrong)));

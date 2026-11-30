@@ -36,10 +36,17 @@ function onExternalChange(){
   updateStorageBanner();
   $('#brandBtn').addEventListener('click',()=>go('start'));
   $('#settingsBtn').addEventListener('click',openSettings);
-  const fromHash = location.hash.slice(1);
+  /* Lerngruppen-Link (U4): #runde=… – go() ersetzt den Hash danach durch den Bereich */
+  const grp = takeGroupHash();
+  const fromHash = grp===null ? location.hash.slice(1) : '';
   go(VIEWS.some(v=>v.id===fromHash) ? fromHash : 'start', {focus:false});
-  window.addEventListener('hashchange',()=>{ const id=location.hash.slice(1); if(current && id!==current.id && VIEWS.some(v=>v.id===id)) go(id); });
-  if(!S.settings.onboarded && !Object.keys(S.cards).length) setTimeout(()=>openOnboarding(0),250);
+  window.addEventListener('hashchange',()=>{
+    const g=takeGroupHash();
+    if(g!==null){ try{ history.replaceState(null,'','#'+(current?current.id:'start')); }catch(e){} if(g) openGroupRound(g); return; }
+    const id=location.hash.slice(1); if(current && id!==current.id && VIEWS.some(v=>v.id===id)) go(id);
+  });
+  if(grp) setTimeout(()=>openGroupRound(grp),250);
+  else if(!S.settings.onboarded && !Object.keys(S.cards).length) setTimeout(()=>openOnboarding(0),250);
   registerOffline();
   requestPersistence();
 })();

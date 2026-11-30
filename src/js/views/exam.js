@@ -97,6 +97,8 @@ const Exam = {
             <dl class="ex-facts" id="exSum">${this.sumHTML()}</dl>
             <button class="btn primary cta block" type="button" id="exStart">${ico('exam')}Simulation starten</button>
             <p class="muted kbd-hint">Tastatur: <kbd>1</kbd> nicht gewusst · <kbd>2</kbd> gewusst · <kbd>Enter</kbd> nächster Begriff · <kbd>P</kbd> Pause</p>
+            <div class="grp-actions"><button class="link" type="button" id="exGroup">${ico('share')}Mit Lerngruppe teilen</button>
+              <button class="link" type="button" id="exGroupOpen">Runde einer Lerngruppe öffnen</button></div>
           </div>
           <button class="wcard ex-guide" type="button" id="exGuide"><span class="ex-guide-ico" aria-hidden="true">${ico('bulb')}</span><span>So läuft die Prüfung ab – und was du sagst, wenn du etwas nicht weißt</span></button>
           ${last?`<div class="wcard ex-last"><span class="eyebrow">Letzte Simulation</span>
@@ -118,6 +120,14 @@ const Exam = {
     $('#exExaminer',v).addEventListener('change',e=>{ this.cfg.examiner=e.target.checked; sum(); });
     $('#exScaffold',v).addEventListener('change',e=>{ this.cfg.scaffold=e.target.checked; sum(); });
     $('#exStart',v).addEventListener('click',()=>this.start());
+    /* U4: feste Begriffsfolge für die Lerngruppe (ohne Gesprächsfluss, damit alle dieselbe Reihenfolge haben) */
+    $('#exGroup',v).addEventListener('click',()=>{
+      const c=this.cfg, ids=this.groupIds();
+      openGroupShare({m:'p', opt:c.mode==='time'?'t'+c.min:'e', ids,
+        note: c.focus==='weak' ? 'Schwachstellen sind persönlich – geteilt wird deshalb eine Runde quer durch alle Gebiete, Kernthemen häufiger.' : 'Der Gesprächsfluss ist in Gruppenrunden aus, damit alle dieselbe Reihenfolge bekommen.',
+        onStart:()=>this.startGroup(ids, {mode:c.mode, min:c.min, examiner:c.examiner})});
+    });
+    $('#exGroupOpen',v).addEventListener('click',openGroupPaste);
     $('#exGuide',v).addEventListener('click',()=>openExamGuide());
   },
   /* Zusammenfassung „Deine Simulation“ (rechte Spalte der Einrichtung) */
@@ -153,6 +163,7 @@ const Exam = {
      Nur nach einem gewussten Begriff, mit FLOW_P Wahrscheinlichkeit, nur innerhalb der gewählten Auswahl. */
   draw(){
     const r=this.run, used=r.used;
+    if(Array.isArray(r.fixed)) return [r.fixed.find(id=>!used.has(id))||null, null];
     let pool=r.pool.filter(([id])=>!used.has(id));
     const prev=r.items[r.items.length-1];
     if(r.flow!==false && prev && prev.g===3 && REL[prev.id] && Math.random()<FLOW_P){
@@ -167,10 +178,27 @@ const Exam = {
     for(const [id,wt] of pool){ x-=wt; if(x<=0) return [id,null]; }
     return [pool[pool.length-1][0],null];
   },
-  start(){
-    const timed=this.cfg.mode==='time';
-    this.run = { mode:timed?'time':'exam', cap:timed?null:EXAM_CAP, start:Date.now(), limit:(timed?this.cfg.min:EXAM_MIN)*60, paused:0, pausedAt:null, pool:this.pool(), used:new Set(), items:[], step:null, done:false, warned:{}, flow:this.cfg.flow, examiner:this.cfg.examiner,
-      scaffold:this.cfg.scaffold, bizN:0, bait:this.cfg.intro ? profileBait() : [] };
+  /* Begriffsfolge für eine Lerngruppen-Runde: gewichtete Ziehung wie in draw(), ohne Wiederholung und ohne zweimal dasselbe Gebiet hintereinander.
+     Länge: Prüfung = EXAM_CAP, Auf Zeit großzügig (ca. 40 s je Begriff + Reserve) */
+  groupIds(){
+    const c=this.cfg, n = c.mode==='time' ? Math.ceil(c.min*60/40)+5 : EXAM_CAP;
+    const keep=c.focus; if(keep==='weak') c.focus='real'; let pool=this.pool(); c.focus=keep;
+    const out=[]; let lastCat=null;
+    while(out.length<n && pool.length){
+      const alt=pool.filter(([id])=>BY_ID[id].c!==lastCat), from=alt.length?alt:pool;
+      let x=Math.random()*from.reduce((a,[,w])=>a+w,0), pick=from[from.length-1][0];
+      for(const [id,w] of from){ x-=w; if(x<=0){ pick=id; break; } }
+      out.push(pick); lastCat=BY_ID[pick].c; pool=pool.filter(([id])=>id!==pick);
+    }
+    return out;
+  },
+  startGroup(ids, o){ this.start({fixed:ids, mode:o.mode, min:o.min, examiner:o.examiner}); },
+  /* o.fixed: feste Begriffsfolge (Lerngruppe, U4) – ohne Gesprächsfluss und ohne Köder aus dem eigenen Einstieg */
+  start(o={}){
+    const fixed=Array.isArray(o.fixed) && o.fixed.length ? o.fixed.filter(id=>BY_ID[id]) : null;
+    const timed=(o.mode||this.cfg.mode)==='time', min=o.min||this.cfg.min;
+    this.run = { mode:timed?'time':'exam', cap:timed?null:EXAM_CAP, start:Date.now(), limit:(timed?min:EXAM_MIN)*60, paused:0, pausedAt:null, pool:fixed?fixed.map(id=>[id,1]):this.pool(), used:new Set(), items:[], step:null, done:false, warned:{}, flow:fixed?false:this.cfg.flow, examiner:o.examiner!=null?!!o.examiner:this.cfg.examiner,
+      scaffold:this.cfg.scaffold, bizN:0, bait:this.cfg.intro && !fixed ? profileBait() : [], ...(fixed?{fixed, group:true}:{}) };
     this.run.step = this.cfg.intro ? {kind:'intro', i:0, t0:Date.now()} : this.nextQuestion();
     this.startTick(); this.lock(true);
     this.drawStep(); window.scrollTo(0,0);
@@ -430,7 +458,9 @@ const Exam = {
         const ptTitle = `Antwort auf den Begriff: ${durLabel(s0)}${x.secs>s0+1?` · mit Nachfragen: ${durLabel(x.secs)}`:''}`;
         return `<li><span class="pg ${g[2]}">${g[1]}</span><span class="pq">${via}${x.fu?`<em>Nachfrage:</em> ${esc(x.fu)}`:termHTML(t)}</span><span class="pt" title="${esc(ptTitle)}"><span class="sr-only">Sprechdauer </span>${fmt(s0)}${pace?`<span class="ex-pace" data-pace="${pace}">${pace}</span>`:''}</span>${fu?`<ul class="pfu">${fu}</ul>`:''}</li>`; }).join('')}</ol></section>`
         :`<div class="c-12 row">${actions}</div>`}
+      ${r.group?`<div class="c-12">${groupTalkHTML([...new Set(items.filter(x=>x.g<3).sort((a,b)=>a.g-b.g).map(x=>x.id))])}</div>`:''}
       </div>`;
+    v.querySelectorAll('.grp-talk .link[data-id]').forEach(b=>b.addEventListener('click',()=>go('lernen',{focusId:b.dataset.id, focus:false})));
     if(toPractice.length) $('#exPractice',v).addEventListener('click',()=>{ go('ueben'); Practice.start(shuffle(toPractice)); });
     $('#exAgain',v).addEventListener('click',()=>{ this.run=null; this.drawSetup(); });
     $('#title-pruefung',v).focus();

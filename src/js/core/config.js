@@ -1,12 +1,14 @@
 'use strict';
 /* ================= KONFIGURATION ================= */
-const APP_VERSION = '2.3.0';
+const APP_VERSION = '2.4.0';
 const CONTENT_STAND = '30.11.2026';
 /* true nur im ausgelieferten Build (scripts/build.mjs) – schaltet Service Worker und Offline-Modus ein */
 const IS_BUILD = false;
 /* Build-Kennung (setzt scripts/build.mjs, = Cache-Version des Service Workers) – für den Update-Hinweis */
 const BUILD_ID = 'dev';
 /* Herkunft (Entscheidung Nutzer 30.11.2026): inoffiziell, anonym, einmalige Weitergabe – keine Pflege, kein Kontakt */
+/* Feste Adresse der veröffentlichten App (G1) – nie ändern, der Lernstand hängt an ihr. Für QR-Code (U5) und Lerngruppen-Links (U4). */
+const APP_URL = 'https://simonhaas0904-cmyk.github.io/pruefungsreif-dcm/';
 const KERN_QUELLE = 'ausgewählt vom Jahrgang 2023 (Abschluss 2026) anhand echter Prüfungsprotokolle';
 const HERKUNFT = 'Inoffizielle Lernhilfe, weitergegeben vom DCM-Jahrgang 2023 (Abschluss 2026) an den Jahrgang 2024 (Abschluss 2027). Nutzung freiwillig, keine Gewähr.';
 const CATS = {

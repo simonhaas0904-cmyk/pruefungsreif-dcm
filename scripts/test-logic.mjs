@@ -12,7 +12,7 @@ const read = p => readFileSync(join(ROOT, p), 'utf8');
 /* Reihenfolge wie in index.html; DOM-Module werden nur so weit geladen, wie die Logik sie braucht */
 const html = read('index.html');
 const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1])
-  .filter(p => p.startsWith('src/content/') || /core\/(config|store|learning|utils)\.js$|views\/(practice|exam|progress)\.js$|ui\/(glossary|import-export|profile|exam-day)\.js$/.test(p));
+  .filter(p => p.startsWith('src/content/') || /core\/(config|store|learning|utils)\.js$|views\/(practice|exam|progress)\.js$|ui\/(glossary|import-export|profile|exam-day|group|qr)\.js$/.test(p));
 
 const mem = new Map();
 const noop = () => {};
@@ -218,6 +218,31 @@ ok(!coreNoKp.length, `alle Kernthemen haben Kernpunkte (fehlen: ${coreNoKp.map(t
   ok(C('parseBackup')('\uFEFF' + p.code + '\n').n === 2, 'alte .txt-Sicherung (nur Code) wird gelesen');
   let err = ''; try { C('parseBackup')('{"foo":1}'); } catch (e) { err = e.message; } ok(/kein Lernstand/.test(err), 'fremde JSON-Datei wird abgelehnt');
   err = ''; try { C('parseBackup')('hallo'); } catch (e) { err = e.message; } ok(/keine Prüfungsreif-Sicherung/.test(err), 'beliebige Textdatei wird abgelehnt'); }
+
+/* U4 Lerngruppen-Link: Kartencodes eindeutig, Link → dieselben Begriffe in derselben Reihenfolge */
+{ const C = n => vm.runInContext(n, ctx); const code = C('cardCode'), parse = C('parseGroup'), link = C('groupLink'), url = C('APP_URL');
+  const codes = new Set(A.TERMS.map(t => code(t.id)));
+  ok(codes.size === A.TERMS.length && [...codes].every(c => /^[0-9a-z]{5}$/.test(c)), 'Lerngruppe: jede Karte hat einen eindeutigen 5-stelligen Code');
+  const ids = A.TERMS.slice(3, 13).map(t => t.id).reverse();
+  const l = link({ m: 'u', opt: 'fd', ids }); const g = parse(l);
+  ok(l.startsWith(url + '#runde=1.u.fd.') && g && g.m === 'u' && g.feynman && g.deep && JSON.stringify(g.ids) === JSON.stringify(ids) && g.skipped === 0, 'Lerngruppe: Link (Üben) ergibt dieselben Begriffe in derselben Reihenfolge');
+  const gp = parse(link({ m: 'p', opt: 't20', ids: ids.slice(0, 5) }));
+  ok(gp && gp.m === 'p' && gp.mode === 'time' && gp.min === 20 && gp.ids.length === 5, 'Lerngruppe: Link (Prüfung auf Zeit) mit Dauer');
+  const gs = parse(l.replace('#runde=1.u.fd.', '#runde=1.u.fd.zzzzz-'));
+  ok(gs && gs.ids.length === 10 && gs.skipped === 1, 'Lerngruppe: unbekannte Karten werden übersprungen');
+  ok(parse(url + '#runde=1.x.0.abcde') === null && parse('hallo') === null && parse(url + '#runde=1.u.0.') === null, 'Lerngruppe: ungültige Links werden abgelehnt');
+  ok(parse('  ' + l + '  \n').ids.length === 10, 'Lerngruppe: eingefügter Link mit Leerzeichen wird gelesen');
+  /* Prüfung: feste Folge wird genau so gezogen */
+  const E = A.Exam || C('Exam'); E.run = { pool: ids.map(id => [id, 1]), used: new Set(), items: [], fixed: ids, flow: false };
+  const got = []; for (let i = 0; i < 12; i++) { const [id] = E.draw(); if (!id) break; got.push(id); E.run.used.add(id); E.run.items.push({ id, g: 3 }); }
+  ok(JSON.stringify(got) === JSON.stringify(ids), 'Lerngruppe: Prüfung zieht die geteilte Folge in derselben Reihenfolge'); E.run = null;
+  const gi = E.groupIds(); ok(gi.length === C('EXAM_CAP') && new Set(gi).size === gi.length, 'Lerngruppe: Prüfungsrunde zum Teilen hat EXAM_CAP verschiedene Begriffe'); }
+
+/* U5 QR-Code: Größe passend zur Version, Finder-Muster an den drei Ecken (Lesbarkeit mit macOS-QR-Leser geprüft) */
+{ const C = n => vm.runInContext(n, ctx); const m = C('qrMatrix')(C('APP_URL')); const n = m.length;
+  const finder = (r, c) => [0, 6].every(i => m[r + i][c] && m[r][c + i] && m[r + 6][c + i] && m[r + i][c + 6]) && m[r + 3][c + 3] && !m[r + 1][c + 1];
+  ok(n === 33 && finder(0, 0) && finder(0, n - 7) && finder(n - 7, 0), 'QR: App-Adresse ergibt Version 4 mit drei Finder-Mustern');
+  let err = ''; try { C('qrMatrix')('x'.repeat(200)); } catch (e) { err = e.message; } ok(/zu lang/.test(err), 'QR: zu langer Text wird abgelehnt'); }
 
 console.log(`${passes} Tests bestanden${fails ? ` · ${fails} fehlgeschlagen` : ''}`);
 process.exit(fails ? 1 : 0);

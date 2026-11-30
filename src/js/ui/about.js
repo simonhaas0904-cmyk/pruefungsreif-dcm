@@ -36,6 +36,9 @@ function openAbout(){
     <section class="panel about-sec" aria-labelledby="abPrivacy"><h3 id="abPrivacy">Datenschutz</h3>
       <p>Dein Lernstand bleibt auf diesem Gerät im Speicher deines Browsers. Es gibt keine Konten, kein Tracking, keine Cookies und keinen Server, an den die App Daten schickt.</p>
       <p class="fine">Die Website wird über GitHub Pages ausgeliefert. Dabei verarbeitet GitHub technisch notwendige Zugriffsdaten wie die IP-Adresse (<a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>). Links zu Quellen führen auf fremde Websites.</p></section>
+    <section class="panel about-sec" aria-labelledby="abShare"><h3 id="abShare">App weitergeben</h3>
+      <p>Für den nächsten Jahrgang oder den Kurs-Chat: QR-Code und Link zur App, auch als Plakat zum Drucken.</p>
+      <div class="row mt-2"><button class="btn" type="button" id="abShareBtn">${ico('share')}QR-Code und Link</button></div></section>
     <details class="panel acc"><summary>${CHEV}<h3>Quellen zur aktuellen Lage</h3></summary><div class="acc-b">
       <ul class="about-list">${SOURCES.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div></details>
     <details class="panel acc"><summary>${CHEV}<h3>Lizenzen</h3></summary><div class="acc-b">
@@ -43,6 +46,7 @@ function openAbout(){
     <details class="panel acc"><summary>${CHEV}<h3>Tastaturkürzel</h3></summary><div class="acc-b">
       <ul class="about-list"><li><kbd>Leertaste</kbd> oder <kbd>Enter</kbd> Antwort aufdecken (Üben)</li><li><kbd>1</kbd>–<kbd>4</kbd> Bewerten beim Üben</li><li><kbd>1</kbd> nicht gewusst · <kbd>2</kbd> gewusst · <kbd>Enter</kbd> nächster Begriff (Prüfung)</li><li><kbd>P</kbd> Prüfung pausieren</li><li><kbd>Esc</kbd> Dialog schließen</li><li>Pfeiltasten in Auswahllisten</li></ul></div></details>
   </div>`);
+  $('#abShareBtn',body).addEventListener('click',openShareApp);
   openSheet('Über diese App', body, {size:'m', cls:'dlg-about'});
 }
 SETTINGS_EXT.push(()=>{
