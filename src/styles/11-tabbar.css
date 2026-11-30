@@ -1,0 +1,13 @@
+/* ---------- Navigationseinträge in der Seitenleiste ----------
+   (Klassen .tabbar/.tab aus historischen Gründen; Rahmen und Breakpoints in 59-web-shell.css)
+   Standard: Symbol neben Beschriftung. Schmale Leiste (iPad hochkant): Symbol über Beschriftung. */
+.tabbar-inner{display:flex;flex-direction:column;gap:2px}
+.tab{width:100%;border:none;background:none;border-radius:var(--r-s);min-height:44px;padding:0 var(--s3);display:flex;align-items:center;gap:var(--s3);
+  font-size:var(--fs-body);font-weight:var(--fw-semi);color:var(--side-label-2);text-align:left;min-width:0;
+  transition:color var(--t-fast) var(--ease), background var(--t-fast) var(--ease)}
+.tab:hover{background:var(--side-hover);color:var(--side-label)}
+.tab svg{width:20px;height:20px}
+.tab[aria-current="page"]{color:var(--side-label);background:var(--side-active)}   /* Neon-Strich: 59-web-shell.css */
+.tab[aria-current="page"] svg{stroke-width:2.4}
+.tab .tab-ico{position:relative;display:flex;flex:none}
+.tab .tab-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

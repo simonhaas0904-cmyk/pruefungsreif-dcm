@@ -1,0 +1,137 @@
+/* ==========================================================================
+   PRÜFUNGSREIF · DESIGN SYSTEM
+   Zielgeräte: nur iPad (hoch und quer) und Laptop – kein Handy (unter 560 px erscheint ein Hinweis).
+   Layout: Web-App-Rahmen mit Seitenleiste und mittigem Inhalt (59-web-shell.css, docs/WEB-LAYOUT.md),
+   Flächen statt Rahmen, eine laute Sache pro Screen, Dialoge mittig.
+   ========================================================================== */
+:root{
+  /* Farbe – Palette „Petrol & Neon“: drei Pflichtfarben, alles andere ist davon abgeleitet.
+       #092742 Petrolblau · #FBFBFA Geisterweiß · #D2F000 Neon Birnengrün (nur Leitsystem)
+     Petrol-Stufen = gleicher Farbton (OKLCH 249°), nur die Helligkeit ändert sich. Petrol-Türkis (OKLCH 184°) =
+     Mitte zwischen Petrol und Neon und steht für richtig, sicher, Fortschritt. Neon nie als Text/Linie auf Hell (1,25 : 1).
+     „Nicht gewusst“ ist neutral. Rot nur für Löschen/Zurücksetzen und abgelaufene Zeit. Kontraste: docs/design-team/01-farbsystem.md */
+  --bg:#FBFBFA;                /* Geisterweiß */
+  --surface:#FFFFFF;           /* Karten, eine Stufe heller als der Grund, getragen von Schatten/Trennlinie */
+  --surface-2:#ECEEEF;         /* 6 % Petrol in Geisterweiß: Tracks, sekundäre Buttons, „Nicht gewusst“ */
+  --surface-press:#DEE2E4;     /* 12 % Petrol */
+  --elevated:#FFFFFF;
+  --label:#092742;             /* Petrol als Text (14,7 : 1) */
+  --label-2:#465C70;           /* 75 % Petrol – 6,7 : 1 auf Grund, 5,3 : 1 auf --surface-press */
+  --label-3:#AEB7BF;           /* nur dekorativ, nie für Text */
+  --sep:rgba(9,39,66,.10);
+  --primary:#092742;
+  --on-primary:#FBFBFA;
+  --pos:#006D63;               /* Petrol-Türkis als Fläche (Geisterweiß darauf 6,0 : 1) */
+  --on-pos:#FBFBFA;
+  --pos-text:#005B52;          /* Türkis als Text – 6,5 : 1 auch auf --pos-soft */
+  --pos-soft:rgba(0,109,99,.12);
+  --lern:#4D9C92;              /* „lernend“ – mittleres Türkis, 3,2 : 1 (nur Grafik, immer mit Ring-Form) */
+  --ice:#D2F000;               /* historischer Name: Neon für Nachfrage/Ringe – nie als Text auf Hell */
+  --on-ice:#092742;
+  --neg:#C8102E;
+  --on-neg:#FBFBFA;
+  --neg-soft:rgba(200,16,46,.08);
+  --scrim:rgba(9,39,66,.45);
+  --focus:#092742;             /* Fokusring Petrol (14,7 : 1) */
+  --bar-bg:rgba(251,251,250,.92);
+  --glow:radial-gradient(ellipse 90% 50% at 50% 0%, rgba(0,109,99,.07), rgba(0,109,99,0) 70%);
+  --shadow-card:0 0 0 1px var(--line),0 1px 2px rgba(9,39,66,.04),0 12px 32px -8px rgba(9,39,66,.10);
+  --track:#E8EAEB;             /* 8 % Petrol: Balken-Track in weißen Karten */
+  --hint:#092742;              /* empfohlene Bewertung (gestrichelt) */
+  --seg-on:#FFFFFF;
+
+  /* Neon-Leitsystem – genau eine Neon-Fläche pro Screen */
+  --accent-neon:#D2F000;
+  --on-neon:#092742;           /* 11,7 : 1 */
+  --neon-soft:rgba(210,240,0,.35);
+  --neon-line:#D2F000;         /* im Hellen nur auf Petrol-Flächen (Seitenleiste) */
+  --neon-edge:#092742;         /* Kontur um Neonflächen auf hellem Grund */
+  --neon-glow:0 8px 20px -10px rgba(9,39,66,.45);
+
+  /* Seitenleiste: Petrol-Band */
+  --side-bg:#092742;
+  --side-label:#FBFBFA;
+  --side-label-2:#B2BBC3;      /* 7,8 : 1 */
+  --side-hover:rgba(251,251,250,.07);
+  --side-active:rgba(251,251,250,.10);
+  --side-sep:rgba(251,251,250,.12);
+
+  /* Petrol-Leiter & Flächen (docs/design-team/03-visual.md) */
+  --petrol-950:#03172D; --petrol-900:#071D31; --petrol-800:#092742; --petrol-700:#0F3A5E;
+  --petrol-600:#17507D; --petrol-300:#A9BDCC; --petrol-100:#DCE5EC; --petrol-50:#EEF3F6;
+  --ghost:#FBFBFA; --neon:#D2F000;
+  --line:rgba(9,39,66,.07);    /* Haarlinie um Karten */
+  --shadow-hover:0 0 0 1px rgba(9,39,66,.10),0 2px 4px rgba(9,39,66,.05),0 20px 44px -10px rgba(9,39,66,.16);
+  --shadow-hero:0 24px 48px -16px rgba(7,29,49,.45),0 2px 6px rgba(7,29,49,.20);
+  --grad-side:radial-gradient(120% 50% at 0% 0%, rgba(23,80,125,.55), rgba(23,80,125,0) 60%),linear-gradient(180deg,#092742 0%,#071D31 100%);
+  --grad-hero:radial-gradient(60% 80% at 100% 0%, rgba(210,240,0,.10), rgba(210,240,0,0) 55%),radial-gradient(90% 120% at 0% 0%, rgba(23,80,125,.70), rgba(23,80,125,0) 60%),linear-gradient(135deg,#0F3A5E 0%,#092742 45%,#071D31 100%);
+  --grad-mist:linear-gradient(160deg,#EEF3F6 0%,#FFFFFF 70%);
+  --hero-line:inset 0 1px 0 rgba(251,251,250,.10),inset 0 0 0 1px rgba(251,251,250,.06);
+  --on-hero:#FBFBFA; --on-hero-2:#A9BDCC;
+
+  /* Typografie – in rem, damit die Schriftgröße des Browsers wirkt (16px Basis) */
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;   /* siehe 02-fonts.css */
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --fs-caption:.75rem;   /* Labels, Eyebrows */
+  --fs-foot:.8125rem;      /* Hilfstexte */
+  --fs-body:.9375rem;      /* Fließtext klein */
+  --fs-callout:1.0625rem;   /* Standard-Text iOS */
+  --fs-title3:1.375rem;
+  --fs-title2:1.75rem;
+  --fs-large:2.125rem;     /* Large Title */
+  --fs-hero:3.5rem;      /* Kennzahl */
+  --fw-reg:400; --fw-semi:600; --fw-bold:700;
+  --lh-tight:1.1; --lh-body:1.5;
+
+  /* Abstand & Form */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+  --r-s:10px; --r-m:16px; --r-l:24px; --r-xl:28px;   /* Video: Karte 25 px, Button 16 px */
+  --tap:44px;
+  --gutter:var(--s5); /* Seitenrand des Inhalts */
+
+  /* Bewegung */
+  --ease:cubic-bezier(.16,1,.3,1);   /* OUT_EXPO aus dem Video */
+  --t-fast:150ms; --t-med:200ms; --t-slow:250ms;
+
+  /* Gebietsfarben bewusst neutral: Farbe ist für richtig/falsch reserviert */
+  --c-strategie:var(--label-2);--c-marketing:var(--label-2);--c-digital:var(--label-2);--c-finanzierung:var(--label-2);
+  --c-rechnungswesen:var(--label-2);--c-personal:var(--label-2);--c-projekt:var(--label-2);--c-logistik:var(--label-2);
+  --c-vwl:var(--label-2);--c-recht:var(--label-2);--c-aktuell:var(--label-2);
+  /* Aliase für Inline-Stile */
+  --accent:var(--primary); --card:var(--surface); --text:var(--label); --text-2:var(--label-2);
+}
+/* Dunkel: Systemeinstellung, manuelle Wahl oder Fokus-Modus der Prüfung (data-focus, immer dunkel).
+   Der Grund ist tiefes Petrol (#03172D), Petrol selbst ist die Kartenfläche, Text ist Geisterweiß (17,4 : 1).
+   Das Türkis wird hell (Petrol-Text darauf). Neon leuchtet als Fokus, Hinweis und Hero-Aktion. */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#03172D;--surface:#092742;--surface-2:#15324D;--surface-press:#223F5B;--elevated:#15324D;
+    --label:#FBFBFA;--label-2:#B7C0C6;--label-3:#324A62;--sep:rgba(251,251,250,.10);
+    --primary:#FBFBFA;--on-primary:#092742;
+    --pos:#63CCBE;--on-pos:#092742;--pos-text:#71D9CB;--pos-soft:rgba(99,204,190,.14);--lern:#46968B;--ice:#D2F000;--on-ice:#092742;
+    --neg:#F87171;--on-neg:#092742;--neg-soft:rgba(248,113,113,.10);
+    --scrim:rgba(1,10,20,.66);--focus:#D2F000;--bar-bg:rgba(3,23,45,.9);
+    --glow:radial-gradient(ellipse 90% 60% at 50% 35%, rgba(99,204,190,.10), rgba(99,204,190,0) 70%),radial-gradient(ellipse 60% 40% at 85% 0%, rgba(210,240,0,.05), rgba(210,240,0,0) 70%);
+    --shadow-card:0 0 0 1px var(--line);--track:#03172D;--hint:#D2F000;--seg-on:#32506D;
+    --accent-neon:#D2F000;--on-neon:#092742;--neon-soft:rgba(210,240,0,.14);--neon-line:#D2F000;--neon-edge:transparent;
+    --neon-glow:0 0 0 1px rgba(210,240,0,.35),0 0 18px rgba(210,240,0,.22);
+    --side-bg:#020F22;--side-label:#FBFBFA;--side-label-2:#B2BBC3;--side-hover:rgba(251,251,250,.06);--side-active:rgba(251,251,250,.08);--side-sep:rgba(251,251,250,.10);
+    --line:rgba(251,251,250,.07);--shadow-hover:0 0 0 1px rgba(169,189,204,.16),0 22px 48px -12px rgba(0,0,0,.6);--shadow-hero:0 24px 60px -16px rgba(0,0,0,.7);--grad-side:linear-gradient(180deg,#041a30 0%,#020F22 100%);--grad-hero:radial-gradient(60% 80% at 100% 0%, rgba(210,240,0,.08), rgba(210,240,0,0) 55%),linear-gradient(135deg,#17507D 0%,#0F3A5E 40%,#092742 100%);--grad-mist:linear-gradient(160deg,#0F2B44 0%,#092742 70%);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"],:root[data-focus="dark"]{
+  --bg:#03172D;--surface:#092742;--surface-2:#15324D;--surface-press:#223F5B;--elevated:#15324D;
+  --label:#FBFBFA;--label-2:#B7C0C6;--label-3:#324A62;--sep:rgba(251,251,250,.10);
+  --primary:#FBFBFA;--on-primary:#092742;
+  --pos:#63CCBE;--on-pos:#092742;--pos-text:#71D9CB;--pos-soft:rgba(99,204,190,.14);--lern:#46968B;--ice:#D2F000;--on-ice:#092742;
+  --neg:#F87171;--on-neg:#092742;--neg-soft:rgba(248,113,113,.10);
+  --scrim:rgba(1,10,20,.66);--focus:#D2F000;--bar-bg:rgba(3,23,45,.9);
+  --glow:radial-gradient(ellipse 90% 60% at 50% 35%, rgba(99,204,190,.10), rgba(99,204,190,0) 70%),radial-gradient(ellipse 60% 40% at 85% 0%, rgba(210,240,0,.05), rgba(210,240,0,0) 70%);
+  --shadow-card:0 0 0 1px var(--line);--track:#03172D;--hint:#D2F000;--seg-on:#32506D;
+  --accent-neon:#D2F000;--on-neon:#092742;--neon-soft:rgba(210,240,0,.14);--neon-line:#D2F000;--neon-edge:transparent;
+  --neon-glow:0 0 0 1px rgba(210,240,0,.35),0 0 18px rgba(210,240,0,.22);
+  --side-bg:#020F22;--side-label:#FBFBFA;--side-label-2:#B2BBC3;--side-hover:rgba(251,251,250,.06);--side-active:rgba(251,251,250,.08);--side-sep:rgba(251,251,250,.10);
+  --line:rgba(251,251,250,.07);--shadow-hover:0 0 0 1px rgba(169,189,204,.16),0 22px 48px -12px rgba(0,0,0,.6);--shadow-hero:0 24px 60px -16px rgba(0,0,0,.7);--grad-side:linear-gradient(180deg,#041a30 0%,#020F22 100%);--grad-hero:radial-gradient(60% 80% at 100% 0%, rgba(210,240,0,.08), rgba(210,240,0,0) 55%),linear-gradient(135deg,#17507D 0%,#0F3A5E 40%,#092742 100%);--grad-mist:linear-gradient(160deg,#0F2B44 0%,#092742 70%);
+  color-scheme:dark;
+}

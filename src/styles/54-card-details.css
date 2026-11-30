@@ -1,0 +1,8 @@
+/* Lernstand-Zeile unter einer Karte (Lernen) */
+.card-state{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s2);margin-top:var(--s2)}
+.card-state .card-reset{min-height:var(--tap);color:var(--label-2);font-size:var(--fs-foot)}
+.card-state .card-reset.armed{color:var(--neg);text-decoration-color:var(--neg)}
+.lvl-legend{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap;margin:var(--s1) var(--s1) var(--s2)}
+/* Prüfungstipp: eigener, ruhiger Abschnitt unter dem Beispiel */
+.ans-tip{border-left:3px solid var(--label);padding-left:var(--s3)}
+.ans-tip p{font-size:var(--fs-body)}

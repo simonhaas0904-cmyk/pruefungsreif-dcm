@@ -1,0 +1,26 @@
+/* ---------- Dialoge (Web-App, ab 1.8.0) ----------
+   Aufbau: .sheet-backdrop > .sheet.dlg-<s|m|l|xl> > .sheet-head · .sheet-body (scrollt) · .sheet-foot (optional)
+   Mittig im Fenster, Breite passend zum Inhalt; Kopf- und Fußzeile bleiben stehen, nur der Inhalt scrollt. */
+.sheet-backdrop{position:fixed;inset:0;background:var(--scrim);z-index:50;display:flex;align-items:center;justify-content:center;
+  padding:max(var(--s5),env(safe-area-inset-top,0px)) var(--s5) max(var(--s5),env(safe-area-inset-bottom,0px))}
+.sheet{--dlg-w:680px;background:var(--dlg-bg);color:var(--label);width:100%;max-width:var(--dlg-w);max-height:min(88vh,920px);max-height:min(88dvh,920px);
+  display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-l);box-shadow:var(--dlg-shadow);padding:0}
+.sheet.dlg-s{--dlg-w:420px}
+.sheet.dlg-m{--dlg-w:680px}
+.sheet.dlg-l{--dlg-w:860px}
+.sheet.dlg-xl{--dlg-w:1000px}
+.sheet-head{position:relative;flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--s4);
+  padding:var(--s4) var(--s4) var(--s4) var(--s6);border-bottom:1px solid var(--dlg-line);background:none;min-height:64px}
+.sheet-head h2{font-size:var(--fs-title3);font-weight:var(--fw-bold);letter-spacing:-.02em;line-height:1.2}
+.sheet-head .icon-btn{width:40px;height:40px;background:none;color:var(--label-2)}
+.sheet-head .icon-btn:hover{background:var(--surface-2);color:var(--label)}
+.sheet-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:var(--s5) var(--s6) var(--s6)}
+.sheet-foot{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:var(--s3);padding:var(--s4) var(--s6);border-top:1px solid var(--dlg-line);background:var(--dlg-foot)}
+.sheet-foot > .fine{margin:0;margin-right:auto}
+/* Inhalte im Dialog: Flächen als ruhige, umrandete Felder statt weißer Karten auf Geisterweiß */
+.sheet .panel{background:var(--dlg-tint);box-shadow:inset 0 0 0 1px var(--dlg-line);border-radius:var(--r-m)}
+.sheet .btn:not(.primary):not(.danger):not([aria-pressed="true"]){background:var(--dlg-btn)}
+.sheet .btn:not(.primary):not(.danger):not([aria-pressed="true"]):hover{background:var(--dlg-btn-hover)}
+.sheet .btn.primary{min-height:var(--tap);font-size:var(--fs-body)}
+.sheet textarea,.sheet select,.sheet input[type="search"]{background:var(--dlg-field);box-shadow:inset 0 0 0 1px var(--dlg-line-2)}
+.sheet textarea:focus-visible,.sheet select:focus-visible,.sheet input[type="search"]:focus-visible{box-shadow:inset 0 0 0 2px var(--focus);outline:none}

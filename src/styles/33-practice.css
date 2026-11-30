@@ -1,0 +1,35 @@
+/* ---------- Üben ---------- */
+.session-top{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin:var(--s2) 0 var(--s3)}
+.session-count{font-size:var(--fs-body);color:var(--label-2);font-variant-numeric:tabular-nums;font-weight:var(--fw-semi)}
+.pbar{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden;margin-bottom:var(--s5)}
+.pbar span{display:block;height:100%;background:var(--pos);border-radius:3px;transition:width var(--t-slow) var(--ease)}
+/* Im Dunkeln leuchtet die Füllung wie der Timer-Ring, damit sie sich vom Track abhebt */
+:root[data-theme="dark"] .pbar span,:root[data-focus="dark"] .pbar span{box-shadow:0 0 8px rgba(99,204,190,.55)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pbar span{box-shadow:0 0 8px rgba(99,204,190,.55)}}
+.flash{background:var(--surface);border-radius:var(--r-xl);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3);box-shadow:var(--shadow-card)}
+.flash-meta{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+/* Begriff groß wie im Video (60 Video-px ≈ 34 px), Kategorie als Eyebrow darüber */
+.flash-q{font-size:2.125rem;font-weight:750;letter-spacing:-.035em;line-height:1.06;outline:none;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.flash-hint{color:var(--label-2);font-size:var(--fs-body);max-width:56ch}
+.flash-answer{border-top:.5px solid var(--sep);padding-top:var(--s5);outline:none}
+.flash-actions{margin-top:var(--s4);display:flex;flex-direction:column;gap:var(--s3)}
+.rate-q{font-weight:var(--fw-semi);font-size:var(--fs-foot);color:var(--label-2);text-align:center}
+.rate-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.rate{border:none;border-radius:var(--r-m);min-height:64px;padding:var(--s2) var(--s1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--surface);color:var(--label);
+  transition:transform var(--t-fast) var(--ease), background var(--t-fast) var(--ease)}
+.rate:hover{background:var(--surface-2)}
+.rate:active{transform:scale(.96)}
+.rate b{font-size:var(--fs-body);font-weight:var(--fw-semi);line-height:1.2;text-align:center}
+.rate span{font-size:var(--fs-caption);color:var(--label-2)}
+.rate kbd{display:none}
+.rate.r1{background:var(--surface-2)} .rate.r1 b{color:var(--label)}
+.rate.r3{background:var(--pos-soft);color:var(--pos-text)} .rate.r3 span{color:var(--pos-text)}
+.rate.r3:hover{background:var(--pos);color:var(--on-pos)} .rate.r3:hover span{color:var(--on-pos)}
+.rate.r4{background:var(--pos);color:var(--on-pos)} .rate.r4 span{color:var(--on-pos);opacity:.85}
+.rate.r4:hover{background:var(--pos);opacity:.9}
+.mini-list{list-style:none;margin:var(--s2) 0 0;padding:0}
+.mini-list li{min-height:var(--tap);display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;padding:var(--s2) 0;box-shadow:inset 0 -.5px 0 var(--sep)}
+.mini-list li:last-child{box-shadow:none}
+
+/* „Gewusst“: --pos-text ist im Hellmodus schon das dunklere Türkis (≥ 4,5 : 1 auf --pos-soft) */
+:root:not(#_) .rate.r3:hover,:root:not(#_) .rate.r3:hover span{color:var(--on-pos)}

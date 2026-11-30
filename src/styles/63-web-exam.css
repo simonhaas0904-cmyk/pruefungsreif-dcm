@@ -1,0 +1,198 @@
+/* ==========================================================================
+   63-web-exam – Prüfung simulieren als Web-Layout (ab 1.8.0)
+   Einrichtung:  Optionen (c-8, drei Abschnitte) | „Deine Simulation“ + Start (c-4, klebt)
+   Sitzung:      Gesprächskette (c-8) | Timer-Ring, Zähler, Pause/Beenden (c-4, klebt)
+                 iPad hochkant: Seitenspalte wird zur kompakten, klebenden Leiste oben
+   Protokoll:    Ergebnis-Karte (c-4, klebt) | Verlauf (c-8)
+   Alles mit #view-pruefung eingegrenzt. Der Bereich ist immer dunkel (data-focus="dark").
+   ========================================================================== */
+
+/* ---------- Nachtraum (docs/design-team/03 §3.5): eigene, dichtere Atmosphäre, nur Neon-Hauch ---------- */
+:root[data-focus="dark"] body{background-image:
+  radial-gradient(ellipse 55% 45% at 38% 32%, rgba(23,80,125,.42), rgba(23,80,125,0) 70%),
+  radial-gradient(ellipse 30% 25% at 85% 12%, rgba(210,240,0,.05), rgba(210,240,0,0) 70%),
+  linear-gradient(180deg,#03172D 0%,#020F22 100%)}
+#view-pruefung .ex-main .exam-card{background:linear-gradient(180deg,#0F2B44 0%,#0B2236 100%);
+  box-shadow:inset 0 1px 0 rgba(251,251,250,.06),0 0 0 1px rgba(169,189,204,.10),0 30px 70px -20px rgba(0,0,0,.7)}
+#view-pruefung .ex-clockcard{background:#071D31;box-shadow:0 0 0 1px rgba(169,189,204,.08)}
+/* Zeit und Zähler in Geisterweiß (kein zweites Neon neben dem aktiven Strich) */
+#view-pruefung .er-track{stroke:rgba(169,189,204,.14)}
+#view-pruefung .ex-count .pbar span{background:var(--label);box-shadow:none}
+
+/* ---------- Neon-Leitsystem (docs/design-team/02 + 00 Nr. 6) ----------
+   N1: #exStart · #exNext · #exResume · Ergebnis-Hauptaktion (#exPractice bzw. #exAgain) – Markup setzt .cta (20-buttons.css), #exNext/#exResume zusätzlich .neon-once (52-motion.css).
+   N2: aktiver Frage-Strich (34-exam.css) und die Nachfrage-Pill der aktiven Kachel. Alles andere ohne Neon. */
+/* Nachfrage-Etiketten: beantwortete Kacheln leise mit Geisterweiß-Kontur, nur die aktive Nachfrage in Neon */
+#view-pruefung .fu-tag{background:none;color:var(--label-2);box-shadow:inset 0 0 0 1px var(--sep)}
+#view-pruefung .exam-tile.active .fu-tag{background:var(--accent-neon);color:var(--on-neon);box-shadow:inset 0 0 0 1px var(--neon-edge)}
+
+/* ---------- Einrichtung ---------- */
+#view-pruefung .ex-opts{display:flex;flex-direction:column;gap:var(--s5)}
+#view-pruefung .ex-opts > .wcard.setting{gap:var(--s4)}
+#view-pruefung .ex-opts .step-label{font-size:var(--fs-callout);font-weight:var(--fw-bold);letter-spacing:-.01em;gap:var(--s3)}
+#view-pruefung .ex-opts .step-n{width:26px;height:26px;background:var(--pos-soft);color:var(--pos-text)}
+#view-pruefung .mode-tiles{gap:var(--s3)}
+#view-pruefung .mode-tiles .tile{min-height:132px;padding:var(--s5)}
+#view-pruefung .mode-tiles .tile b{font-size:var(--fs-title3);font-weight:var(--fw-bold);letter-spacing:-.02em;margin-top:var(--s1)}
+#view-pruefung .mode-tiles .tile-desc{font-size:var(--fs-body);max-width:34ch}
+#view-pruefung .ex-dur{margin-top:var(--s1);max-width:420px}
+#view-pruefung .ex-dur .label{padding-left:0}
+#view-pruefung .ex-toggles{display:flex;flex-direction:column;gap:var(--s2)}
+#view-pruefung .ex-toggles .toggle{padding:var(--s4) var(--s5);gap:var(--s5)}
+#view-pruefung .ex-toggles .toggle .muted{display:inline-block;margin-top:2px;line-height:1.45;max-width:68ch}
+#view-pruefung .option-list .option{padding:var(--s4) var(--s5)}
+
+/* Zusammenfassung rechts */
+#view-pruefung .ex-aside{position:sticky;top:var(--s6);display:flex;flex-direction:column;gap:var(--s4)}
+#view-pruefung .ex-sum{display:flex;flex-direction:column;gap:var(--s4);box-shadow:inset 0 0 0 1px var(--pos-soft),var(--shadow-card)}
+#view-pruefung .ex-sum .wcard-head{margin-bottom:0}
+#view-pruefung .ex-sum .wcard-head h2{font-size:var(--fs-title3)}
+#view-pruefung .ex-facts{margin:0;display:flex;flex-direction:column}
+#view-pruefung .ex-facts > div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:var(--s2) 0;box-shadow:inset 0 -.5px 0 var(--sep)}
+#view-pruefung .ex-facts > div:last-child{box-shadow:none}
+#view-pruefung .ex-facts dt{font-size:var(--fs-foot);color:var(--label-2)}
+#view-pruefung .ex-facts dd{margin:0;font-size:var(--fs-body);font-weight:var(--fw-semi);text-align:right}
+#view-pruefung .ex-sum .btn.primary{min-height:56px;font-size:var(--fs-callout)}
+#view-pruefung .ex-sum .kbd-hint{margin:calc(-1 * var(--s1)) 0 0;line-height:1.7}
+#view-pruefung .ex-guide{display:flex;align-items:flex-start;gap:var(--s3);width:100%;border:none;text-align:left;font:inherit;font-size:var(--fs-body);font-weight:var(--fw-semi);line-height:1.4;color:var(--label);padding:var(--s4) var(--s5);cursor:pointer;transition:background var(--t-fast) var(--ease)}
+#view-pruefung .ex-guide:hover{background:var(--surface-2)}
+#view-pruefung .ex-guide-ico{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pos-soft);color:var(--pos-text)}
+#view-pruefung .ex-guide-ico svg{width:18px;height:18px}
+#view-pruefung .ex-last{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s4) var(--s5)}
+#view-pruefung .ex-last-row{display:flex;align-items:center;gap:var(--s4)}
+#view-pruefung .ex-last-n{flex:none;font-size:var(--fs-title2);font-weight:var(--fw-bold);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+#view-pruefung .ex-last-n{display:flex;flex-direction:column;gap:2px}
+#view-pruefung .ex-last-n > span{display:flex;align-items:baseline;gap:2px}
+#view-pruefung .ex-last-n em{font-style:normal;font-size:var(--fs-caption);font-weight:var(--fw-semi);letter-spacing:0;color:var(--label-2)}
+#view-pruefung .ex-last-n small{font-size:var(--fs-body);color:var(--label-2);font-weight:var(--fw-semi)}
+#view-pruefung .ex-last .fine{margin:0;line-height:1.4}
+
+/* Zweitrangige Knöpfe auf Karten: eine Stufe heller als die Karte */
+#view-pruefung .wcard .btn:not(.primary):not(.text){background:var(--surface-2)}
+#view-pruefung .wcard .btn:not(.primary):not(.text):hover{background:var(--surface-press)}
+
+/* ---------- Laufende Simulation ---------- */
+#view-pruefung .ex-run > .ex-side{grid-column:9 / -1;grid-row:1;position:sticky;top:var(--s6);display:flex;flex-direction:column;gap:var(--s4)}
+#view-pruefung .ex-run > .ex-main{grid-column:1 / span 8;grid-row:1;min-width:0}
+#view-pruefung .ex-clockcard{display:flex;flex-direction:column;align-items:stretch;gap:var(--s4)}
+/* Ring groß, Restzeit mittig im Ring */
+#view-pruefung .exam-timer{display:grid;place-items:center;margin:0}
+#view-pruefung .exam-timer > *{grid-area:1 / 1}
+#view-pruefung .exam-ring{width:188px;height:188px}
+#view-pruefung .er-track,#view-pruefung .er-fill{stroke-width:5}
+#view-pruefung .ex-clock-txt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+#view-pruefung .ex-clock-txt .eyebrow{max-width:112px;line-height:1.25}
+#view-pruefung .exam-clock{font-size:2.625rem}
+#view-pruefung .ex-count{display:flex;flex-direction:column;gap:var(--s2)}
+#view-pruefung .exam-sub{margin:0;text-align:center;color:var(--label-2);font-size:var(--fs-body);font-variant-numeric:tabular-nums}
+#view-pruefung .ex-count .pbar{margin:0;background:var(--track)}
+#view-pruefung .exam-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);margin:0}
+#view-pruefung .exam-bar .btn{width:100%;min-height:48px;justify-content:center}
+#view-pruefung .exam-bar #exEnd{background:none;color:var(--label-2);box-shadow:inset 0 0 0 1px var(--sep)}
+#view-pruefung .exam-bar #exEnd:hover{background:var(--surface-2);color:var(--label)}
+#view-pruefung .exam-bar #exEnd.armed{background:var(--neg);color:var(--on-neg)}
+#view-pruefung .exam-bar #exPause[aria-pressed="true"]{background:rgba(251,251,250,.12);color:var(--label)}
+#view-pruefung .ex-note{padding:var(--s4) var(--s5);box-shadow:inset 3px 0 0 var(--petrol-300),inset 0 0 0 1px var(--sep)}
+#view-pruefung .ex-note p{font-size:var(--fs-foot);color:var(--label-2);line-height:1.45;margin-top:var(--s1)}
+#view-pruefung .ex-kbd{margin:0;line-height:1.8}
+
+/* Gesprächskette in der Hauptspalte */
+#view-pruefung .ex-main .exam-chain{gap:var(--s4)}
+#view-pruefung .ex-main .exam-card{padding:var(--s6);gap:var(--s4)}
+#view-pruefung .ex-main .exam-card .flash-q{font-size:2rem;line-height:1.12}
+#view-pruefung .ex-main .exam-card.answered{padding:var(--s4) var(--s5);gap:var(--s2)}
+#view-pruefung .ex-main .exam-card.answered .flash-q{font-size:var(--fs-title3)}
+#view-pruefung .ex-main .exam-tile{--ind:var(--s6)}
+#view-pruefung .ex-main .exam-tile.active{padding:var(--s5) var(--s6)}
+#view-pruefung .ex-main .yn{gap:var(--s3)}
+#view-pruefung .ex-main .yn-btn{min-height:58px}
+#view-pruefung .ex-main .flash-actions{margin-top:var(--s5)}
+#view-pruefung .ex-main .flash-actions .btn.primary.block{min-height:56px}
+#view-pruefung .ex-main .examiner-box{padding:var(--s4) var(--s5);box-shadow:inset 3px 0 0 var(--petrol-300),inset 0 0 0 1px var(--sep)}
+#view-pruefung .ex-main .choose-list .option{background:var(--elevated);border-radius:var(--r-m);padding:var(--s4) var(--s5)}
+#view-pruefung .ex-main .choose-list .option:hover{background:var(--surface-2)}
+#view-pruefung .ex-main .choose-list .option + .option{box-shadow:none}
+#view-pruefung .ex-main .rate-q{text-align:left;font-size:var(--fs-body);color:var(--label)}
+
+/* Pausiert */
+#view-pruefung .ex-paused{min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3);text-align:center}
+#view-pruefung .ex-paused b{font-size:var(--fs-title2);font-weight:var(--fw-bold);letter-spacing:-.03em}
+#view-pruefung .ex-paused p{color:var(--label-2);font-size:var(--fs-callout);margin:0}
+#view-pruefung .ex-paused .btn{margin-top:var(--s3);min-width:200px}
+#view-pruefung .ex-paused-ico{display:flex;gap:10px;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:var(--pos-soft);margin-bottom:var(--s2)}
+#view-pruefung .ex-paused-ico i{display:block;width:8px;height:26px;border-radius:3px;background:var(--pos-text)}
+
+/* ---------- Protokoll ---------- */
+#view-pruefung .ex-res-aside{position:sticky;top:var(--s6)}
+#view-pruefung .ex-res{gap:var(--s3)}
+#view-pruefung .ex-res .verdict-t{margin:0;line-height:1.25}
+#view-pruefung .ex-res .fine{margin:0}
+#view-pruefung .ex-grades{list-style:none;margin:var(--s2) 0 0;padding:var(--s3) 0 0;border-top:.5px solid var(--sep);display:flex;flex-direction:column;gap:var(--s2)}
+#view-pruefung .ex-grades li{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 2ch;align-items:center;gap:var(--s3);font-size:var(--fs-foot)}
+#view-pruefung .ex-grades .pg{grid-area:auto}
+#view-pruefung .ex-grades b{text-align:right;font-variant-numeric:tabular-nums}
+#view-pruefung .ex-gbar{display:block;height:8px;border-radius:4px;background:var(--track);overflow:hidden}
+#view-pruefung .ex-gbar span{display:block;height:100%;border-radius:4px;background:var(--label-2)}
+#view-pruefung .ex-grades .r3 .ex-gbar span{background:var(--pos)}
+#view-pruefung .ex-grades .r2 .ex-gbar span{background:var(--lern)}
+#view-pruefung .ex-res-actions{display:flex;flex-direction:column;gap:var(--s2);margin-top:var(--s3)}
+#view-pruefung .ex-res-actions .btn{width:100%;justify-content:center}
+#view-pruefung .ex-log .wcard-head{margin-bottom:var(--s2);flex-wrap:wrap}
+#view-pruefung .ex-log .protocol{margin:0}
+#view-pruefung .ex-log .protocol > li{padding:var(--s3) 0}
+
+/* ---------- iPad hochkant / Split View ---------- */
+@media (max-width:1023px){
+  /* Einrichtung: Zusammenfassung unter den Optionen, Kennzahlen zweispaltig, Start rechts */
+  #view-pruefung .ex-setup > .ex-aside{grid-column:1 / -1;position:static}
+  #view-pruefung .ex-sum{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);column-gap:var(--s5);row-gap:var(--s3);align-items:end}
+  #view-pruefung .ex-sum .wcard-head{grid-column:1 / -1}
+  #view-pruefung .ex-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s4);grid-row:2 / span 2}
+  #view-pruefung .ex-facts > div{flex-direction:column;align-items:flex-start;gap:0;box-shadow:inset 0 -.5px 0 var(--sep)}
+  #view-pruefung .ex-facts dd{text-align:left}
+  #view-pruefung .ex-sum .btn.primary{grid-column:2;grid-row:2}
+  #view-pruefung .ex-sum .kbd-hint{grid-column:2;grid-row:3}
+  #view-pruefung .mode-tiles .tile-desc{font-size:var(--fs-foot)}
+
+  /* Sitzung: Seitenspalte → klebende Leiste oben (Ring klein, Zeit, Zähler, Pause/Beenden) */
+  #view-pruefung .ex-run > .ex-side,#view-pruefung .ex-run > .ex-main{grid-column:1 / -1;grid-row:auto}
+  #view-pruefung .ex-run > .ex-side{top:var(--s3);z-index:6;gap:0}
+  #view-pruefung .ex-clockcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:var(--s4);padding:var(--s3) var(--s4);box-shadow:0 10px 30px rgba(1,10,20,.55)}
+  #view-pruefung .exam-timer{display:flex;gap:var(--s3)}
+  #view-pruefung .exam-timer > *{grid-area:auto}
+  #view-pruefung .exam-ring{width:48px;height:48px}
+  #view-pruefung .er-track,#view-pruefung .er-fill{stroke-width:8}
+  #view-pruefung .ex-clock-txt{align-items:flex-start;text-align:left;gap:0}
+  #view-pruefung .ex-clock-txt .eyebrow{max-width:none;white-space:nowrap}
+  #view-pruefung .exam-clock{font-size:1.75rem}
+  #view-pruefung .exam-sub{text-align:left;font-size:var(--fs-foot)}
+  #view-pruefung .ex-count{min-width:0}
+  #view-pruefung .exam-bar{display:flex}
+  #view-pruefung .exam-bar .btn{width:auto;min-height:44px;padding-inline:var(--s4)}
+  #view-pruefung .ex-note,#view-pruefung .ex-kbd{display:none}
+  #view-pruefung .ex-main .exam-card{padding:var(--s5)}
+  #view-pruefung .ex-main .exam-card .flash-q{font-size:1.75rem}
+  #view-pruefung .ex-main .exam-tile{--ind:var(--s5)}
+  #view-pruefung .ex-paused{min-height:300px}
+
+  /* Protokoll: Ergebnis-Karte volle Breite, links Zahl und Urteil, rechts Verteilung und Aktionen */
+  #view-pruefung .ex-result > .ex-res-aside{grid-column:1 / -1;position:static}
+  #view-pruefung .ex-res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s6);row-gap:var(--s2);align-content:start}
+  #view-pruefung .ex-res > *{grid-column:1}
+  #view-pruefung .ex-res .ex-grades{grid-column:2;grid-row:1 / span 3;margin:0;padding:0;border:none;align-self:center}
+  #view-pruefung .ex-res .ex-res-actions{grid-column:2;grid-row:4 / span 2;margin-top:var(--s2);align-self:end}
+}
+
+/* ---------- Laptop klein / iPad quer: Zusammenfassung etwas breiter, damit Titel und Start-Button nicht umbrechen ---------- */
+@media (min-width:1024px) and (max-width:1279px){
+  #view-pruefung .ex-setup > .ex-opts{grid-column:span 7}
+  #view-pruefung .ex-setup > .ex-aside{grid-column:span 5}
+}
+
+/* QA: schmale Fenster (Split View): Uhr und Zähler oben, Pause/Beenden darunter */
+@media (max-width:759px){
+  #view-pruefung .ex-clockcard{grid-template-columns:auto minmax(8rem,1fr);row-gap:var(--s3)}
+  #view-pruefung .ex-clockcard .exam-bar{grid-column:1 / -1}
+  #view-pruefung .ex-clockcard .exam-bar .btn{flex:1}
+  #view-pruefung .ex-clock-txt .eyebrow{display:none}
+}

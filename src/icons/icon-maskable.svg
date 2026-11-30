@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <!-- Vollflächige Variante für Home-Bildschirm (iOS/Android runden selbst ab); Motiv in der 80-%-Schutzzone -->
+  <defs>
+    <linearGradient id="prMaskBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17507D"/><stop offset=".55" stop-color="#092742"/><stop offset="1" stop-color="#071D31"/></linearGradient>
+    <radialGradient id="prMaskLight" cx="0" cy="0" r=".75"><stop offset="0" stop-color="#FBFBFA" stop-opacity=".08"/><stop offset="1" stop-color="#FBFBFA" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="64" height="64" fill="url(#prMaskBg)"/>
+  <rect width="64" height="64" fill="url(#prMaskLight)"/>
+  <g transform="translate(32 32) scale(.78) translate(-32 -32)">
+    <rect x="14" y="16" width="30" height="36" rx="5" fill="#2B6E9C" transform="rotate(-12 29 34)"/>
+    <rect x="20" y="13" width="30" height="36" rx="5" fill="#FBFBFA"/>
+    <rect x="24" y="27" width="22" height="9" rx="2.5" fill="#D2F000" transform="rotate(-6 35 31.5)"/>
+    <path d="M27 31l5 5 10-11" fill="none" stroke="#092742" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,194 @@
+/* ==========================================================================
+   62-web-practice – Üben als Web-Layout (ab 1.8.0)
+   Einrichtung:  Optionen (c-8, .wcard-Abschnitte) | klebende Zusammenfassung „Deine Runde“ (c-4)
+   Sitzung:      Karte + Bewertung (c-8) | klebende Seitenspalte: Fortschritt, Bewertungen, Tastenkürzel (c-4)
+   Ergebnis:     Quote + Verteilung (c-5) | fehlende Kernpunkte, Noch einmal anschauen (c-7)
+   iPad hochkant (< 1024 px): Spalten volle Breite; Zusammenfassung als Leiste unten,
+   Seitenspalte als kompakte Fortschrittsleiste über der Karte.
+   ========================================================================== */
+
+/* ---------- Seitenkopf mit „Heute dran“ rechts ---------- */
+#view-ueben .p-head{align-items:flex-end}
+#view-ueben .p-head>div:first-child{flex:1 1 28rem;min-width:0}
+#view-ueben .p-today{align-items:flex-end;text-align:right;gap:2px;flex:none}
+#view-ueben .p-today .today-n{font-size:2.5rem}
+#view-ueben .p-today .hero-unit{font-size:var(--fs-callout)}
+
+/* ---------- Einrichtung ---------- */
+#view-ueben .p-opts{display:flex;flex-direction:column;gap:var(--s5)}
+#view-ueben .p-opt .wcard-head{margin-bottom:var(--s3)}
+/* Quelle als 2×2-Kacheln statt iOS-Liste */
+#view-ueben .p-opt .option-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);background:none;border-radius:0;overflow:visible}
+#view-ueben .p-opt .option{align-items:flex-start;min-height:84px;padding:var(--s4);border-radius:var(--r-m);background:var(--surface);
+  box-shadow:inset 0 0 0 1px var(--surface-press);transition:background var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease)}
+#view-ueben .p-opt .option + .option{box-shadow:inset 0 0 0 1px var(--surface-press)}
+#view-ueben .p-opt .option:hover:not(:disabled){background:var(--surface-2)}
+#view-ueben .p-opt .option[aria-checked="true"]{background:var(--pos-soft);box-shadow:inset 0 0 0 1.5px var(--pos)}
+#view-ueben .p-opt .option:disabled{opacity:.55;cursor:not-allowed}
+#view-ueben .p-opt .option .radio{margin-top:1px}
+#view-ueben .p-opt .option b{font-size:var(--fs-callout)}
+#view-ueben .p-opt .option span>span{margin-top:var(--s1);line-height:1.4}
+#view-ueben #pCat{margin-top:var(--s3);background:var(--surface);box-shadow:inset 0 0 0 1px var(--surface-press);cursor:pointer}
+#view-ueben .p-opt .seg button{min-height:44px}
+/* Lernmodus: zwei Schalter nebeneinander */
+#view-ueben .p-toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+#view-ueben .p-toggles .toggle{align-items:flex-start;background:var(--surface);box-shadow:inset 0 0 0 1px var(--surface-press);padding:var(--s4);margin:0}
+#view-ueben .p-toggles .toggle b{font-size:var(--fs-callout)}
+#view-ueben .p-toggles .toggle .muted{display:inline-block;margin-top:var(--s1);line-height:1.4}
+
+/* Zusammenfassung „Deine Runde“ (klebt rechts) */
+#view-ueben .p-sum{position:sticky;top:var(--s5);display:flex;flex-direction:column;gap:var(--s4)}
+#view-ueben .p-sum .wcard-head{margin:0}
+#view-ueben .p-sum-n{margin:0}
+#view-ueben .p-sum-n .today-n{font-size:var(--fs-hero)}
+#view-ueben .p-sum-time{margin-top:var(--s1)}
+#view-ueben .p-sum-list{list-style:none;margin:var(--s4) 0 0;padding:0}
+#view-ueben .p-sum-list li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:var(--s2) 0;font-size:var(--fs-foot);box-shadow:inset 0 .5px 0 var(--sep)}
+#view-ueben .p-sum-list li:last-child{box-shadow:inset 0 .5px 0 var(--sep), inset 0 -.5px 0 var(--sep)}
+#view-ueben .p-sum-list span{color:var(--label-2)}
+#view-ueben .p-sum-list b{font-weight:var(--fw-semi);text-align:right;min-width:0;overflow-wrap:anywhere}
+#view-ueben .p-sum .kbd-hint{margin:calc(-1 * var(--s1)) 0 0}
+
+/* ---------- Sitzung ---------- */
+#view-ueben .p-session{gap:var(--s5)}
+#view-ueben .p-main{grid-column:1 / span 8;grid-row:1;min-width:0}
+#view-ueben .p-side{grid-column:9 / span 4;grid-row:1;position:sticky;top:var(--s5);display:flex;flex-direction:column;gap:var(--s4)}
+/* Karte */
+#view-ueben .flash{padding:var(--s6);gap:var(--s4)}
+#view-ueben .flash-q{font-size:2.5rem}
+#view-ueben .deep-q{font-size:1.875rem}
+#view-ueben .flash-hint{font-size:var(--fs-callout);max-width:60ch}
+#view-ueben .flash-answer{margin-top:var(--s1)}
+/* Bewertung direkt unter der Karte, klebt in der Spalte (nicht über die volle Fensterbreite) */
+#view-ueben .flash-actions.dock{position:sticky;bottom:var(--s4);z-index:5;margin-top:var(--s4);padding:var(--s4);
+  background:var(--surface);border-radius:var(--r-l);box-shadow:0 10px 32px rgba(9,39,66,.10), inset 0 0 0 1px var(--sep)}
+#view-ueben .p-session[data-step="ask"] .flash-actions.dock{background:none;box-shadow:none;padding:0}
+#view-ueben .flash-actions .rate-q{margin:0}
+#view-ueben .rate{min-height:72px}
+#view-ueben .rate.r2{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--surface-press)}
+#view-ueben .rate.r2:hover{background:var(--surface-2)}
+#view-ueben .rubric{text-align:center;margin:0}
+/* Tastenkürzel auf den Bewertungsknöpfen (nur mit Maus/Trackpad) */
+@media (hover:hover) and (pointer:fine){
+  #view-ueben .rate{position:relative}
+  #view-ueben .rate kbd{display:block;position:absolute;top:6px;left:8px;padding:0 5px;background:var(--sep);color:inherit;opacity:.75}
+  #view-ueben .rate.r4 kbd{background:color-mix(in srgb, var(--on-pos) 20%, transparent)}
+}
+#view-ueben .yn .yn-btn{min-height:56px}
+
+/* Seitenspalte: Rundenfortschritt */
+#view-ueben .p-round .session-top{margin:0}
+#view-ueben .p-round .session-count{color:var(--label);font-size:var(--fs-callout)}
+#view-ueben .p-round .pbar{margin:var(--s3) 0 var(--s2);height:8px;border-radius:4px;background:var(--track)}
+#view-ueben .p-left{margin:0}
+#view-ueben .p-tally-wrap{margin-top:var(--s4);padding-top:var(--s4);box-shadow:inset 0 .5px 0 var(--sep)}
+#view-ueben .p-tally{list-style:none;margin:var(--s2) 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+#view-ueben .p-tally li{display:flex;align-items:center;gap:var(--s2);min-height:30px;font-size:var(--fs-body)}
+#view-ueben .p-tally li span{flex:1;color:var(--label-2)}
+#view-ueben .p-tally li b{font-variant-numeric:tabular-nums;font-weight:var(--fw-semi)}
+#view-ueben .p-tally i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--label-3)}
+#view-ueben .p-tally .t2 i{background:var(--lern)}
+#view-ueben .p-tally .t3 i{background:transparent;box-shadow:inset 0 0 0 2px var(--pos)}
+#view-ueben .p-tally .t4 i{background:var(--pos)}
+/* Seitenspalte: Tastenkürzel, das gerade passende hervorgehoben */
+#view-ueben .p-keys ul{list-style:none;margin:var(--s2) 0 var(--s2);padding:0;display:flex;flex-direction:column;gap:2px}
+#view-ueben .p-keys li{display:flex;align-items:center;gap:var(--s3);min-height:30px;font-size:var(--fs-body);transition:opacity var(--t-fast) var(--ease)}
+#view-ueben .p-keys-k{flex:none;min-width:5.25rem}
+#view-ueben .p-keys kbd{font-size:.75rem;padding:2px 7px;background:var(--surface-2);color:var(--label);box-shadow:inset 0 -1px 0 var(--surface-press)}
+#view-ueben .p-session[data-step="ask"] .p-keys li[data-step="rate"],
+#view-ueben .p-session[data-step="rate"] .p-keys li[data-step="ask"]{opacity:.45}
+#view-ueben .p-keys .fine{margin:0}
+@media (hover:none){#view-ueben .p-keys{display:none}}
+
+/* ---------- Ergebnis ---------- */
+#view-ueben .p-head .page-actions{align-self:flex-end}
+#view-ueben .p-result .p-score{display:flex;flex-direction:column;gap:var(--s5);position:sticky;top:var(--s5)}
+#view-ueben .p-score .hero-compact .today-n{font-size:4rem}
+#view-ueben .p-score .split{height:10px}
+#view-ueben .p-score .stat{background:var(--bg)}
+#view-ueben .p-deep-sum{margin:0}
+#view-ueben .p-gaps{display:flex;flex-direction:column;gap:var(--s5)}
+#view-ueben .p-gaps .mini-list{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s5)}
+#view-ueben .p-gaps .mini-list li{box-shadow:inset 0 -.5px 0 var(--sep)}
+#view-ueben .p-gaps .miss-list{margin:0}
+#view-ueben .p-gaps .miss-list li{padding:var(--s3) 0}
+/* Ohne Lücken: Quote und Zahlen nebeneinander über die volle Breite */
+#view-ueben .p-result-solo .p-score{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:var(--s6)}
+
+/* Aufwärmen fertig */
+#view-ueben .p-warm{padding-top:var(--s6)}
+#view-ueben .p-warm-card{padding:var(--s7) var(--s6);text-align:center;display:flex;flex-direction:column;align-items:center}
+#view-ueben .p-warm-card .view-head{justify-content:center;margin:var(--s4) 0 var(--s2)}
+#view-ueben .p-warm-card .view-lead{margin-inline:auto}
+#view-ueben .p-warm-ico svg{width:56px;height:56px;padding:12px;border-radius:50%;background:var(--pos);color:var(--on-pos);stroke-width:3}
+#view-ueben .p-warm-card .row{justify-content:center}
+#view-ueben .focus-col .empty{margin-top:var(--s6)}
+
+/* ---------- Kleine Laptops / iPad quer (1024–1279 px) ---------- */
+@media (max-width:1279px){
+  /* „Heute dran“ rutscht unter den Titel: als ruhige Zeile linksbündig */
+  #view-ueben .p-head .p-today{flex-direction:row;flex-wrap:wrap;align-items:baseline;text-align:left;column-gap:var(--s3);flex:1 1 100%}
+  #view-ueben .p-today .hero-n{margin:0}
+  #view-ueben .p-today .today-n{font-size:1.75rem}
+}
+@media (min-width:1024px) and (max-width:1279px){
+  #view-ueben .p-session{grid-template-columns:minmax(0,1fr) 264px}
+  #view-ueben .p-main{grid-column:1}
+  #view-ueben .p-side{grid-column:2}
+  #view-ueben .p-side .wcard{padding:var(--s4)}
+  #view-ueben .p-keys-k{min-width:5rem}
+  #view-ueben .p-keys li{gap:var(--s2)}
+  #view-ueben .flash{padding:var(--s5)}
+}
+
+/* ---------- iPad hochkant / schmale Fenster ---------- */
+@media (max-width:1023px){
+  /* Einrichtung: Zusammenfassung als klebende Leiste unten (Start immer erreichbar) */
+  #view-ueben .wgrid > .p-sum{grid-column:span 12;position:sticky;top:auto;bottom:var(--s4);z-index:5;
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"head sum start" "head sum hint";align-items:center;column-gap:var(--s5);row-gap:var(--s1);
+    padding:var(--s4) var(--s5);box-shadow:0 10px 32px rgba(9,39,66,.12), inset 0 0 0 1px var(--sep)}
+  #view-ueben .p-sum .wcard-head{grid-area:head}
+  #view-ueben .p-sum #pSum{grid-area:sum;display:flex;align-items:baseline;gap:var(--s3);flex-wrap:wrap}
+  #view-ueben .p-sum-n .today-n{font-size:2.25rem}
+  #view-ueben .p-sum-list{display:none}
+  #view-ueben .p-sum #pStart{grid-area:start;width:auto;min-width:12rem}
+  #view-ueben .p-sum .kbd-hint{grid-area:hint;margin:0}
+  /* Sitzung: Seitenspalte als kompakte Leiste über der Karte */
+  #view-ueben .p-main{grid-column:span 12;grid-row:2}
+  #view-ueben .wgrid > .p-side{grid-column:span 12;grid-row:1;position:static}
+  #view-ueben .p-round{padding:var(--s4) var(--s5);display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"count bar quit" "tally tally tally";align-items:center;column-gap:var(--s4);row-gap:var(--s2)}
+  #view-ueben .p-round .session-top{display:contents}
+  #view-ueben .p-round .session-count{grid-area:count}
+  #view-ueben .p-round #pQuit{grid-area:quit}
+  #view-ueben .p-round .pbar{grid-area:bar;margin:0}
+  #view-ueben .p-left{display:none}
+  #view-ueben .p-tally-wrap{grid-area:tally;margin:0;padding:var(--s2) 0 0;box-shadow:inset 0 .5px 0 var(--sep)}
+  #view-ueben .p-tally-wrap .eyebrow{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  #view-ueben .p-tally{flex-direction:row;flex-wrap:wrap;gap:var(--s2) var(--s5);margin:0}
+  #view-ueben .p-tally li span{flex:none}
+  #view-ueben .p-tally li{min-height:0;font-size:var(--fs-foot)}
+  #view-ueben .p-keys{display:none}
+  #view-ueben .flash{padding:var(--s5)}
+  #view-ueben .flash-q{font-size:2.125rem}
+  /* Ergebnis: untereinander */
+  #view-ueben .p-result > .c-5,#view-ueben .p-result > .c-7{grid-column:span 12}
+  #view-ueben .p-result-solo .p-score{grid-template-columns:1fr}
+  #view-ueben .p-result .p-score{position:static}
+}
+/* Unter 1280 px sind die Bewertungsknöpfe schmal: Kürzel nur in der Seitenspalte */
+@media (max-width:1279px){#view-ueben .rate kbd{display:none!important}}
+/* Beenden: ruhiger, eindeutiger Knopf in der Seitenspalte */
+#view-ueben #pQuit{background:var(--surface-2);color:var(--label);min-height:36px;padding:0 var(--s4);border-radius:999px;font-size:var(--fs-body)}
+#view-ueben #pQuit:hover{background:var(--surface-press)}
+
+/* QA: schmale Fenster (Split View): Zusammenfassung oben, Start-Button darunter über die volle Breite */
+@media (max-width:759px){
+  #view-ueben .wgrid > .p-sum{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"head sum" "start start" "hint hint"}
+  #view-ueben .p-sum #pStart{width:100%;min-width:0}
+  #view-ueben .p-sum .kbd-hint{display:none}
+}
+
+/* ---------- Neon-Leitsystem (docs/design-team/02): genau eine Neon-Fläche (N1) je Zustand ----------
+   Einrichtung #pStart (leer: #pClassics) · vor dem Aufdecken #pReveal / #pDeepReveal · Aufwärmen #pWarmNext ·
+   Ergebnis: die eine Hauptaktion (#pRetry bzw. #pNew, Aufwärmen #pHome). Markup setzt dafür .cta (Optik global in 20-buttons.css, Aufleuchten .neon-once in 52-motion.css).
+   Bewertungen (.rate, .yn-btn) bleiben bewusst ohne Neon. Hell: Petrol-Kontur, weil Neon gegen Weiß nur 1,25 : 1 hat. */

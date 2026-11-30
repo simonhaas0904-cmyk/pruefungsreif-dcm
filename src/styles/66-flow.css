@@ -1,0 +1,44 @@
+/* 66-flow – Ideen-Team 2 (Version 2.0), Team A Lernfluss:
+   Denkraum (Antwortgerüst), Mini-Runde, Rundenende ohne „0 %“, Start mit einem nächsten Schritt */
+
+/* ---------- Denkraum: stilles Antwortgerüst vor dem Aufdecken (scaffoldHTML) ---------- */
+.scaffold{display:flex;flex-direction:column;gap:var(--s3);margin-top:var(--s1)}
+.scaffold-steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s2)}
+.scaffold-steps li{flex:1 1 auto;display:flex;align-items:center;gap:var(--s2);min-height:40px;padding:var(--s2) var(--s3);border-radius:var(--r-s);white-space:nowrap;
+  box-shadow:inset 0 0 0 1px var(--sep);color:var(--label-2);font-size:var(--fs-foot);line-height:1.3}
+.scaffold-i{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:999px;
+  box-shadow:inset 0 0 0 1px var(--sep);font-size:var(--fs-caption);font-weight:var(--fw-semi);font-variant-numeric:tabular-nums;color:var(--label-2)}
+.scaffold-kp{display:flex;align-items:center;gap:var(--s2);margin:0;color:var(--label-2);font-size:var(--fs-foot)}
+.scaffold-dots{display:inline-flex;gap:5px}
+.scaffold-dots i{width:7px;height:7px;border-radius:50%;background:var(--label-3)}
+.flash.revealed .scaffold{display:none}
+
+/* ---------- Üben-Einrichtung: Mini-Runde als empfohlene Länge ---------- */
+#view-ueben .seg button.seg-mini{flex:1.8;white-space:nowrap}
+#view-ueben .seg button.seg-mini b{font-weight:var(--fw-bold)}
+#view-ueben .p-mini-note{margin:var(--s2) 0 0;color:var(--label-2)}
+
+/* ---------- Rundenende: was getan wurde statt großer Prozentzahl ---------- */
+#view-ueben .p-score .p-next{margin:var(--s1) 0 0;color:var(--label-2)}
+#view-ueben .p-score .p-pct-small{margin:var(--s1) 0 0;color:var(--label-2);font-variant-numeric:tabular-nums}
+
+/* ---------- Start: Hauptaktion mit Mini-Runde, Hinweise in einer Zeile ---------- */
+#view-start .sd-today .sd-mini-time{color:var(--on-hero-2);font-size:var(--fs-foot);margin-right:var(--s2)}
+#view-start .sd-today .sd-goal-link{color:var(--on-hero);text-decoration-color:var(--on-hero-2);font-size:var(--fs-body);
+  min-height:var(--tap);display:inline-flex;align-items:center;margin-left:auto}
+#view-start .sd-today .sd-goal-link:hover{text-decoration-color:var(--on-hero)}
+#view-start .sd-today .sd-comeback{color:var(--on-hero)}
+#view-start .sd-more-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s3);margin:0;padding:0 var(--s1);
+  color:var(--label-2);font-size:var(--fs-foot)}
+#view-start .sd-more-lbl{font-size:var(--fs-caption);font-weight:var(--fw-semi);letter-spacing:.06em;text-transform:uppercase;color:var(--label-2)}
+#view-start .sd-more-item{display:inline-flex;align-items:center;min-height:var(--tap)}
+#view-start .sd-more-item .link{font-size:var(--fs-foot);min-height:var(--tap)}
+#view-start .sd-more-item + .sd-more-item::before{content:"·";margin-right:var(--s3);color:var(--label-3)}
+
+/* ---------- Rundenende: Kennzahl-Kacheln ohne Silbentrennung („ge-wusst“), auch in der schmalen Spalte bei 1024 px ---------- */
+#view-ueben .p-score .stat span{hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;line-height:1.25}
+@media (max-width:1279px){
+  #view-ueben .p-score .stat-row{gap:var(--s1)}
+  #view-ueben .p-score .stat{padding:var(--s3)}
+  #view-ueben .p-score .stat span{font-size:var(--fs-caption)}
+}

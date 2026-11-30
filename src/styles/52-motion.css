@@ -1,0 +1,38 @@
+/* ---------- Sprint 4: Interaction & Motion ---------- */
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:.5;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,8px) scale(.98)}to{opacity:1;transform:translate(-50%,0)}}
+.view.enter{animation:enter var(--t-med) var(--ease)}
+/* Nächste Karte rückt nach wie im Video (Scale .94 → 1) */
+.flash{animation:cardIn var(--t-slow) var(--ease);position:relative;touch-action:pan-y;transition:transform var(--t-med) var(--ease), opacity var(--t-fast) var(--ease)}
+.flash:not(.revealed){cursor:pointer}
+.flash-answer.reveal{animation:fadeUp var(--t-slow) var(--ease)}
+.flash-actions .rate-grid{animation:fadeUp var(--t-slow) var(--ease)}
+.toast{animation:toastIn var(--t-med) var(--ease)}
+.toast.out{opacity:0;transform:translate(-50%,8px);transition:opacity var(--t-med) var(--ease), transform var(--t-med) var(--ease)}
+.sheet-backdrop{background:transparent;transition:background var(--t-slow) var(--ease)}
+.sheet-backdrop.open{background:var(--scrim)}
+.sheet{transform:translateY(24px);opacity:0;transition:transform var(--t-slow) var(--ease), opacity var(--t-med) var(--ease)}
+.sheet-backdrop.open .sheet{transform:none;opacity:1}
+.grabber,.sheet-head{touch-action:none}
+.sheet-full{height:auto;max-height:86vh}
+.sheet-full .sheet-head h2{font-size:var(--fs-large);letter-spacing:-.03em;line-height:var(--lh-tight)}
+.sheet-full .sheet-head{align-items:flex-end;padding-top:var(--s6)}
+.ob-lead{font-size:var(--fs-title3)!important;line-height:1.3!important;font-weight:var(--fw-semi);letter-spacing:-.015em}
+.ob-figs{display:flex;flex-direction:column;gap:var(--s4);margin-top:var(--s5)}
+.ob-figs div{display:flex;align-items:baseline;gap:var(--s3)}
+.ob-figs b{font-size:var(--fs-hero);font-weight:var(--fw-bold);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;min-width:3ch}
+.ob-figs span{font-size:var(--fs-callout);color:var(--label-2)}
+.stamp{position:absolute;top:var(--s4);right:var(--s4);font-weight:var(--fw-bold);font-size:var(--fs-callout);padding:var(--s1) var(--s3);border-radius:999px;opacity:0;pointer-events:none}
+.stamp.pos{background:var(--pos);color:var(--on-pos)} .stamp.neg{background:var(--label-2);color:var(--bg);left:var(--s4);right:auto}
+.swipe-hint{display:none;text-align:center;font-size:var(--fs-foot);color:var(--label-2)}
+@media (hover:none) and (pointer:coarse){.swipe-hint{display:block}}
+/* Einmaliges Aufleuchten (N3): ein Durchlauf, 700 ms, kein Dauerpuls. Für neu erscheinende nächste Schritte
+   (z. B. #exNext, #pWarmNext, Fortsetzen-Pille, Tagesziel-Haken). filter statt box-shadow, damit Kontur/Glow erhalten bleiben. */
+@keyframes neon-once{0%{filter:drop-shadow(0 0 0 rgba(210,240,0,0))}35%{filter:drop-shadow(0 0 10px rgba(210,240,0,.85)) brightness(1.06)}100%{filter:drop-shadow(0 0 0 rgba(210,240,0,0))}}
+.neon-once{animation:neon-once 700ms var(--ease) 1}
+@media (prefers-reduced-motion: reduce){.neon-once{animation:none}}
+@media (prefers-reduced-motion: reduce){.view.enter,.flash,.flash-answer.reveal,.toast,.flash-actions .rate-grid{animation:none}.sheet,.sheet-backdrop{transition:none}}
+.sheet-full .ob{min-height:calc(100% - 140px)}
+.sheet-full .ob-actions{position:sticky;bottom:0;background:var(--bg);padding:var(--s3) 0 var(--s1);margin-top:auto}

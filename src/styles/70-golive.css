@@ -1,0 +1,54 @@
+/* ---------- Go-Live (Ideen-Team 3): App-Begriffe erklären, Update-Hinweis, Prüfungsraum, Über diese App ---------- */
+
+/* ?-Knopf neben App-Begriffen (öffnet das Abkürzungs-Popover mit APP_HELP); Trefferfläche größer als das Zeichen */
+.help-tip{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:18px;height:18px;margin-left:6px;padding:0;
+  border:1px solid currentColor;border-radius:50%;background:none;color:var(--label-2);font:var(--fw-semi) 11px/1 var(--font);letter-spacing:0;text-transform:none;
+  vertical-align:.1em;cursor:help;opacity:.85}
+.help-tip::after{content:"";position:absolute;inset:-11px}
+.help-tip:hover{opacity:1;color:var(--label)}
+.help-tip:focus-visible{outline:2px solid var(--focus);outline-offset:2px;opacity:1}
+.toggle .help-tip,.ex-facts dt .help-tip{vertical-align:.05em}
+
+/* Stiller Update-Hinweis unten mittig (kein Zwangs-Neuladen) */
+.update-bar{position:fixed;left:50%;bottom:calc(var(--s5) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:59;
+  display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s2) var(--s2) var(--s4);border-radius:var(--r-m);
+  background:var(--surface);color:var(--label);box-shadow:var(--shadow-hover);font-size:var(--fs-body);font-weight:var(--fw-semi);width:max-content;max-width:calc(100vw - 32px)}
+.update-x{width:var(--tap);height:var(--tap);border:0;background:none;color:var(--label-2);font-size:1.25rem;line-height:1;border-radius:var(--r-s);cursor:pointer}
+.update-x:hover{background:var(--surface-2);color:var(--label)}
+.update-x:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+
+/* Prüfungsraum-Kennzeichnung in der Seitenspalte der Simulation */
+.ex-room{display:flex;align-items:center;margin:0 0 var(--s3)}
+.ex-room .help-tip{color:inherit}
+
+/* Herkunft im Onboarding, Abschnitte in „Über diese App“ */
+.ob-origin{margin-top:var(--s4)}
+.about-sec h3{font-size:var(--fs-callout);font-weight:var(--fw-semi);margin-bottom:var(--s2)}
+
+/* Lernen: Filterzeile bricht sauber um, „Mischen“/„Alle aufklappen“ rechts (Kleinbefund G7) */
+#view-lernen .filter-row .chip{white-space:nowrap}
+#view-lernen .filter-row #fShuffle{margin-left:auto}
+.about a{color:var(--label);text-decoration:underline;text-decoration-color:var(--label-3);text-underline-offset:3px}
+.about a:hover{text-decoration-color:currentColor}
+.update-go{min-height:36px;padding:0 var(--s4)}
+
+/* ---------- G5: Installationshilfe auf Start ---------- */
+#view-start .inst-card{padding:var(--s4) var(--s5)}
+.inst-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)}
+.inst-head h2{font-size:var(--fs-callout);font-weight:var(--fw-semi);line-height:1.35;margin-bottom:var(--s1)}
+.inst-x{flex:none;width:var(--tap);height:var(--tap);margin:-10px -12px 0 0;border:0;background:none;color:var(--label-2);font-size:1.25rem;line-height:1;border-radius:var(--r-s);cursor:pointer}
+.inst-x:hover{background:var(--surface-2);color:var(--label)}
+.inst-steps{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin:var(--s3) 0 0;padding:0;list-style:none;counter-reset:inst}
+.inst-steps li{counter-increment:inst;display:flex;align-items:center;gap:var(--s2);font-size:var(--fs-body)}
+.inst-steps li::before{content:counter(inst);display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;border-radius:50%;
+  background:var(--surface-2);color:var(--label);font-size:var(--fs-caption);font-weight:var(--fw-semi)}
+.inst-ico svg{width:18px;height:18px;vertical-align:-3px;color:var(--label-2)}
+.set-ctl .inst-steps{flex-direction:column;margin:0}
+
+/* ---------- G5: Sicherung in den Einstellungen ---------- */
+.imp-file{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);margin-top:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-s);background:var(--surface-2)}
+.imp-code{margin-top:var(--s3)}
+.imp-code summary{cursor:pointer;font-size:var(--fs-foot);color:var(--label-2);font-weight:var(--fw-semi)}
+.imp-code summary:hover{color:var(--label)}
+.imp-file .btn{background:var(--surface);box-shadow:0 0 0 1px var(--sep)}
+.ans p.ans-chk{margin-top:var(--s2);font-size:var(--fs-foot);color:var(--label-2)}

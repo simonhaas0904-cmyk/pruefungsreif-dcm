@@ -1,0 +1,211 @@
+/* ==========================================================================
+   60-web-start – Start als Web-Dashboard (ab 1.8.0)
+   Aufbau (#startDash):
+     .sd-notices   schmale Leisten: Sitzung fortsetzen, Prüfungstag/Vorabend, Mein Einstieg, Sichern
+     .sd-top       .wgrid: „Heute dran“ (c-8) | Prüfungstermin mit Countdown (c-4)
+     .sd-kpis      .wgrid: Begriffe sicher | Kernthemen sicher (+ Prognose) | Lerntage (je c-4)
+     .sd-quick     Schnellzugriffe als Kacheln (je c-3)
+   ========================================================================== */
+#view-start #startDash{gap:var(--s5)}
+#view-start .view-head{margin-bottom:var(--s5)}
+
+/* ---------- Karten allgemein ---------- */
+#view-start .sd-card{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s5) var(--s6)}
+#view-start .sd-actions{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:auto;padding-top:var(--s4)}
+#view-start .sd-card .btn{background:var(--surface-2)}
+#view-start .sd-card .btn:hover{background:var(--surface-press)}
+#view-start .sd-card .btn.primary{background:var(--primary);color:var(--on-primary);min-width:12rem}
+#view-start .sd-card .btn.primary:hover{background:var(--primary);opacity:.88}
+#view-start .sd-card .btn svg{width:18px;height:18px;flex:none}
+#view-start .sd-card .btn:has(svg){gap:var(--s2)}
+
+/* ---------- Hinweise als Leisten ---------- */
+#view-start .sd-notices{display:flex;flex-direction:column;gap:var(--s3)}
+#view-start .sd-notices:empty{display:none}
+#view-start .sd-bar{display:flex;align-items:center;gap:var(--s4);min-height:64px;margin:0;padding:var(--s3) var(--s3) var(--s3) var(--s4);
+  background:var(--surface);border-radius:var(--r-m);box-shadow:var(--shadow-card);transition:box-shadow var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
+#view-start button.sd-bar:hover{box-shadow:var(--shadow-hover);transform:translateY(-1px)}
+#view-start .sd-bar .lr-ico{background:var(--primary);color:var(--on-primary)}
+#view-start .sd-bar .lr-ico{width:36px;height:36px;border-radius:10px}
+#view-start .sd-bar .lr-main{gap:2px}
+#view-start .sd-bar-go{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 var(--s4);border-radius:999px;
+  background:var(--primary);color:var(--on-primary);font-size:var(--fs-foot);font-weight:var(--fw-semi)}
+#view-start .sd-bar-go.is-quiet{background:var(--surface-2);color:var(--label)}
+#view-start button.sd-bar:hover .sd-bar-go.is-quiet{background:var(--surface-press)}
+/* Mein Einstieg: Petrol-Nebel mit Petrol-Randstrich, Text links, Button rechts */
+#view-start .profile-cta.sd-bar{background:var(--petrol-50);box-shadow:inset 3px 0 0 var(--label),0 0 0 1px var(--line)}
+#view-start .profile-cta .lr-ico{background:var(--primary);color:var(--on-primary)}
+#view-start .sd-bar-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#view-start .sd-bar-txt .eyebrow{color:var(--label-2)}
+#view-start .sd-bar-txt p{margin:0;font-size:var(--fs-body);line-height:1.45;max-width:80ch}
+#view-start .profile-cta .btn.primary{flex:none;min-height:40px;padding:0 var(--s4);background:var(--surface);color:var(--label);box-shadow:0 0 0 1px var(--sep);font-size:var(--fs-body)}
+#view-start .profile-cta .btn.primary:hover{background:var(--surface-2);opacity:1}
+
+/* Vorabend und Prüfungstag: Text | Aktionen bzw. Checkliste */
+#view-start .exam-day{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s4) var(--s6);align-items:center;
+  margin:0;padding:var(--s5) var(--s6);border-radius:var(--r-l);box-shadow:var(--shadow-card)}
+#view-start .exam-day .ed-main{min-width:0}
+#view-start .exam-day .ed-main p{max-width:70ch}
+#view-start .exam-day .ed-actions{display:flex;flex-wrap:wrap;gap:var(--s2)}
+#view-start .exam-day .ed-actions .btn.cta{min-height:var(--tap);padding:0 var(--s4)}
+#view-start .ed-eve .ed-actions{justify-content:flex-end}
+#view-start .ed-day{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;background:var(--surface)}
+#view-start .ed-day .eyebrow{color:var(--label-2)}
+#view-start .ed-checks{margin:0}
+#view-start .ed-checks .toggle{background:var(--surface-2)}
+@media (max-width:1023px){
+  #view-start .exam-day,#view-start .ed-day{grid-template-columns:minmax(0,1fr)}
+  #view-start .ed-eve .ed-actions{justify-content:flex-start}
+}
+
+/* ---------- Heute dran: Petrol-Hero (03 §3.2) ---------- */
+#view-start .sd-today{position:relative;overflow:hidden;isolation:isolate;background:var(--grad-hero);color:var(--on-hero);
+  box-shadow:var(--hero-line),var(--shadow-hero);--focus:var(--ghost)}
+#view-start .sd-today::after{content:"";position:absolute;inset:0 0 0 55%;z-index:-1;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(135deg,rgba(251,251,250,.035) 0 1px,transparent 1px 14px);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+#view-start .sd-today .eyebrow,#view-start .sd-today .hero-unit,#view-start .sd-today .fine,#view-start .sd-today .sd-legend{color:var(--on-hero-2)}
+#view-start .sd-today .today-n,#view-start .sd-today .hero-done,#view-start .sd-today .sd-legend b,#view-start .sd-today .fine b{color:var(--on-hero)}
+/* Tagesziel erledigt: Petrol-Kreis, Neon-Haken (N2 – Neon auf Petrol) */
+#view-start .sd-today .hero-done svg{background:var(--petrol-900);color:var(--neon);box-shadow:inset 0 0 0 1px rgba(251,251,250,.16)}
+/* Buttons im Hero: ohne Neon-Rolle Geisterweiß-Glas, nie Petrol auf Petrol */
+#view-start .sd-today .btn.primary:not(.cta){background:rgba(251,251,250,.12);color:var(--on-hero);box-shadow:inset 0 0 0 1px rgba(251,251,250,.16)}
+#view-start .sd-today .btn.primary:not(.cta):hover{background:rgba(251,251,250,.18);opacity:1}
+#view-start .sd-today .hero-n{margin-top:var(--s2)}
+#view-start .sd-today .today-n{font-size:4.5rem}
+#view-start .sd-today .hero-unit{font-size:var(--fs-title2)}
+#view-start .sd-today .hero-done{font-size:var(--fs-large);margin:var(--s3) 0 var(--s1)}
+#view-start .sd-today .fine{max-width:64ch;font-size:var(--fs-body)}
+#view-start .sd-today .btn.primary{margin-top:0}
+/* Aufteilung Wiederholungen | neu */
+#view-start .sd-split{display:flex;gap:3px;height:8px;margin-top:var(--s2);border-radius:4px;overflow:hidden;background:var(--track)}
+#view-start .sd-split span{display:block;border-radius:4px;min-width:0}
+#view-start .sd-split-due{background:var(--pos)}
+#view-start .sd-split-new{background:var(--lern)}
+#view-start .sd-split span[style*="flex:0"]{display:none}
+#view-start .sd-legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);list-style:none;margin:var(--s2) 0 0;padding:0;font-size:var(--fs-body);color:var(--label-2)}
+#view-start .sd-legend li{display:flex;align-items:center;gap:var(--s2)}
+#view-start .sd-legend b{color:var(--label);font-weight:var(--fw-semi);font-variant-numeric:tabular-nums}
+#view-start .sd-legend i{width:10px;height:10px;border-radius:3px;flex:none}
+#view-start .sd-legend .is-due{background:var(--pos)}
+#view-start .sd-legend .is-new{background:var(--lern)}
+#view-start .sd-legend .is-done{background:transparent;box-shadow:inset 0 0 0 2px var(--label-3)}
+/* Aufteilung im Hero: Geisterweiß (fällig) und Petrol-Hell (neu) auf Glas-Spur */
+#view-start .sd-today .sd-split{background:rgba(251,251,250,.10)}
+#view-start .sd-today .sd-split-due,#view-start .sd-today .sd-legend .is-due{background:var(--ghost)}
+#view-start .sd-today .sd-split-new,#view-start .sd-today .sd-legend .is-new{background:var(--petrol-300)}
+#view-start .sd-today .sd-legend .is-done{box-shadow:inset 0 0 0 2px rgba(251,251,250,.45)}
+
+/* ---------- Prüfungstermin ---------- */
+#view-start .sd-count{display:flex;align-items:baseline;gap:var(--s2);margin:var(--s2) 0 0;line-height:1}
+#view-start .sd-exam{background:var(--grad-mist);box-shadow:var(--shadow-card)}
+#view-start .sd-count-n{font-size:4.5rem;font-weight:750;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--label)}
+#view-start .sd-count.is-word .sd-count-n{font-size:3.25rem}
+#view-start .sd-count-u{font-size:var(--fs-title2);font-weight:var(--fw-semi);color:var(--label-2);letter-spacing:-.02em}
+#view-start .sd-date-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s2)}
+#view-start .sd-date{margin:0;font-size:var(--fs-callout);font-weight:var(--fw-semi);min-width:0}
+#view-start .sd-card .btn.sd-mini{flex:none;min-height:36px;padding:0 var(--s4);border-radius:999px;font-size:var(--fs-foot);font-weight:var(--fw-semi)}
+#view-start .sd-exam-note{display:flex;align-items:center;gap:var(--s3);margin:auto 0 0;padding:var(--s3) var(--s4);border-radius:var(--r-m);background:var(--elevated);box-shadow:0 0 0 1px var(--line);font-size:var(--fs-body);font-weight:var(--fw-semi)}
+#view-start .sd-exam-note svg{flex:none;width:22px;height:22px;padding:4px;border-radius:50%;background:var(--primary);color:var(--on-primary);stroke-width:3}
+/* Lernplan als Aktionszeile unten in der Karte */
+#view-start .sd-plan{display:flex;align-items:center;gap:var(--s3);width:100%;margin-top:auto;padding:var(--s3) var(--s4);border:none;border-radius:var(--r-m);
+  background:var(--elevated);box-shadow:0 0 0 1px var(--line);color:var(--label);text-align:left;transition:background var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease)}
+#view-start .sd-plan:hover{box-shadow:var(--shadow-hover)}
+#view-start .sd-plan-ico{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--primary);color:var(--on-primary)}
+#view-start .sd-plan-ico svg{width:18px;height:18px}
+#view-start .sd-plan-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+#view-start .sd-plan-txt b{font-size:var(--fs-body);font-weight:var(--fw-semi)}
+#view-start .sd-plan-txt span{font-size:var(--fs-foot);color:var(--label-2);line-height:1.35}
+#view-start .sd-exam.is-empty .sd-exam-empty{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s1);margin-top:var(--s3)}
+#view-start .sd-exam-ico{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--primary);color:var(--on-primary);margin-bottom:var(--s2)}
+#view-start .sd-exam-ico svg{width:24px;height:24px}
+#view-start .sd-exam-title{margin:0;font-size:var(--fs-title3);font-weight:var(--fw-bold);letter-spacing:-.02em}
+/* ≤ 3 Tage bis zur Prüfung: Countdown wird laut (Petrol-Hero), nur die Zahl in Neon – kein zweiter Neon-Knopf */
+#view-start .sd-exam.is-soon{background:var(--grad-hero);color:var(--on-hero);box-shadow:var(--hero-line),var(--shadow-hero);--focus:var(--ghost)}
+#view-start .sd-exam.is-soon .eyebrow,#view-start .sd-exam.is-soon .sd-count-u,#view-start .sd-exam.is-soon .sd-plan-txt span{color:var(--on-hero-2)}
+#view-start .sd-exam.is-soon .sd-count-n{color:var(--neon)}
+#view-start .sd-exam.is-soon .sd-date{color:var(--on-hero)}
+#view-start .sd-exam.is-soon .btn.sd-mini{background:rgba(251,251,250,.12);color:var(--on-hero);box-shadow:inset 0 0 0 1px rgba(251,251,250,.16)}
+#view-start .sd-exam.is-soon .btn.sd-mini:hover{background:rgba(251,251,250,.18)}
+#view-start .sd-exam.is-soon .sd-plan,#view-start .sd-exam.is-soon .sd-exam-note{background:rgba(251,251,250,.08);color:var(--on-hero);box-shadow:inset 0 0 0 1px rgba(251,251,250,.12)}
+#view-start .sd-exam.is-soon .sd-plan:hover{background:rgba(251,251,250,.14)}
+#view-start .sd-exam.is-soon .sd-plan-ico,#view-start .sd-exam.is-soon .sd-exam-note svg{background:var(--ghost);color:var(--petrol-800)}
+#view-start .sd-exam.is-soon .chev{color:var(--on-hero-2)}
+
+/* ---------- Kennzahlen ---------- */
+#view-start .sd-kpis{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s5)}
+#view-start .sd-kpis .kpi{padding:var(--s5);gap:var(--s3)}
+#view-start .sd-kpis .kpi-n{font-size:2.25rem}
+#view-start .sd-kpis .sbar{background:var(--track)}
+#view-start .sd-kpis .fine{margin:0;font-size:var(--fs-foot);line-height:1.45}
+#view-start .sd-days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px;height:8px}
+#view-start .sd-days span{border-radius:3px;background:var(--track)}
+#view-start .sd-days span.on{background:var(--pos)}
+#view-start .sd-days span.now:not(.on){box-shadow:inset 0 0 0 1.5px var(--label)}
+
+/* ---------- Schnellzugriff ---------- */
+#view-start .sd-h2{font-size:var(--fs-callout);font-weight:var(--fw-bold);letter-spacing:-.01em;margin:var(--s2) 0 var(--s3)}
+#view-start .sd-quick ul{list-style:none;margin:0;padding:0}
+#view-start .sd-quick li{display:flex}
+#view-start .sd-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3);width:100%;min-height:150px;
+  padding:var(--s5);border:none;border-radius:var(--r-l);background:var(--surface);box-shadow:var(--shadow-card);color:var(--label);text-align:left;
+  transition:box-shadow var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
+#view-start .sd-tile:hover{box-shadow:var(--shadow-hover);transform:translateY(-1px)}
+#view-start .sd-tile:active{transform:scale(.99)}
+#view-start .sd-tile-ico{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--petrol-800);color:var(--ghost);transition:color var(--t-fast) var(--ease)}
+#view-start .sd-tile:hover .sd-tile-ico{color:var(--neon)}
+#view-start .sd-tile-ico svg{width:20px;height:20px}
+#view-start .sd-tile-txt{display:flex;flex-direction:column;gap:var(--s1);min-width:0}
+#view-start .sd-tile-txt b{font-size:var(--fs-callout);font-weight:var(--fw-semi)}
+#view-start .sd-tile-txt span{font-size:var(--fs-foot);color:var(--label-2);line-height:1.4}
+#view-start .sd-tile .chev{position:absolute;top:calc(var(--s5) + 12px);right:var(--s5)}
+@media (prefers-reduced-motion: reduce){#view-start .sd-tile,#view-start .sd-bar{transition:none}#view-start .sd-tile:hover,#view-start button.sd-bar:hover{transform:none}}
+
+/* ---------- Neon-Leitsystem (02): genau EIN Signal auf Start ----------
+   start.js setzt .cta an die eine nächste Aktion (Vorrang: Übung fortsetzen › Prüfung fortsetzen ›
+   Aufwärmen am Prüfungstag › „Jetzt üben“ › „Termin wählen“, wenn sonst nichts ansteht). */
+#view-start .cta,#view-start .sd-card .btn.primary.cta{background:var(--accent-neon);color:var(--on-neon);box-shadow:inset 0 0 0 1.5px var(--neon-edge),var(--neon-glow)}
+#view-start .cta:hover,#view-start .sd-card .btn.primary.cta:hover{background:var(--accent-neon);opacity:1;filter:brightness(.96) saturate(1.05)}
+#view-start .sd-today .btn.primary.cta{box-shadow:var(--neon-glow)}   /* auf Petrol keine Kontur nötig */
+/* Fokus auf Petrol-Flächen: Geisterweiß (Petrol-Ring wäre dort unsichtbar) */
+#view-start .sd-today :focus-visible,#view-start .sd-today .btn.cta:focus-visible,#view-start .sd-exam.is-soon :focus-visible{outline:2px solid var(--ghost);outline-offset:3px}
+#view-start button.sd-bar:hover .sd-bar-go.cta{filter:brightness(.96) saturate(1.05)}
+
+/* ---------- Dunkel: Petrol ist hier Kartenfläche – Kacheln/Nebel eine Stufe heller ---------- */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) #view-start .sd-tile-ico{background:var(--petrol-600)}
+  :root:not([data-theme="light"]) #view-start .profile-cta.sd-bar{background:var(--surface)}
+}
+:root[data-theme="dark"] #view-start .sd-tile-ico{background:var(--petrol-600)}
+:root[data-theme="dark"] #view-start .profile-cta.sd-bar{background:var(--surface)}
+
+/* ---------- Kleinere Fenster ---------- */
+@media (max-width:1279px){
+  #view-start .sd-card{padding:var(--s5)}
+  #view-start .sd-today .today-n,#view-start .sd-count-n{font-size:4rem}
+}
+/* iPad quer / kleiner Laptop (1024–1279 px): Heute | Termin je Hälfte, Kacheln 2 × 2 quer */
+@media (min-width:1024px) and (max-width:1279px){
+  #view-start .sd-top > .sd-today,#view-start .sd-top > .sd-exam{grid-column:span 6}
+  #view-start .sd-quick li{grid-column:span 6}
+  #view-start .sd-tile{min-height:0;flex-direction:row;align-items:center;padding:var(--s4) var(--s5)}
+  #view-start .sd-tile .chev{position:static;margin-left:auto}
+}
+@media (max-width:1023px){
+  /* iPad hochkant: Heute dran volle Breite, Termin + Kennzahlen als Hälften */
+  #view-start .sd-top > .sd-exam{grid-column:span 12}
+  /* Termin quer: Countdown links, Datum und Lernplan rechts */
+  #view-start .sd-exam:not(.is-empty){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:var(--s2) var(--s6);align-items:start}
+  #view-start .sd-exam:not(.is-empty) > .eyebrow{grid-column:1 / -1}
+  #view-start .sd-exam:not(.is-empty) .sd-count{grid-column:1;grid-row:2 / span 2;margin:0}
+  #view-start .sd-exam:not(.is-empty) .sd-date-row{grid-column:2;margin:0}
+  #view-start .sd-exam:not(.is-empty) .sd-plan,#view-start .sd-exam:not(.is-empty) .sd-exam-note{grid-column:2;margin-top:var(--s2)}
+  #view-start .sd-exam.is-empty{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--s2) var(--s5)}
+  #view-start .sd-exam.is-empty > .eyebrow{grid-column:1 / -1}
+  #view-start .sd-exam.is-empty .sd-actions{padding-top:0}
+  #view-start .sd-kpis{gap:var(--s4)}
+  #view-start .sd-kpis > .kpi{grid-column:span 4}
+  #view-start .sd-quick li{grid-column:span 6}
+  #view-start .sd-tile{min-height:0;flex-direction:row;align-items:center;padding:var(--s4) var(--s5)}
+  #view-start .sd-tile .chev{position:static;margin-left:auto}
+}

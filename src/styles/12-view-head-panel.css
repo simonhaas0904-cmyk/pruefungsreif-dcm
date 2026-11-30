@@ -1,0 +1,8 @@
+/* ---------- Kopf je Bereich ---------- */
+.view-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s3);margin:var(--s3) 0 var(--s5)}
+.view-title{font-size:var(--fs-large);font-weight:var(--fw-bold);letter-spacing:-.03em;line-height:var(--lh-tight)}
+.view-lead{color:var(--label-2);font-size:var(--fs-body);margin-top:var(--s2);max-width:56ch}
+
+/* ---------- Flächen ---------- */
+.panel{background:var(--surface);border-radius:var(--r-l);padding:var(--s4)}
+.panel + .panel{margin-top:var(--s3)}

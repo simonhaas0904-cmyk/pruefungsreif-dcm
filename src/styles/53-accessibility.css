@@ -1,0 +1,10 @@
+/* ---------- Sprint 5: Polish & Accessibility ---------- */
+.skip{min-height:var(--tap);display:inline-flex;align-items:center}
+.search-row input{min-height:var(--tap)}
+.seg button{min-height:var(--tap)}
+.acc-b a{display:inline-flex;align-items:center;min-height:var(--tap)}
+.about-list li:has(> a){margin-bottom:0}
+.toggle{min-height:56px}
+.ans-k.long p{font-size:var(--fs-callout);line-height:1.45}
+.cat-header h2{font-size:var(--fs-callout)}
+.cat-header .count{font-size:var(--fs-foot)}

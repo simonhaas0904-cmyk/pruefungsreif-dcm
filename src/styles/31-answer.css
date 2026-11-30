@@ -1,0 +1,25 @@
+/* ---------- Antwort ---------- */
+.ans{display:flex;flex-direction:column;gap:var(--s5)}
+.ans .eyebrow{display:block;margin-bottom:var(--s2)}
+.ans p{line-height:1.55;max-width:64ch;font-size:var(--fs-callout)}
+.ans-k p{font-size:var(--fs-title3);font-weight:var(--fw-semi);line-height:1.3;letter-spacing:-.015em}
+.ans-k .eyebrow{color:var(--pos-text)}
+.ans-expl p+p{margin-top:var(--s2)}
+.ans-expl p{font-size:var(--fs-body);color:var(--label)}
+.example{display:block;background:var(--elevated);border-radius:var(--r-m);padding:var(--s4);margin:0}
+.flash .example,.def .example{background:var(--bg)}
+.example svg{display:none}
+.example b{display:block;font-size:var(--fs-caption);font-weight:var(--fw-semi);color:var(--label-2);margin-bottom:var(--s1)}
+.example p{font-size:var(--fs-body);line-height:1.5}
+.warnbox{display:flex;gap:var(--s2);border-radius:var(--r-m);padding:var(--s3) var(--s4);font-size:var(--fs-foot);background:var(--surface-2);box-shadow:inset 3px 0 0 var(--label)}
+.warnbox span{color:var(--label);font-weight:var(--fw-bold)}
+.warnbox p{font-size:var(--fs-foot)}
+.fu-list{display:flex;flex-direction:column;background:var(--bg);border-radius:var(--r-m);overflow:hidden}
+.fu + .fu{box-shadow:inset 0 .5px 0 var(--sep)}
+.fu summary{list-style:none;cursor:pointer;display:flex;gap:var(--s3);align-items:center;min-height:var(--tap);padding:var(--s3) var(--s4);font-weight:var(--fw-semi);font-size:var(--fs-body)}
+.fu summary::-webkit-details-marker{display:none}
+.fu p{padding:0 var(--s4) var(--s4) calc(var(--s4) + 21px);font-size:var(--fs-body);color:var(--label-2)}
+.place-row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.place-row .cat-tag,.place-row .freq,.place-row .lvl{display:inline-flex;align-items:center;min-height:32px}
+.rel{border:none;background:var(--bg);border-radius:999px;min-height:var(--tap);padding:0 var(--s3);font-size:var(--fs-foot);font-weight:var(--fw-semi);color:var(--label);transition:background var(--t-fast) var(--ease)}
+.rel:hover{background:var(--surface-2)}

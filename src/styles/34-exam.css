@@ -1,0 +1,104 @@
+/* ---------- Prüfung ---------- */
+.exam-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin:var(--s2) 0 0}
+/* Timer als Ring wie im Video: Ring = verbleibender Anteil, daneben die Restzeit */
+.exam-timer{display:flex;align-items:center;gap:var(--s4);margin:var(--s4) 0 var(--s2)}
+.exam-ring{width:84px;height:84px;flex:none;transform:rotate(-90deg);overflow:visible}
+.er-track{fill:none;stroke:var(--surface-2);stroke-width:7}
+/* Timer-Ring: Geisterweiß (im Prüfungsraum --label), ohne Glow – Neon bleibt der nächsten Aktion vorbehalten; abgelaufen Rot */
+.er-fill{fill:none;stroke:var(--label);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.exam-clock{font-size:2.75rem;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1.05;margin:0}
+.exam-timer[data-state="over"] .exam-clock{color:var(--neg)} .exam-timer[data-state="over"] .er-fill{stroke:var(--neg);filter:none}
+.exam-sub{color:var(--label-2);font-size:var(--fs-foot);margin:0 0 var(--s5)}
+.qtime{margin-left:auto;font-family:var(--mono);font-size:var(--fs-foot);font-variant-numeric:tabular-nums;color:var(--label-2)}
+.qtime[data-state="long"]{color:var(--label)} .qtime[data-state="over"]{color:var(--neg)}
+/* Etikett (Aufwärmen, Nachfrage im Üben): ruhige Petrol-Pille. In der Prüfung trägt nur die aktive Nachfrage Neon (63-web-exam.css) */
+.fu-tag{display:inline-flex;align-items:center;min-height:24px;background:var(--primary);color:var(--on-primary);border-radius:999px;padding:2px 12px;font-size:var(--fs-caption);font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+.verdict-t{font-size:var(--fs-title3);font-weight:var(--fw-bold);letter-spacing:-.02em;margin:var(--s1) 0}
+.protocol{list-style:none;margin:var(--s2) 0 0;padding:0}
+.protocol > li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"q t" "g t";column-gap:var(--s3);row-gap:2px;align-items:center;padding:var(--s3) 0;box-shadow:inset 0 -.5px 0 var(--sep)}
+.protocol > li:last-child{box-shadow:none}
+.pg{grid-area:g;font-size:var(--fs-caption);font-weight:var(--fw-semi)}
+.pg.r1{color:var(--label-2)} .pg.r2{color:var(--label)} .pg.r3{color:var(--pos-text)}
+.pq{grid-area:q;font-size:var(--fs-body);font-weight:var(--fw-semi)}
+.pq em{font-style:normal;color:var(--label-2);font-weight:var(--fw-reg)}
+.pt{grid-area:t;font-family:var(--mono);font-size:var(--fs-foot);color:var(--label-2);font-variant-numeric:tabular-nums}
+/* Prüfungsfragen sind oft ganze Sätze: etwas kleiner als der Begriff im Üben (Video: 54 statt 60 px) */
+.exam-card .flash-q{font-size:1.75rem;line-height:1.12}
+/* ---------- Prüfung als Kachel-Kette: Begriff → Nachfrage → Vertiefung ---------- */
+.exam-chain{display:flex;flex-direction:column;gap:var(--s3)}
+.exam-card{cursor:auto}
+.exam-card.answered{padding:var(--s4) var(--s5);gap:var(--s2);animation:none}
+.exam-card.answered .flash-q{font-size:var(--fs-title3);line-height:1.2;letter-spacing:-.02em}
+.exam-card .flash-meta{flex-wrap:nowrap}
+.exam-card .flash-meta .cat-tag{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exam-card .flash-meta .res-chip,.exam-card .qtime{flex:none}
+/* Nachfrage-Kachel: eingerückt, mit Verbindungslinie zur vorigen Kachel */
+.exam-tile{--ind:var(--s5);position:relative;margin-left:var(--ind);background:var(--surface);border-radius:var(--r-l);padding:var(--s4) var(--s5);display:flex;flex-direction:column;gap:var(--s2)}
+.exam-tile.lvl2{margin-left:calc(2*var(--ind))}
+.exam-tile::before{content:"";position:absolute;left:calc(-1*var(--ind) + 6px);top:calc(-1*var(--s3));width:calc(var(--ind) - 10px);height:calc(var(--s3) + 24px);border-left:2px solid var(--label-2);border-bottom:2px solid var(--label-2);border-bottom-left-radius:12px}
+.exam-tile .fu-tag{min-height:22px;padding:1px 10px}
+.tile-q{font-size:var(--fs-callout);font-weight:var(--fw-semi);line-height:1.3;letter-spacing:-.01em;outline:none;margin:0}
+/* Aktive Nachfrage: helle Karte (Hell-Tokens „Petrol & Neon“) im Nachtraum, federt herein.
+   Neon nur als Strich links (::before) und Nachfrage-Pill; Kante leise Geisterweiß, Schatten neutral dunkel */
+.exam-tile.active{--surface:#FFFFFF;--surface-2:#ECEEEF;--surface-press:#DEE2E4;--bg:#FBFBFA;--elevated:#FBFBFA;--label:#092742;--label-2:#465C70;--label-3:#AEB7BF;--sep:rgba(9,39,66,.10);--line:rgba(9,39,66,.07);--primary:#092742;--on-primary:#FBFBFA;--pos:#006D63;--on-pos:#FBFBFA;--pos-text:#005B52;--pos-soft:rgba(0,109,99,.12);--lern:#4D9C92;--neg:#C8102E;--on-neg:#FBFBFA;--focus:#092742;--hint:#092742;--neon-edge:#092742;--neon-glow:none;color-scheme:light;
+  background:var(--surface);color:var(--label);gap:var(--s3);padding:var(--s5);box-shadow:0 0 0 1px rgba(251,251,250,.22),0 20px 60px rgba(0,0,0,.45);animation:cardIn var(--t-slow) var(--ease)}
+/* Aktiver Frage-Strich (N2): Verbindungslinie zur aktiven Nachfrage in Neon, 3 px */
+.exam-tile.active::before{border-color:var(--accent-neon);border-left-width:3px;border-bottom-width:3px}
+.exam-tile.active .tile-q{font-size:var(--fs-title3);font-weight:var(--fw-bold);letter-spacing:-.02em;line-height:1.2}
+/* Gewusst / Nicht gewusst */
+.yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);margin-top:var(--s2);animation:fadeUp var(--t-slow) var(--ease)}
+.yn-btn{min-height:54px;padding:0 var(--s2);white-space:nowrap;border:none;border-radius:var(--r-m);font:inherit;font-size:var(--fs-callout);font-weight:var(--fw-semi);display:flex;align-items:center;justify-content:center;gap:var(--s2);cursor:pointer;transition:transform var(--t-fast) var(--ease),filter var(--t-fast) var(--ease)}
+.yn-btn.no{background:var(--surface-2);color:var(--label)}
+.yn-btn.ok{background:var(--pos);color:var(--on-pos)}
+.yn-btn:hover{filter:brightness(1.08)} .yn-btn.no:hover{filter:brightness(.97)}
+.yn-btn:active{transform:scale(.97)}
+.yn-btn kbd{display:none}
+@media (hover:hover) and (pointer:fine){.yn-btn kbd{display:inline-block;background:var(--sep);color:inherit}.yn-btn.ok kbd{background:color-mix(in srgb, var(--on-pos) 20%, transparent)}}
+/* Ergebnis einer Kachel */
+.res-chip{display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:1px 10px;border-radius:999px;font-size:var(--fs-caption);font-weight:var(--fw-bold)}
+.res-chip svg{width:12px;height:12px}
+.res-chip.ok{background:var(--pos-soft);color:var(--pos-text)}
+.res-chip.no{background:var(--surface-2);color:var(--label-2)}
+/* Kurzantwort: nach „Nicht gewusst“ offen, nach „Gewusst“ zum Nachlesen eingeklappt */
+.tile-ans{border-top:.5px solid var(--sep);padding-top:var(--s3);margin-top:var(--s1);animation:fadeUp var(--t-slow) var(--ease)}
+.tile-ans p{font-size:var(--fs-callout);line-height:1.45;margin-top:var(--s1)}
+.peek summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s2);min-height:32px;font-size:var(--fs-foot);color:var(--label-2)}
+.peek summary::-webkit-details-marker{display:none}
+.peek summary .chev{width:7px;transition:transform var(--t-fast) var(--ease)}
+.peek[open] summary .chev{transform:rotate(90deg)}
+.peek p{font-size:var(--fs-body);color:var(--label-2);line-height:1.45;padding-bottom:var(--s1)}
+/* Protokoll: Nachfragen je Begriff */
+.protocol > li:has(.pfu){grid-template-areas:"q t" "g t" "f f"}
+.pfu{grid-area:f;list-style:none;margin:var(--s1) 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.pfu li{font-size:var(--fs-foot);font-weight:var(--fw-reg);color:var(--label-2);padding-left:18px;position:relative}
+.pfu li::before{position:absolute;left:0;font-weight:var(--fw-bold)}
+.pfu li.ok::before{content:"✓"/"";color:var(--pos-text)} .pfu li.no::before{content:"–"/"";color:var(--label-2)}
+.pfu li + li{margin-left:14px}
+@media (prefers-reduced-motion: reduce){.exam-tile.active,.yn,.tile-ans{animation:none}.yn-btn{transition:none}}
+/* Verlauf im Fortschritt: Modus-Hinweis darf umbrechen statt die Zeile zu sprengen */
+.exam-hist li{grid-template-columns:52px minmax(40px,1fr) 52px minmax(0,auto)}
+.exam-hist li .muted{font-size:var(--fs-foot);line-height:1.25}
+
+/* ---------- Prüfung einrichten: zwei Entscheidungen klar trennen ----------
+   1 Modus = Kacheln nebeneinander mit Türkis-Auswahl, 2 Begriffe = Liste mit Haken.
+   Nummerierte Fragen als Überschrift zeigen: hier sind zwei Schritte zu wählen. */
+.setting .step-label{display:flex;align-items:center;gap:var(--s2);font-size:var(--fs-body);font-weight:var(--fw-semi);color:var(--label);padding-left:0}
+.step-n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--surface-2);color:var(--label-2);font-size:var(--fs-caption);font-weight:var(--fw-bold);display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.mode-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;min-height:120px;padding:var(--s4);border:none;border-radius:var(--r-m);background:var(--elevated);color:var(--label);text-align:left;
+  transition:background var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), transform var(--t-fast) var(--ease)}
+.tile:hover{background:var(--surface-2)}
+.tile:active{transform:scale(.98)}
+.tile-ico{display:flex;margin-bottom:var(--s2);color:var(--label-2)}
+.tile-ico svg{width:22px;height:22px}
+.tile b{font-size:var(--fs-callout);font-weight:var(--fw-semi)}
+.tile-desc{font-size:var(--fs-foot);color:var(--label-2);overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.tile-check{position:absolute;top:var(--s3);right:var(--s3);width:22px;height:22px;border-radius:50%;background:var(--pos);color:var(--on-pos);display:grid;place-items:center;opacity:0;transform:scale(.6);
+  transition:opacity var(--t-fast) var(--ease), transform var(--t-med) var(--ease)}
+.tile-check svg{width:13px;height:13px;stroke-width:3}
+.tile[aria-checked="true"]{background:var(--pos-soft);box-shadow:inset 0 0 0 2px var(--pos)}
+.tile[aria-checked="true"] .tile-ico{color:var(--pos-text)}
+.tile[aria-checked="true"] .tile-check{opacity:1;transform:none}
+
+/* Protokoll unter EXAM_MIN_VERDICT Begriffen: Zahl gedimmt, kein Urteil */
+.hero-n.dim{opacity:.45}

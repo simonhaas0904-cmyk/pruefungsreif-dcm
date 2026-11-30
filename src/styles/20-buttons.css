@@ -1,0 +1,26 @@
+/* ---------- Buttons ---------- */
+.btn{border:none;background:var(--surface);color:var(--label);border-radius:var(--r-m);min-height:var(--tap);padding:0 var(--s4);
+  font-size:var(--fs-body);font-weight:var(--fw-semi);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);
+  transition:background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease)}
+.panel .btn{background:var(--surface-2)}
+.btn:hover{background:var(--surface-2)}
+.panel .btn:hover{background:var(--surface-press)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px}
+.btn[aria-pressed="true"],.panel .btn[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
+.btn.primary,.panel .btn.primary{background:var(--primary);color:var(--on-primary);min-height:52px;font-size:var(--fs-callout);border-radius:var(--r-m);padding:0 var(--s5)}
+.btn.primary:hover{opacity:.88}
+.btn.block{width:100%}
+.btn.danger,.panel .btn.danger{background:var(--neg-soft);color:var(--neg)}
+.btn.danger.armed{background:var(--neg);color:var(--on-neg)}
+/* ---------- Neon-Hero-Aktion (N1): genau EINE pro Screen – docs/design-team/02-akzent-leitsystem.md ----------
+   Neon-Fläche, Petrol-Text (11,7 : 1). Hell: Petrol-Innenkontur (Neon gegen Weiß nur 1,25 : 1). Dunkel: Leuchten.
+   Gemeinsame Basis; Bereiche setzen die Klasse oder übernehmen die Regeln über gezielte Selektoren. */
+.btn.cta,.panel .btn.cta{background:var(--accent-neon);color:var(--on-neon);font-weight:var(--fw-bold);min-height:52px;font-size:var(--fs-callout);padding:0 var(--s5);
+  box-shadow:inset 0 0 0 1.5px var(--neon-edge),var(--neon-glow)}
+.btn.cta:hover,.panel .btn.cta:hover{background:#C6E300;opacity:1}
+.btn.cta:active,.panel .btn.cta:active{background:#B5CF00}
+.btn.cta:focus-visible{outline:2px solid var(--label);outline-offset:3px}   /* hell Petrol, dunkel Geisterweiß */
+.btn.cta:disabled,.panel .btn.cta:disabled{background:var(--surface-2);color:var(--label-2);box-shadow:none}
+.link{border:none;background:none;padding:0;color:var(--label);font-weight:var(--fw-semi);font-size:inherit;text-align:left;text-decoration:underline;text-decoration-color:var(--label-3);text-underline-offset:3px}
+.link:hover{text-decoration-color:var(--label)}

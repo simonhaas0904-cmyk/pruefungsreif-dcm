@@ -1,0 +1,13 @@
+/* ---------- Tags ---------- */
+.freq{font-size:var(--fs-caption);font-weight:var(--fw-semi);flex:none;color:var(--label);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lvl{font-size:var(--fs-caption);font-weight:var(--fw-semi);flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;color:var(--label-2)}
+/* Lernstand nie nur über Farbe: lernend = Ring, sicher = gefüllter Punkt (WCAG 1.4.1) */
+.lvl::before{content:"";width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:2px solid var(--label-3);background:transparent}
+.lvl.sicher{color:var(--pos-text)} .lvl.sicher::before{background:var(--pos);border-color:var(--pos)}
+.lvl.lernend::before{border-color:var(--lern);background:transparent}
+.cat-tag{font-size:var(--fs-caption);font-weight:var(--fw-semi);color:var(--label-2)}
+.callno{font-family:var(--mono);font-size:0.6875rem;color:var(--label-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+}

@@ -1,0 +1,74 @@
+/* ---------- Üben v2 (Team-Review 2026-10): Kernpunkte, kompakte Antwort, Bewertungsleiste unten ---------- */
+/* Kernpunkte zum Abhaken */
+.kp-box{margin-bottom:var(--s5)}
+.kp-q{font-weight:var(--fw-semi);font-size:var(--fs-foot);color:var(--label-2);margin-bottom:var(--s2)}
+.kp-list{display:flex;flex-direction:column;gap:var(--s2)}
+.kp{display:flex;align-items:flex-start;gap:var(--s3);width:100%;min-height:var(--tap);padding:var(--s3) var(--s4);border:none;border-radius:var(--r-m);
+  background:var(--bg);color:var(--label);font:inherit;font-size:var(--fs-body);line-height:1.4;text-align:left;cursor:pointer;
+  box-shadow:inset 0 0 0 1px var(--sep);transition:background var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease)}
+.kp-box-ico{flex:none;width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 1.5px var(--label-2);display:grid;place-items:center;margin-top:-1px}
+.kp-box-ico svg{width:15px;height:15px;opacity:0;stroke-width:3}
+.kp[aria-pressed="true"]{background:var(--pos-soft);box-shadow:inset 0 0 0 1.5px var(--pos)}
+.kp[aria-pressed="true"] .kp-box-ico{background:var(--pos);box-shadow:none;color:var(--on-pos)}
+.kp[aria-pressed="true"] .kp-box-ico svg{opacity:1}
+.kp>span:last-child{min-width:0;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.kp:active{transform:scale(.99)}
+/* Ausführliche Antwort eingeklappt */
+.ans-more>summary{list-style:none;cursor:pointer;display:flex;gap:var(--s3);align-items:center;min-height:var(--tap);font-weight:var(--fw-semi);font-size:var(--fs-body);color:var(--label-2)}
+.ans-more>summary::-webkit-details-marker{display:none}
+.ans-more>summary .chev{transition:transform var(--t-fast) var(--ease)}
+.ans-more[open]>summary .chev{transform:rotate(90deg)}
+.ans-more>.ans{margin-top:var(--s3)}
+/* Vorschlag aus den Kernpunkten (kein Neon-Nudge): Rahmen 2 px durchgezogen in --hint (hell Petrol, dunkel Neon).
+   Nur im Dunkeln zusätzlich ein kleiner Neon-Punkt oben rechts (auf Hell wäre Neon unsichtbar, 1,25 : 1) */
+.rate.suggested{outline:2px solid var(--hint);outline-offset:3px;position:relative}
+:root[data-theme="dark"] .rate.suggested::after,:root[data-focus="dark"] .rate.suggested::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--accent-neon);pointer-events:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rate.suggested::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--accent-neon);pointer-events:none}}
+.rate-q b{color:var(--label)}
+/* Bewertungsleiste dockt in Sitzungen unten an (Tab-Leiste ist dort ausgeblendet) */
+body.in-session .flash-actions.dock{position:sticky;bottom:0;z-index:5;margin-top:var(--s4);
+  padding:var(--s3) 0 calc(var(--s3) + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom, transparent, var(--bg) 18px)}
+html:has(body.in-session){scroll-padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+body.in-session .flash-actions.dock .rate-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Prüfer-Nachfrage */
+.deep-q{font-size:1.625rem;line-height:1.2}
+/* Rundenende: fehlende Kernpunkte */
+.miss-list{list-style:none;margin:var(--s2) 0 0;padding:0}
+.miss-list li{display:flex;flex-direction:column;gap:2px;padding:var(--s2) 0;box-shadow:inset 0 -.5px 0 var(--sep)}
+.miss-list li:last-child{box-shadow:none}
+.miss-list span{color:var(--label-2);font-size:var(--fs-foot)}
+@media (prefers-reduced-motion: reduce){.kp,.ans-more>summary .chev{transition:none}}
+/* ---------- Simulation: Gesprächsfluss & Prüfermodus (Welle 3) ---------- */
+.via-line{font-size:var(--fs-foot);font-weight:var(--fw-semi);color:var(--pos-text);margin-bottom:calc(-1 * var(--s2))}
+.via-mark{color:var(--pos-text);font-weight:var(--fw-bold)}
+.examiner-box{background:var(--bg);border-radius:var(--r-m);padding:var(--s4);box-shadow:inset 0 0 0 1px var(--sep)}
+.examiner-box p{font-size:var(--fs-body);line-height:1.5;margin-top:var(--s1)}
+.ex-kp{margin:var(--s3) 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:var(--s1);font-size:var(--fs-foot);color:var(--label-2)}
+.choose-list{display:flex;flex-direction:column;gap:var(--s2)}
+.choose-list .option{text-align:left}
+/* Mein Einstieg */
+.profile-field textarea{width:100%;min-height:7.5em;resize:vertical;font:inherit;font-size:var(--fs-body);line-height:1.45;padding:var(--s3);border-radius:var(--r-m);border:none;background:var(--surface);color:var(--label);box-shadow:inset 0 0 0 1px var(--sep);margin-top:var(--s2)}
+.profile-q{margin:var(--s2) 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-body)}
+.pre{white-space:pre-wrap}
+/* ---------- Welle 4: Erfolgsmoment, Prognose, Prüfungstag ---------- */
+.hero-done{display:flex;align-items:center;gap:var(--s3);font-size:2rem;font-weight:750;letter-spacing:-.03em;margin:var(--s2) 0 var(--s1)}
+.hero-done svg{width:34px;height:34px;padding:6px;border-radius:50%;background:var(--pos);color:var(--on-pos);stroke-width:3;flex:none}
+.forecast{margin:calc(-1 * var(--s2)) var(--s1) 0}
+.exam-day p{line-height:1.5}
+.check-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s1)}
+.guide-steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:var(--s3)}
+.guide-steps li b{display:block}
+.guide-steps li span{color:var(--label-2);font-size:var(--fs-body)}
+/* Uhrzeit per Auswahl (Stunde : Minute) */
+.time-pick{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s2)}
+.time-pick select{width:auto;min-width:5.5rem;font-variant-numeric:tabular-nums;font-size:var(--fs-title3);font-weight:var(--fw-semi);text-align:center;cursor:pointer}
+.time-pick span{font-size:var(--fs-title3);font-weight:var(--fw-semi)}
+.time-pick .muted{font-size:var(--fs-body);font-weight:normal}
+/* Hinweis „Mein Einstieg“ auf Start, solange nichts eingetragen ist */
+.profile-cta{background:var(--pos-soft)}
+/* „Jetzt üben“ bleibt die eine laute Sache: der Einstieg-Button tritt zurück */
+.profile-cta .btn.primary{background:var(--surface);color:var(--pos-text);min-height:var(--tap);font-size:var(--fs-body)}
+.ob .profile-field textarea{min-height:4.5em}
+/* Prüfungstag: lange Button-Texte dürfen umbrechen (schmale Spalte, iPad hochkant) */
+.exam-day .row{flex-wrap:wrap}
+.exam-day .btn{white-space:normal;text-align:center;max-width:100%}

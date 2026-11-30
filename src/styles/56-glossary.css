@@ -1,0 +1,15 @@
+.center{text-align:center}
+/* Abkürzungen und Glossar */
+abbr[title],abbr[data-abbr]{text-decoration:underline dotted;text-decoration-color:var(--label-3);text-underline-offset:3px;cursor:help}
+abbr[data-abbr]:focus-visible{outline:2px solid var(--focus,var(--primary));outline-offset:2px;border-radius:3px}
+.abbr-pop{position:absolute;z-index:70;max-width:min(320px,calc(100vw - 32px));background:var(--label);color:var(--bg);padding:var(--s2) var(--s3);border-radius:var(--r-m);font-size:var(--fs-foot);line-height:1.4;box-shadow:0 6px 20px rgba(9,39,66,.18)}
+.abbr-pop b{display:block}
+.glossary{margin:0;display:grid;gap:0}
+.glossary div{display:grid;grid-template-columns:5.5rem 1fr;gap:var(--s3);padding:var(--s2) 0;border-bottom:.5px solid var(--sep)}
+.glossary dt{font-weight:var(--fw-bold)}
+.glossary dd{margin:0;color:var(--label-2)}
+.rubric{text-align:center;margin-top:var(--s2)}
+.kern-hint{margin:var(--s2) var(--s1) 0}
+/* Glossar bricht auch lange Wörter um (320 px, WCAG 1.4.10) */
+.glossary div{grid-template-columns:4.5rem minmax(0,1fr)}
+.glossary dd{overflow-wrap:anywhere;hyphens:auto}

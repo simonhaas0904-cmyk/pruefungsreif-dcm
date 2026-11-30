@@ -1,0 +1,62 @@
+# Architektur
+
+## Laden ohne Build-Werkzeug
+
+Alle Dateien sind klassische `<script>`-Dateien (keine ES-Module), damit `index.html` auch per Doppelklick über `file://` läuft. Top-Level-`const` und Funktionen teilen sich deshalb einen globalen Gültigkeitsbereich – Namen müssen projektweit eindeutig sein.
+
+**Die Reihenfolge in `index.html` ist relevant:**
+
+1. `content/terms/_init.js` legt `TERMS = []` an, jede Gebietsdatei hängt ihre Karten an. `content/changelog.js` ist reine Dokumentation der inhaltlichen Änderungen und wird nicht mehr in die App geladen.
+2. `core/config.js` baut daraus `BY_ID`, `BY_TITLE`, `CLASSICS` und die Katalognummern.
+3. Die übrigen Module definieren nur Funktionen und Objekte. Die Views (`Start`, `Learn`, `Practice`, `Exam`, `Progress`) werden erst in `main.js` registriert.
+4. `main.js` startet die App (`init`).
+
+Eine neue Datei wird in `index.html` eingetragen; `scripts/build.mjs` übernimmt automatisch alle dort verlinkten Stylesheets und Skripte in derselben Reihenfolge.
+
+## CSS
+
+Die Dateien in `src/styles/` sind nummeriert, weil die Kaskade zählt. Die Dateien ab `50-` stammen aus späteren Überarbeitungen und überschreiben frühere Regeln gezielt. Wer eine Regel ändert, sucht deshalb erst nach dem Selektor in allen Dateien.
+
+**Zielgeräte: nur iPad und Laptop.** Es gibt keine Handy-Ansicht. Web-App-Rahmen in `59-web-shell.css` (Seitenleiste, mittiger Inhalt, 12-Spalten-Raster), je Bereich eine Datei `60–65-web-*.css`. Details, Zielgrößen und Bausteine: `docs/WEB-LAYOUT.md`. Unter 560 px zeigt `.device-hint` einen Hinweis statt der App. Neue Regeln für schmale Breiten (`max-width` unter 560 px) bitte nicht mehr anlegen.
+
+Farben, Schriftgrößen, Abstände und Radien kommen ausschließlich aus den Tokens in `00-tokens.css` (inkl. Dunkelmodus). Palette „Midnight Neon“ (fünf Grundfarben, Rollen siehe `docs/FARBPALETTE.md`): Violett steht für richtig/sicher/Fortschritt, „nicht gewusst“ ist neutral, Rot nur für Löschen und abgelaufene Zeit; Themengebiete sind bewusst neutral.
+
+## Speicher
+
+- `localStorage["pruefungsreif_v1"]` – Lernstand, Tage, Prüfungsprotokolle, Einstellungen. Wird beim Speichern mit dem Stand anderer Tabs zusammengeführt (`mergeState` in `store.js`).
+- `sessionStorage["pruefungsreif_session"]` – laufende Übungs- oder Prüfungssitzung, je Tab, max. 3 Tage alt (`core/session.js`). Übersteht Neuladen, nicht das Schließen des Tabs.
+- Alle Zugriffe laufen über `Store` (try/catch). Ohne Speicher (privates Fenster) bleibt die App nutzbar und zeigt einen Hinweis.
+- Export/Import als Code `PR1.<base64-JSON>` (`ui/import-export.js`). Seit 2.2.0 zusätzlich als **Sicherungsdatei** `pruefungsreif-sicherung-JJJJ-MM-TT.json` (JSON-Kopf + derselbe Code, `backupFileText`/`parseBackup`); Laden über die Dateiauswahl nutzt `importCode`, liest auch alte .txt-Dateien mit reinem Code.
+- `settings.installHintDone`: Installationshilfe auf Start ausgeblendet (`ui/install.js`). Läuft über die normale Einstellungs-Zusammenführung.
+
+## Lernlogik
+
+Leitner mit 5 Stufen, Intervalle 0 / 1 / 3 / 7 / 14 / 30 Tage, „sicher“ ab Stufe 3 (`core/learning.js`). Ein Themengebiet gilt als sicher ab 80 % sicheren Begriffen (`views/progress.js`).
+
+Seit 1.5.0 (Team-Review, Details in `docs/team-review/FORTSCHRITT.md`):
+- **Höchstens ein Aufstieg pro Karte und Tag** (`r.upAt`). „Sofort sicher“ bei neuen Karten und „Kenne ich“ in Lernen (`rate(id,'mark')`) führen nur auf Stufe 2.
+- **Note `'hold'`**: Prüfer-Nachfrage in Üben nicht gewusst/abgebrochen – keine Stufenänderung, morgen wieder, keine Schwachstelle.
+- **Termin-Wiederholung** (`examCap`/`effDue`): Kernthemen, deren Wiederholung am/nach dem Prüfungstag läge, werden in den letzten 4 Tagen davor fällig. Berechnet beim Lesen – alle Leser nutzen `effDue(id)` statt `r.due`.
+- **Tagesziel**: am Vorabend und am Prüfungstag nichts Neues; unter 7 Tagen werden Kernthemen auf die Tage bis zum Vorabend verteilt.
+- **Kernpunkte** (`kp`) erzeugen in Üben einen Bewertungsvorschlag (alle → Gewusst, ≥ 60 % → Unsicher, sonst Nicht gewusst).
+- **Speicher**: `S.profile` („Mein Einstieg“, Merge nach Zeitstempel `u`, im Export-Code optional). Tests: `npm test` (`scripts/test-logic.mjs`).
+
+**Tagesziel** (`dailyPlan` in `views/progress.js`): neue Begriffe je nach Abstand zur Prüfung – ohne Termin 15/Tag; unter 7 Tagen nur Kernthemen und „Aktuelle Lage“ (80/20), verteilt auf die Tage vor der Prüfung, max. 60; 7–30 Tage Kernthemen in der ersten Hälfte und der Rest bis eine Woche vorher, max. 30 (darüber max. 20); am Prüfungstag nur fällige Kernthemen. Neu + fällig höchstens 60 pro Tag, gekürzt werden nur Nicht-Kernthemen. Gerechnet wird vom Stand am Tagesbeginn (`first` = Tag des ersten echten Lernens, gesetzt in `rate()`), damit ein erledigtes Ziel nicht wieder wächst.
+
+**Prüfungssimulation** (`views/exam.js`): Modus „Prüfung“ endet nach `EXAM_CAP` (25) Begriffen oder `EXAM_MIN` (30) Minuten, Modus „Auf Zeit“ läuft 10/20/30 Minuten. Jeder Begriff ist eine Kachel-Kette (Begriff → Nachfrage → Vertiefung) aus der Prüfungsfassung `p` der Karte.
+
+## Website, Offline und Installierbarkeit
+
+`npm run build` erzeugt `dist/site/` – **dieser Ordner wird gehostet**, nicht der Projektordner (dort wären es über 60 Einzeldateien).
+
+- `index.html`: alles gebündelt (Stile, Schrift, Inhalte, Skripte); `IS_BUILD` ist hier `true`.
+- `manifest.webmanifest` + `icons/`: Name, Farben, Icons für „Zum Home-Bildschirm“ (Quelle: `src/pwa/`, `src/icons/`).
+- `sw.js`: Service Worker (Quelle: `src/pwa/sw.js`). Seite zuerst aus dem Netz, offline aus dem Cache. Die Cache-Version ist ein Hash der Seite – nach jedem Build lädt die App beim nächsten Online-Start die neue Fassung.
+
+**Update-Hinweis (seit 2.1.0):** Der Build setzt `BUILD_ID` in der Seite auf denselben Hash wie die Cache-Version des Service Workers. Übernimmt ein neuer Service Worker (`controllerchange`), prüft `checkStaleBuild()` in `main.js` die Cache-Namen: Gibt es keinen Cache mehr mit der eigenen Kennung, läuft eine ältere Fassung, und unten erscheint leise „Neue Version verfügbar · Neu laden“ (kein Zwangs-Neuladen). Beim Zurückholen der App fragt `reg.update()` nach einer neuen Fassung.
+
+**App-Begriffe erklären (seit 2.1.0):** `helpTip('Begriff')` (ui/glossary.js) erzeugt einen kleinen ?-Knopf, der die Erklärung aus `APP_HELP` im selben Popover wie die Abkürzungen zeigt. Neue Schlüssel immer in `APP_HELP` eintragen (Test prüft das). Herkunftstexte stehen zentral in `HERKUNFT` und `KERN_QUELLE` (core/config.js).
+
+Der Service Worker wird nur im Build registriert (`registerOffline` in `main.js`), damit in der Entwicklung nie eine alte Fassung aus dem Cache kommt. Lokal testen: `npm run dev`, dann http://localhost:8080/dist/site/.
+
+Sobald es Lernfortschritt gibt, bittet die App den Browser per `navigator.storage.persist()`, den Speicher nicht automatisch zu löschen (`requestPersistence`). Auf dem iPad schützt zusätzlich das Installieren auf dem Home-Bildschirm vor der 7-Tage-Löschung von Safari.

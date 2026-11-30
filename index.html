@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Prüfungsreif DCM</title>
+  <meta name="description" content="Trainer für die mündliche Prüfung im Studiengang Digital Commerce Management (DHBW Mannheim).">
+  <meta name="theme-color" content="#FBFBFA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#03172D" media="(prefers-color-scheme: dark)">
+  <meta name="application-name" content="Prüfungsreif">
+  <meta name="apple-mobile-web-app-title" content="Prüfungsreif">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="src/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="src/icons/icon-180.png">
+  <link rel="manifest" href="src/pwa/manifest.webmanifest">
+  <!-- Stile: Reihenfolge = Kaskade. Spätere Dateien (50–57) verfeinern frühere bewusst. -->
+  <link rel="stylesheet" href="src/styles/00-tokens.css">
+  <link rel="stylesheet" href="src/styles/01-base.css">
+  <link rel="stylesheet" href="src/styles/02-fonts.css">
+  <link rel="stylesheet" href="src/styles/10-appbar.css">
+  <link rel="stylesheet" href="src/styles/11-tabbar.css">
+  <link rel="stylesheet" href="src/styles/12-view-head-panel.css">
+  <link rel="stylesheet" href="src/styles/20-buttons.css">
+  <link rel="stylesheet" href="src/styles/21-toast-banner.css">
+  <link rel="stylesheet" href="src/styles/22-forms.css">
+  <link rel="stylesheet" href="src/styles/23-tags.css">
+  <link rel="stylesheet" href="src/styles/30-learn.css">
+  <link rel="stylesheet" href="src/styles/31-answer.css">
+  <link rel="stylesheet" href="src/styles/32-stats.css">
+  <link rel="stylesheet" href="src/styles/33-practice.css">
+  <link rel="stylesheet" href="src/styles/34-exam.css">
+  <link rel="stylesheet" href="src/styles/35-progress-start.css">
+  <link rel="stylesheet" href="src/styles/40-sheets.css">
+  <link rel="stylesheet" href="src/styles/41-onboarding.css">
+  <link rel="stylesheet" href="src/styles/42-about.css">
+  <link rel="stylesheet" href="src/styles/50-navigation-ia.css">
+  <link rel="stylesheet" href="src/styles/51-core-screens.css">
+  <link rel="stylesheet" href="src/styles/52-motion.css">
+  <link rel="stylesheet" href="src/styles/53-accessibility.css">
+  <link rel="stylesheet" href="src/styles/54-card-details.css">
+  <link rel="stylesheet" href="src/styles/55-layout-fixes.css">
+  <link rel="stylesheet" href="src/styles/56-glossary.css">
+  <link rel="stylesheet" href="src/styles/57-calendar.css">
+  <link rel="stylesheet" href="src/styles/58-practice-check.css">
+  <link rel="stylesheet" href="src/styles/59-web-shell.css">
+  <!-- Web-Layout je Bereich (Team-Umbau 1.8.0): eine Datei je Bereich -->
+  <link rel="stylesheet" href="src/styles/60-web-start.css">
+  <link rel="stylesheet" href="src/styles/61-web-learn.css">
+  <link rel="stylesheet" href="src/styles/62-web-practice.css">
+  <link rel="stylesheet" href="src/styles/63-web-exam.css">
+  <link rel="stylesheet" href="src/styles/64-web-progress.css">
+  <link rel="stylesheet" href="src/styles/65-web-overlays.css">
+  <link rel="stylesheet" href="src/styles/66-flow.css">
+  <link rel="stylesheet" href="src/styles/67-knowledge.css">
+  <link rel="stylesheet" href="src/styles/68-exam-coach.css">
+  <link rel="stylesheet" href="src/styles/69-atlas.css">
+  <link rel="stylesheet" href="src/styles/70-golive.css">
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <div class="app" lang="de">
+    <div class="sidebar">
+      <button class="brand" id="brandBtn" type="button" aria-label="Prüfungsreif, zur Startseite">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="prLogoSide" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17507D"/><stop offset=".55" stop-color="#092742"/><stop offset="1" stop-color="#071D31"/></linearGradient></defs>
+          <rect width="64" height="64" rx="15" fill="url(#prLogoSide)"/>
+          <rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="#FBFBFA" stroke-opacity=".14"/>
+          <rect x="14" y="16" width="30" height="36" rx="5" fill="#2B6E9C" transform="rotate(-12 29 34)"/>
+          <rect x="20" y="13" width="30" height="36" rx="5" fill="#FBFBFA"/>
+          <rect x="24" y="27" width="22" height="9" rx="2.5" fill="#D2F000" transform="rotate(-6 35 31.5)"/>
+          <path d="M27 31l5 5 10-11" fill="none" stroke="#092742" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name" aria-hidden="true">Prüfungsreif<small>DCM · DHBW Mannheim</small></span>
+      </button>
+      <nav class="tabbar" aria-label="Hauptnavigation"><div class="tabbar-inner" id="tabbar"></div></nav>
+      <div class="sidebar-foot">
+        <button class="tab side-btn" id="settingsBtn" type="button" aria-label="Einstellungen und Infos" aria-haspopup="dialog">
+          <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="tab-label">Einstellungen</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="main-col">
+      <main id="main" tabindex="-1">
+        <div id="storageBanner" class="banner" role="status" hidden>
+          <span aria-hidden="true">⚠</span>
+          <span>Dieser Browser erlaubt gerade kein Speichern (z. B. privates Fenster). Du kannst normal lernen, aber dein Fortschritt geht beim Schließen verloren. Tipp: Fortschritt in den Einstellungen als Code sichern.</span>
+        </div>
+        <div id="views"></div>
+      </main>
+    </div>
+  </div>
+  <div class="device-hint" lang="de">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="prLogoHint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17507D"/><stop offset=".55" stop-color="#092742"/><stop offset="1" stop-color="#071D31"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#prLogoHint)"/><rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="#FBFBFA" stroke-opacity=".14"/><rect x="14" y="16" width="30" height="36" rx="5" fill="#2B6E9C" transform="rotate(-12 29 34)"/><rect x="20" y="13" width="30" height="36" rx="5" fill="#FBFBFA"/><rect x="24" y="27" width="22" height="9" rx="2.5" fill="#D2F000" transform="rotate(-6 35 31.5)"/><path d="M27 31l5 5 10-11" fill="none" stroke="#092742" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>Prüfungsreif ist für iPad und Laptop gemacht</h1>
+    <p>Öffne die App auf einem iPad oder Laptop – oder mach das Fenster breiter.</p>
+  </div>
+  <div id="toastRegion" aria-live="polite" class="sr-only" lang="de"></div>
+  <div id="overlayRoot" lang="de"></div>
+
+  <!-- Skripte: Reihenfolge ist relevant. Erst Inhalte, dann App-Module; main.js startet die App. -->
+  <script src="src/content/terms/_init.js"></script>
+  <script src="src/content/terms/rechnungswesen.js"></script>
+  <script src="src/content/terms/recht.js"></script>
+  <script src="src/content/terms/vwl.js"></script>
+  <script src="src/content/terms/strategie.js"></script>
+  <script src="src/content/terms/marketing.js"></script>
+  <script src="src/content/terms/digital.js"></script>
+  <script src="src/content/terms/finanzierung.js"></script>
+  <script src="src/content/terms/personal.js"></script>
+  <script src="src/content/terms/projekt.js"></script>
+  <script src="src/content/terms/logistik.js"></script>
+  <script src="src/content/terms/aktuell.js"></script>
+  <script src="src/js/core/config.js"></script>
+  <script src="src/js/core/store.js"></script>
+  <script src="src/js/core/learning.js"></script>
+  <script src="src/js/core/utils.js"></script>
+  <script src="src/js/core/theme.js"></script>
+  <script src="src/js/core/navigation.js"></script>
+  <script src="src/js/ui/glossary.js"></script>
+  <script src="src/js/ui/answer.js"></script>
+  <script src="src/js/ui/knowledge.js"></script>
+  <script src="src/js/views/learn.js"></script>
+  <script src="src/js/views/start.js"></script>
+  <script src="src/js/ui/overlays.js"></script>
+  <script src="src/js/ui/settings.js"></script>
+  <script src="src/js/ui/datepicker.js"></script>
+  <script src="src/js/views/practice.js"></script>
+  <script src="src/js/views/exam.js"></script>
+  <script src="src/js/ui/contrast.js"></script>
+  <script src="src/js/core/session.js"></script>
+  <script src="src/js/views/progress.js"></script>
+  <script src="src/js/ui/atlas.js"></script>
+  <script src="src/js/ui/import-export.js"></script>
+  <script src="src/js/ui/onboarding.js"></script>
+  <script src="src/js/ui/about.js"></script>
+  <script src="src/js/ui/profile.js"></script>
+  <script src="src/js/ui/exam-day.js"></script>
+  <script src="src/js/ui/install.js"></script>
+  <script src="src/js/main.js"></script>
+</body>
+</html>

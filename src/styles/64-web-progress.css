@@ -1,0 +1,148 @@
+/* ==========================================================================
+   64-web-progress – Fortschritt als Web-Dashboard (ab 1.8.0)
+   Aufbau: Kennzahlen-Reihe (.pr-kpis: Lernstand groß + 3 Kacheln, gleich hoch)
+           · Info-Zeile (.pr-info) · .wgrid: Themengebiete (c-7) | Diagramme (c-5)
+           · Schwachstellen (c-6) | Prüfungssimulationen (c-6)
+   ========================================================================== */
+#view-fortschritt .view-head{margin-bottom:var(--s5)}
+
+/* ---------- Kennzahlen-Reihe ---------- */
+#view-fortschritt .pr-kpis{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:var(--s5);align-items:stretch}
+#view-fortschritt .pr-hero{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s3)}
+#view-fortschritt .pr-hero-top{display:flex;flex-direction:column;gap:var(--s2)}
+#view-fortschritt .pr-hero .hero-n{margin-top:var(--s1)}
+#view-fortschritt .pr-hero .today-n{font-size:3.25rem}
+#view-fortschritt .pr-hero .delta{margin:0;font-size:var(--fs-foot)}
+#view-fortschritt .pr-hero .sbar{height:12px;border-radius:6px;background:var(--track)}
+#view-fortschritt .pr-hero .sbar span{border-radius:6px}
+#view-fortschritt .pr-hero .legend{margin:0;gap:var(--s1) var(--s3)}
+#view-fortschritt .pr-hero .legend > .pr-seen{white-space:nowrap;margin-left:auto}
+/* Kachel: Beschriftung oben links, Symbol oben rechts, Zahl unten groß */
+#view-fortschritt .pr-kpi{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;grid-template-areas:"lbl ico" "num num";gap:var(--s2) var(--s3)}
+#view-fortschritt .pr-kpi b{grid-area:num;align-self:end;font-size:2.75rem;font-weight:var(--fw-bold);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+#view-fortschritt .pr-kpi > span:last-child{grid-area:lbl;font-size:var(--fs-foot);font-weight:var(--fw-semi);color:var(--label-2);line-height:1.3;padding-top:2px}
+#view-fortschritt .pr-kpi-ico{grid-area:ico;display:grid;place-items:center;width:32px;height:32px;border-radius:var(--r-s);background:var(--primary);color:var(--on-primary)}
+#view-fortschritt .pr-kpi-ico svg{width:18px;height:18px}
+
+/* Info-Zeile: Erklärung „sicher“, ruhig und klein */
+#view-fortschritt .pr-info{display:flex;gap:var(--s2);align-items:flex-start;margin:var(--s4) 0 var(--s5);padding:var(--s3) var(--s4);border-radius:var(--r-m);background:var(--grad-mist);box-shadow:inset 3px 0 0 var(--label),0 0 0 1px var(--line);color:var(--label-2);font-size:var(--fs-foot);line-height:1.45}
+#view-fortschritt .pr-info svg{flex:none;width:16px;height:16px;margin-top:1px;color:var(--label)}
+#view-fortschritt .pr-info b{color:var(--label);font-weight:var(--fw-semi)}
+
+/* ---------- Karten im Raster ---------- */
+#view-fortschritt .wcard-head{flex-wrap:wrap}
+#view-fortschritt .wcard-head .fine{font-variant-numeric:tabular-nums}
+#view-fortschritt .wcard-head .btn.primary{min-height:40px;font-size:var(--fs-body);padding:0 var(--s4)}
+/* Neon-Leitsystem (02): „Schwachstellen üben“ ist das eine Signal (N1); ohne Schwachstellen die erste Simulation */
+#view-fortschritt #prWeak,#view-fortschritt:not(:has(#prWeak)) .pr-empty #prExam{background:var(--accent-neon);color:var(--on-neon);box-shadow:inset 0 0 0 1.5px var(--neon-edge),var(--neon-glow)}
+#view-fortschritt #prWeak:hover,#view-fortschritt:not(:has(#prWeak)) .pr-empty #prExam:hover{background:var(--accent-neon);opacity:1;filter:brightness(.96) saturate(1.05)}
+#view-fortschritt .pr-cats,#view-fortschritt .pr-weak,#view-fortschritt .pr-exams{display:flex;flex-direction:column}
+
+/* Themengebiete: eine Zeile je Gebiet – Name | Balken | Wert | Üben */
+#view-fortschritt .cat-prog{margin:0 calc(-1 * var(--s3))}
+#view-fortschritt .cat-prog-btn{grid-template-columns:minmax(0,15rem) minmax(0,1fr) 3rem 1rem;row-gap:0;min-height:46px;padding:var(--s1) var(--s3);border-radius:var(--r-s);box-shadow:none;cursor:pointer;transition:background var(--t-fast) var(--ease)}
+#view-fortschritt .cat-prog li + li{border-top:1px solid var(--line)}
+#view-fortschritt .cat-prog-btn:hover{background:var(--surface-2)}
+#view-fortschritt .cat-prog-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+#view-fortschritt .cp-name{font-size:var(--fs-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#view-fortschritt .cp-bar{grid-column:auto;grid-row:auto}
+#view-fortschritt .cp-bar .sbar{height:8px;background:var(--track)}
+#view-fortschritt .cp-val{font-size:var(--fs-foot)}
+#view-fortschritt .cp-go{font-size:1.25rem;line-height:1;color:var(--label-3);text-align:right;transition:color var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
+#view-fortschritt .cat-prog-btn:hover .cp-go,#view-fortschritt .cat-prog-btn:focus-visible .cp-go{color:var(--label);transform:translateX(2px)}
+#view-fortschritt .pr-foot{margin-top:auto;padding-top:var(--s3)}
+
+/* Diagramme rechts übereinander, gemeinsam so hoch wie die Themengebiete */
+#view-fortschritt .pr-charts{display:flex;flex-direction:column;gap:var(--s5)}
+#view-fortschritt .pr-chart{flex:1;display:flex;flex-direction:column;position:relative}
+#view-fortschritt .pr-chart-empty{position:absolute;left:var(--s5);right:var(--s5);top:50%;transform:translateY(-30%);margin:0;text-align:center;font-size:var(--fs-foot);color:var(--label-2);z-index:1}
+#view-fortschritt .pr-chart-empty + .bars .bar-track{background:none}
+#view-fortschritt .pr-chart .wcard-head{margin-bottom:var(--s2)}
+#view-fortschritt .bars{flex:1;min-height:150px;margin-top:0;gap:var(--s1);padding-top:var(--s2)}
+#view-fortschritt .bar-track{position:relative;flex-direction:column;align-items:center;justify-content:flex-end;border-bottom:1px solid var(--sep);background:linear-gradient(var(--sep),var(--sep)) 0 50%/100% 1px no-repeat}
+#view-fortschritt .bar{max-width:22px;border-radius:5px 5px 2px 2px;background:var(--pos);opacity:.55}
+#view-fortschritt .bar.alt{background:var(--lern);opacity:.7}
+#view-fortschritt .bar.now{opacity:1}
+#view-fortschritt .bar-v{font-size:var(--fs-caption);font-weight:var(--fw-semi);color:var(--label-2);line-height:1;margin-bottom:4px;font-variant-numeric:tabular-nums;min-height:1em}
+#view-fortschritt .is-now .bar-v{color:var(--label)}
+#view-fortschritt .bar-col small{font-size:var(--fs-caption);color:var(--label-2);margin-top:var(--s1)}
+#view-fortschritt .is-now small{color:var(--label);font-weight:var(--fw-semi)}
+
+/* Schwachstellen */
+#view-fortschritt .pr-weak .mini-list{margin:0;display:grid;grid-template-columns:minmax(0,1fr)}
+#view-fortschritt .pr-weak .mini-list li{justify-content:space-between;flex-wrap:nowrap;min-height:44px;padding:var(--s1) 0;box-shadow:none;border-top:1px solid var(--line)}
+#view-fortschritt .pr-weak .mini-list li:first-child{border-top:none}
+#view-fortschritt .pr-weak .mini-list .link{text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#view-fortschritt .pr-weak .mini-list .fine{flex:none;padding:2px var(--s2);border-radius:999px;background:var(--surface-2);font-variant-numeric:tabular-nums}
+
+/* Prüfungssimulationen */
+#view-fortschritt .exam-hist{margin:0}
+#view-fortschritt .exam-hist li{grid-template-columns:3.25rem minmax(60px,1fr) 3.5rem minmax(0,9.5rem);min-height:44px;border-top:1px solid var(--line)}
+#view-fortschritt .exam-hist li:first-child{border-top:none}
+#view-fortschritt .eh-bar{height:8px;border-radius:4px}
+#view-fortschritt .exam-hist b{text-align:right}
+#view-fortschritt .exam-hist .muted{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+#view-fortschritt .pr-exam-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin-bottom:var(--s4)}
+#view-fortschritt .pr-exam-sum > div{display:flex;flex-direction:column;gap:2px;padding:var(--s3) var(--s4);border-radius:var(--r-m);background:var(--surface-2)}
+#view-fortschritt .pr-exam-sum b{font-size:var(--fs-title3,1.375rem);font-weight:var(--fw-bold);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+#view-fortschritt .pr-exam-sum span{font-size:var(--fs-caption);color:var(--label-2)}
+#view-fortschritt .pr-exam-new{margin-top:auto;align-self:flex-start;background:var(--surface-2)}
+#view-fortschritt .pr-exam-new:hover{background:var(--surface-press)}
+#view-fortschritt .exam-hist{margin-bottom:var(--s4)}
+
+/* Leere Zustände: mittig, ruhig, mit Symbol */
+#view-fortschritt .pr-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3);text-align:center;padding:var(--s5) var(--s4);min-height:180px;border:1.5px dashed var(--sep);border-radius:var(--r-m)}
+#view-fortschritt .pr-empty svg{width:28px;height:28px;color:var(--label);padding:10px;box-sizing:content-box;border-radius:50%;background:var(--surface-2)}
+#view-fortschritt .pr-empty .btn{background:var(--surface-2)}
+#view-fortschritt .pr-empty .btn:hover{background:var(--surface-press)}
+#view-fortschritt .pr-empty p{margin:0;max-width:36ch;font-size:var(--fs-body)}
+
+/* ---------- Laptop klein / iPad quer ---------- */
+@media (max-width:1279px){
+  #view-fortschritt .pr-kpis{gap:var(--s4)}
+  #view-fortschritt .pr-kpi b{font-size:2.125rem}
+  #view-fortschritt .pr-kpi{padding:var(--s4) var(--s5) var(--s4) var(--s4)}
+  #view-fortschritt .cat-prog-btn{grid-template-columns:minmax(0,12.5rem) minmax(0,1fr) 3rem 1rem}
+  #view-fortschritt .exam-hist li{grid-template-columns:3.25rem minmax(48px,1fr) 3.25rem minmax(0,auto)}
+}
+@media (max-width:1179px){
+  #view-fortschritt .pr-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #view-fortschritt .pr-hero{grid-column:1/-1}
+  #view-fortschritt .pr-hero .legend > .pr-seen{margin-left:var(--s2)}
+  /* Gebiete volle Breite, Diagramme darunter nebeneinander, Listen untereinander */
+  #view-fortschritt .wgrid > .c-7,#view-fortschritt .wgrid > .c-5,#view-fortschritt .wgrid > .c-6{grid-column:span 12}
+  #view-fortschritt .pr-charts{flex-direction:row;gap:var(--s4)}
+  #view-fortschritt .pr-chart{min-width:0}
+  #view-fortschritt .pr-charts .pr-chart:first-child{flex:1.6}
+  #view-fortschritt .bars{min-height:150px}
+  #view-fortschritt .cat-prog-btn{grid-template-columns:minmax(0,16rem) minmax(0,1fr) 3rem 1rem}
+}
+/* ---------- iPad hochkant: Spalten untereinander ---------- */
+@media (max-width:1023px){
+  #view-fortschritt .wgrid > .c-7,#view-fortschritt .wgrid > .c-5,#view-fortschritt .wgrid > .c-6{grid-column:span 12}
+  #view-fortschritt .pr-kpis{gap:var(--s3)}
+  #view-fortschritt .pr-kpi{padding:var(--s4)}
+  #view-fortschritt .cat-prog-btn{grid-template-columns:minmax(0,16rem) minmax(0,1fr) 3rem 1rem}
+  #view-fortschritt .pr-charts{flex-direction:column}
+  #view-fortschritt .bars{min-height:140px}
+  #view-fortschritt .pr-kpi b{font-size:2.25rem}
+  #view-fortschritt .pr-empty{min-height:140px}
+}
+
+/* Breite Reihe (≥ 1180 px): Kacheln stehen neben der großen Lernstand-Karte und sind schmal –
+   Symbol oben, Zahl mit Beschriftung unten (Beschriftung bleibt einzeilig) */
+@media (min-width:1180px){
+  #view-fortschritt .pr-kpi{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;grid-template-areas:"ico" "num" "lbl";gap:var(--s1)}
+  #view-fortschritt .pr-kpi-ico{justify-self:start;width:36px;height:36px}
+  #view-fortschritt .pr-kpi > span:last-child{padding-top:0;font-weight:var(--fw-reg)}
+}
+/* QA Projektleitung: ab 1180 px stehen die drei Kacheln gestapelt rechts neben der Lernstand-Karte
+   (vorher gleich hoch gestreckt und innen leer) – je Kachel eine Zeile: Symbol · Zahl · Beschriftung */
+@media (min-width:1180px){
+  #view-fortschritt .pr-kpis{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-auto-rows:auto;gap:var(--s3) var(--s5)}
+  #view-fortschritt .pr-hero{grid-row:span 3}
+  #view-fortschritt .pr-kpi{grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"ico num lbl";align-items:center;gap:var(--s4);padding:var(--s3) var(--s5)}
+  #view-fortschritt .pr-kpi b{align-self:center;font-size:2rem;min-width:2.2ch}
+  #view-fortschritt .pr-kpi > span:last-child{font-size:var(--fs-body)}
+}

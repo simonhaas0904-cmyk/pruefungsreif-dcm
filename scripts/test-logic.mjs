@@ -1,0 +1,223 @@
+// Logik-Tests ohne Browser: lädt Inhalte und Kernmodule in eine vm (wie im Browser in einem gemeinsamen
+// Gültigkeitsbereich) und prüft Lernlogik, Tagesziel, Termin-Wiederholung, Zusammenführen und Import.
+// Aufruf: npm test  (bzw. node scripts/test-logic.mjs) – Exit-Code 1 bei Fehlern.
+import { readFileSync, readdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = p => readFileSync(join(ROOT, p), 'utf8');
+
+/* Reihenfolge wie in index.html; DOM-Module werden nur so weit geladen, wie die Logik sie braucht */
+const html = read('index.html');
+const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1])
+  .filter(p => p.startsWith('src/content/') || /core\/(config|store|learning|utils)\.js$|views\/(practice|exam|progress)\.js$|ui\/(glossary|import-export|profile|exam-day)\.js$/.test(p));
+
+const mem = new Map();
+const noop = () => {};
+const el = new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => '' : el, apply: () => el });
+const ctx = vm.createContext({
+  console, SETTINGS_EXT: [], TextEncoder, TextDecoder, setTimeout: noop, clearTimeout: noop, setInterval: noop, clearInterval: noop,
+  localStorage: { getItem: k => mem.has(k) ? mem.get(k) : null, setItem: (k, v) => mem.set(k, String(v)), removeItem: k => mem.delete(k) },
+  sessionStorage: { getItem: () => null, setItem: noop, removeItem: noop },
+  document: { addEventListener: noop, querySelector: () => null, querySelectorAll: () => [], createElement: () => el, body: el },
+  window: { addEventListener: noop, claude: undefined, matchMedia: () => ({ matches: false, addEventListener: noop }), scrollTo: noop },
+  navigator: {}, location: { hash: '' }, btoa: s => Buffer.from(s, 'binary').toString('base64'), atob: s => Buffer.from(s, 'base64').toString('binary'),
+});
+const src = scripts.map(read).join('\n;\n');
+vm.runInContext(src + `
+;globalThis.__ = { get S(){ return S; }, set S(v){ S = v; }, TERMS, BY_ID, CLASSICS, rate, level, effDue, examCap, EXAM_WINDOW,
+  dailyPlan, dueIds, DUE_CAP, Practice, MINI_ROUND, scaffoldHTML, coreSafe, coreForecast, learnDays14, buildStudyPlanICS, backupDue, nextIntervalLabel, mergeState, defaultState, today, localISO, isFocusTerm,
+  exportCode: typeof exportCode==='function'?exportCode:null, importCode: typeof importCode==='function'?importCode:null };`, ctx, { filename: 'bundle.js' });
+const A = ctx.__;
+
+let fails = 0, passes = 0;
+const ok = (cond, name) => { if (cond) passes++; else { fails++; console.log('✗ ' + name); } };
+const fresh = () => { A.S = A.defaultState(); };
+const iso = days => A.localISO(new Date(Date.now() + days * 864e5));
+const d = A.today();
+const core = A.TERMS.find(t => t.f), rest = A.TERMS.find(t => !t.f && t.c !== 'aktuell');
+
+/* ---- rate(): Stufen ---- */
+fresh(); A.rate(core.id, 3); ok(A.S.cards[core.id].b === 2 && A.S.cards[core.id].due === d + 3, 'neu + Gewusst → Stufe 2, in 3 Tagen');
+A.S.cards[core.id].upAt = d - 1; A.rate(core.id, 3); ok(A.level(core.id) === 'sicher', 'zweimal Gewusst (an zwei Tagen) → sicher');
+fresh(); A.rate(core.id, 4); ok(A.S.cards[core.id].b === 2 && A.level(core.id) === 'lernend', 'neu + Sofort sicher → nur Stufe 2 (nicht sicher)');
+A.rate(core.id, 4); ok(A.S.cards[core.id].b === 2, 'am selben Tag kein zweiter Aufstieg');
+A.S.cards[core.id].upAt = d - 1; A.rate(core.id, 4); ok(A.S.cards[core.id].b === 4, 'bekannt + Sofort sicher (anderer Tag) → +2 Stufen');
+fresh(); A.rate(core.id, 'mark', { count: false }); A.rate(core.id, 4); A.rate(core.id, 3); ok(A.S.cards[core.id].b === 2, '„Kenne ich“ + Sofort sicher + Gewusst am selben Tag → bleibt Stufe 2');
+fresh(); A.S.cards[core.id] = { b: 3, due: d, seen: 3, ok: 3, ng: 0, last: d - 7 }; A.rate(core.id, 'hold'); { const r = A.S.cards[core.id]; ok(r.b === 3 && r.due === d + 1 && r.ng === 0, 'Nachfrage nicht gewusst: Stufe bleibt, morgen wieder, keine Schwachstelle'); }
+fresh(); A.rate(core.id, 'mark', { count: false }); ok(A.S.cards[core.id].b === 2 && A.S.cards[core.id].due === d + 3 && !A.S.days[d], '„Kenne ich“ → Stufe 2, in 3 Tagen, zählt nicht als Lerntag');
+ok(A.S.cards[core.id].first == null, '„Kenne ich“ setzt kein first (Tagesziel unverändert)');
+fresh(); A.rate(core.id, 1); ok(A.S.cards[core.id].b === 1 && A.S.cards[core.id].due === d, 'Nicht gewusst → Stufe 1, heute fällig');
+ok(A.nextIntervalLabel(rest.id, 4) === 'in 3 Tagen', 'Button-Beschriftung Sofort sicher bei neuem Begriff = 3 Tage');
+
+/* ---- Termin-Wiederholung (effDue) ---- */
+fresh(); A.S.settings.examDate = iso(10);
+A.S.cards[core.id] = { b: 5, due: d + 25, last: d - 5, seen: 4, ok: 4, ng: 0 };
+let e = A.effDue(core.id); ok(e >= d + 10 - A.EXAM_WINDOW - 1 && e <= d + 9, `Kernthema mit Wiederholung nach der Prüfung wird vorgezogen (${e - d})`);
+A.S.cards[rest.id] = { b: 5, due: d + 25, last: d - 5, seen: 4, ok: 4, ng: 0 };
+ok(A.effDue(rest.id) === d + 25, 'Nicht-Kernthema bleibt unverändert');
+A.S.cards[core.id] = { b: 5, due: d + 25, last: d + 10 - A.EXAM_WINDOW, seen: 4, ok: 4, ng: 0 };
+ok(A.effDue(core.id) === d + 25, 'im Fenster schon wiederholt → nicht erneut vorgezogen');
+A.S.cards[core.id] = { b: 2, due: d + 3, last: d, seen: 1, ok: 1, ng: 0 };
+ok(A.effDue(core.id) === d + 3, 'Fälligkeit vor der Prüfung bleibt');
+A.S.settings.examDate = iso(2); A.S.cards[core.id] = { b: 5, due: d + 30, last: d - 20, seen: 4, ok: 4, ng: 0 };
+e = A.effDue(core.id); ok(e >= d && e <= d + 1, 'Prüfung in 2 Tagen → fällig heute oder morgen, nie in der Vergangenheit');
+ok(A.dueIds().includes(core.id) === (e <= d), 'dueIds nutzt effDue');
+A.S.settings.examDate = iso(0); ok(A.effDue(core.id) === d + 30, 'am Prüfungstag kein Vorziehen');
+A.S.settings.examDate = ''; ok(A.effDue(core.id) === d + 30, 'ohne Termin kein Vorziehen');
+fresh(); A.S.settings.examDate = iso(20);
+A.S.cards[core.id] = { b: 3, due: d, last: d - 7, seen: 3, ok: 3, ng: 0 };
+ok(A.nextIntervalLabel(core.id, 4) !== 'in 30 Tagen', 'Button-Beschriftung zeigt vorgezogenen Termin');
+
+fresh(); A.S.settings.examDate = iso(2); A.rate(core.id, 'mark', { count: false });
+ok(A.effDue(core.id) <= d + 1, '„Kenne ich“ 2 Tage vor der Prüfung → Abfrage noch vor der Prüfung');
+/* Last im Fenster: alle Kernthemen sicher, Wiederholung nach der Prüfung → je Tag höchstens etwa die Hälfte */
+fresh(); A.S.settings.examDate = iso(12);
+A.CLASSICS.forEach(t => { A.S.cards[t.id] = { b: 5, due: d + 40, last: d - 3, seen: 5, ok: 5, ng: 0 }; });
+const perDay = {}; A.CLASSICS.forEach(t => { const x = A.effDue(t.id); perDay[x] = (perDay[x] || 0) + 1; });
+ok(Object.keys(perDay).length >= 3 && Math.max(...Object.values(perDay)) <= Math.ceil(A.CLASSICS.length * 0.5), `Fensterlast verteilt: ${JSON.stringify(Object.values(perDay))}`);
+
+/* ---- dailyPlan ---- */
+fresh(); let p = A.dailyPlan(); ok(p.newCards === 15 && p.total === 15, 'ohne Termin 15 neue');
+fresh(); A.S.settings.examDate = iso(3); p = A.dailyPlan(); ok(p.focus && p.newCards > 0, 'unter 7 Tagen: Fokusmodus');
+fresh(); A.S.settings.examDate = iso(0); p = A.dailyPlan(); ok(p.newCards === 0, 'Prüfungstag: nichts Neues');
+fresh(); A.S.settings.examDate = iso(1); p = A.dailyPlan(); ok(p.newCards === 0, 'Vorabend: nichts Neues');
+fresh(); A.S.settings.examDate = iso(4); p = A.dailyPlan(); ok(p.newCards === Math.ceil(A.TERMS.filter(A.isFocusTerm).length / 3), 'unter 7 Tagen: Kernthemen auf die Tage bis zum Vorabend verteilt');
+fresh(); A.rate(core.id, 3); A.rate(core.id, 1); A.rate(core.id, 3); ok(A.S.cards[core.id].due === d + 1, 'nach Aufstieg + Nicht gewusst + Gewusst am selben Tag: morgen wieder (nicht heute)');
+
+/* ---- Ideen-Team 2: Comeback-Plan (fällige Karten pro Tag gedeckelt) ---- */
+{ const backlogState = () => { fresh(); A.TERMS.slice(0, 150).forEach((t, i) => { A.S.cards[t.id] = { b: 1 + (i % 4), due: d - 3, last: d - 10, first: d - 20, seen: 3, ok: 2, ng: 1 }; }); A.S.days[d - 9] = 5; };
+  const focusDue = () => A.TERMS.slice(0, 150).filter(A.isFocusTerm).length;
+  backlogState(); let q = A.dailyPlan();
+  ok(q.due === A.DUE_CAP && q.backlog === 150 - A.DUE_CAP && q.catchUpDays === Math.ceil((150 - A.DUE_CAP) / A.DUE_CAP), `150 fällig → heute ${A.DUE_CAP}, Rest verteilt (${q.due}/${q.backlog}/${q.catchUpDays})`);
+  ok(q.comeback === true, 'nach Pause: Comeback-Hinweis');
+  ok(A.dueIds().length === 150, 'Leitner-Daten unverändert: alle 150 bleiben fällig');
+  { const fc = Math.min(focusDue(), A.DUE_CAP); ok(q.dueList.slice(0, fc).length === fc && q.dueList.filter(id => A.isFocusTerm(A.BY_ID[id])).length === fc, `Kernthemen zuerst (${fc} im Tagesplan)`); }
+  /* Nach dem Abarbeiten der 40 rücken heute keine weiteren nach */
+  q.dueList.forEach(id => { A.S.cards[id].upAt = d - 1; A.rate(id, 3); });
+  q = A.dailyPlan(); ok(q.due === 0 && q.total === q.newCards, `Gedeckeltes Ziel erledigt → keine weiteren Wiederholungen heute (due ${q.due}, total ${q.total})`);
+  ok(A.dueIds().length === 150 - A.DUE_CAP, 'Rest bleibt fällig für die Folgetage');
+  /* Nicht gewusste Karten von heute bleiben im Plan, auch wenn das Kontingent aufgebraucht ist */
+  backlogState(); q = A.dailyPlan(); const first = q.dueList[0]; A.rate(first, 1); q = A.dailyPlan();
+  ok(q.dueList.includes(first) && q.due === A.DUE_CAP, 'heute nicht gewusst: bleibt drin, Kontingent unverändert');
+  /* Ohne Rückstand: unverändert */
+  fresh(); A.TERMS.slice(0, 20).forEach(t => { A.S.cards[t.id] = { b: 2, due: d, last: d - 3, first: d - 6, seen: 1, ok: 1, ng: 0 }; });
+  q = A.dailyPlan(); ok(q.due === 20 && q.backlog === 0 && !q.comeback, 'unter der Grenze: keine Kürzung');
+  /* Prüfungsnähe: in der letzten Woche werden Kernthemen nie verschoben */
+  backlogState(); A.S.settings.examDate = iso(4); q = A.dailyPlan();
+  ok(q.focus && A.dueIds().filter(id => A.isFocusTerm(A.BY_ID[id])).every(id => q.dueList.includes(id)), 'letzte Woche: alle fälligen Kernthemen im Plan');
+  backlogState(); A.S.settings.examDate = iso(1); q = A.dailyPlan(); ok(q.newCards === 0 && q.focus, 'Vorabend mit Rückstand: nichts Neues');
+  backlogState(); A.S.settings.examDate = iso(0); q = A.dailyPlan(); ok(q.dueList.every(id => A.isFocusTerm(A.BY_ID[id])) && q.newCards === 0, 'Prüfungstag mit Rückstand: nur Kernthemen, nichts Neues');
+  /* Kein Vorwurf ohne Pause: Rückstand ohne Lernpause → kein Comeback-Satz */
+  backlogState(); A.S.days[d - 1] = 3; q = A.dailyPlan(); ok(q.backlog > 0 && !q.comeback, 'Rückstand ohne Pause: kein „wieder da“'); }
+
+/* ---- Ideen-Team 2: Sanfter Anfang, Mini-Runde, Denkraum ---- */
+{ fresh(); A.TERMS.slice(0, 12).forEach((t, i) => { A.S.cards[t.id] = { b: 1 + (i % 5), due: d, last: d - 4, first: d - 30, seen: 4, ok: 3, ng: i % 5 === 1 ? 0 : 1 }; });
+  const q = A.Practice.buildQueue('smart', '', 'goal'), bs = q.map(id => A.S.cards[id] ? A.S.cards[id].b : 0);
+  const due = q.filter(id => A.S.cards[id]).map(id => A.S.cards[id].b).sort((x, y) => x - y), med = due[Math.floor(due.length / 2)];
+  ok(bs[0] >= med && bs[1] >= med && bs[0] >= 3, `sanfter Anfang: erste zwei Karten fast sicher (${bs.slice(0, 4).join(',')}, Median ${med})`);
+  ok(new Set(q).size === q.length && q.length === A.dailyPlan().total, 'Tagesziel-Warteschlange vollständig, ohne Doppelte');
+  const mini = A.Practice.buildQueue('smart', '', A.MINI_ROUND);
+  ok(mini.length === A.MINI_ROUND && mini.every(id => q.includes(id)) && A.S.cards[mini[0]].b >= 3, 'Mini-Runde: 5 aus dem Tagesziel, sanfter Anfang');
+  const next = A.Practice.buildQueue('smart', '', A.MINI_ROUND, mini);
+  ok(next.length === A.MINI_ROUND && !next.some(id => mini.includes(id)), '„Noch 5“ lässt schon Geübtes aus');
+  fresh(); A.TERMS.slice(0, 3).forEach(t => { A.S.cards[t.id] = { b: 5, due: d, last: d - 4, first: d - 30, seen: 4, ok: 4, ng: 0 }; });
+  ok(A.Practice.buildQueue('weak', '', 20).length === 0, 'Schwachstellen: kein sanfter Anfang mit sicheren Karten');
+  const withKp = A.TERMS.find(t => Array.isArray(t.kp) && t.kp.length > 1), s = A.scaffoldHTML(withKp);
+  ok(/scaffold-steps/.test(s) && s.includes(`${withKp.kp.length} Kernpunkte`) && (s.match(/<i><\/i>/g) || []).length === withKp.kp.length, 'Denkraum: Gerüst und Kernpunkt-Anzahl');
+  ok(!/scaffold-kp/.test(A.scaffoldHTML(withKp, { kp: false })) && A.scaffoldHTML(null) === '', 'Denkraum: ohne Kernpunkte / ohne Begriff'); }
+
+/* ---- mergeState ---- */
+const base = A.defaultState(), mine = A.defaultState();
+base.cards.a = { b: 3, u: 200 }; mine.cards.a = { b: 1, u: 100 };
+base.cards.b = { b: 1, u: 100 }; mine.cards.b = { b: 2, u: 300 };
+let m = A.mergeState(base, mine); ok(m.cards.a.b === 3 && m.cards.b.b === 2, 'Merge: je Karte gewinnt der neuere Stand');
+mine.resetAt = 500; m = A.mergeState(base, mine); ok(m.cards.a.b === 1, 'Merge: eigener jüngerer Reset gilt vollständig');
+
+/* ---- Export / Import ---- */
+if (A.exportCode && A.importCode) {
+  fresh(); A.rate(core.id, 3); A.rate(rest.id, 1);
+  const code = A.exportCode(); ok(/^PR1\./.test(code), 'Export-Code beginnt mit PR1.');
+  fresh(); const r = A.importCode(code);
+  ok(r !== false && A.S.cards[core.id] && A.S.cards[core.id].b === 2 && A.S.cards[rest.id].b === 1, 'Import stellt Lernstand wieder her');
+} else ok(false, 'exportCode/importCode nicht gefunden');
+
+/* ---- Mein Einstieg: Merge, Export, Import ---- */
+{ const b = A.defaultState(), m = A.defaultState();
+  b.profile = { firma: 'neu', u: 300 }; m.profile = { firma: 'alt', u: 100 };
+  ok(A.mergeState(b, m).profile.firma === 'neu', 'Profil: neuerer Stand aus anderem Tab gewinnt');
+  delete m.profile; ok(A.mergeState(b, m).profile.firma === 'neu', 'Profil: Tab ohne Profil löscht es nicht');
+  fresh(); A.S.profile = { firma: 'Firma X', ba: 'BA', u: 1 }; const code = A.exportCode();
+  fresh(); A.importCode(code); ok(A.S.profile && A.S.profile.firma === 'Firma X', 'Profil übersteht Export/Import');
+  A.S.profile = { firma: 'bleibt', u: 1 }; A.S.cards = {}; const c2 = 'PR1.' + Buffer.from(JSON.stringify({ cards: {} })).toString('base64');
+  A.importCode(c2); ok(A.S.profile.firma === 'bleibt', 'Import ohne Profil behält vorhandenes'); }
+
+/* ---- Welle 4: Kennzahl, Prognose, Kalender, Sicherung ---- */
+fresh(); A.rate(core.id, 3); A.S.cards[core.id].upAt = d - 1; A.rate(core.id, 3); ok(A.coreSafe() === 1, 'Kernthemen sicher zählt nur sichere Kernthemen');
+fresh(); A.S.settings.examDate = iso(20); ok(A.coreForecast() === null, 'Prognose erst ab 5 Lerntagen');
+for (let k = 0; k < 5; k++) A.S.days[d - k] = 3; ok(typeof A.coreForecast() === 'string', 'Prognose ab 5 Lerntagen');
+A.S.settings.examDate = iso(4); ok(A.coreForecast() === null, 'keine Prognose in den letzten 5 Tagen');
+A.S.settings.examDate = iso(10); { const ics = A.buildStudyPlanICS('18:30');
+  ok(/BEGIN:VCALENDAR/.test(ics) && /RRULE:FREQ=DAILY/.test(ics) && (ics.match(/BEGIN:VEVENT/g) || []).length === 5 && /T183000/.test(ics) && /DURATION:PT20M/.test(ics) && /\r\n$/.test(ics), 'Kalenderdatei: täglich + 2 Generalproben + Vorabend + Prüfung'); }
+{ const ics = A.buildStudyPlanICS('21:00'); ok(/BEGIN:VALARM/.test(ics) && /EXDATE:/.test(ics) && /T190000/.test(ics), 'Kalender: Alarme, Generalprobe ersetzt Übung, Vorabend nicht spät'); }
+A.S.settings.examDate = ''; ok(A.buildStudyPlanICS('18:00') === null, 'ohne Termin keine Kalenderdatei');
+fresh(); for (let k = 0; k < 7; k++) A.S.days[d - k * 2] = 1; ok(A.backupDue(), 'Sicherung fällig nach 7 Lerntagen');
+A.S.settings.lastBackup = Date.now(); ok(!A.backupDue(), 'nach Sicherung 14 Tage Ruhe');
+A.S.settings.lastBackup = 0; A.S.settings.examDate = iso(2); ok(!A.backupDue(), 'keine Sicherungs-Erinnerung kurz vor der Prüfung');
+
+/* ---- Inhalte: Kernpunkte ---- */
+const coreNoKp = A.CLASSICS.filter(t => !Array.isArray(t.kp));
+ok(!coreNoKp.length, `alle Kernthemen haben Kernpunkte (fehlen: ${coreNoKp.map(t => t.id).join(', ')})`);
+
+/* ---- Ideen-Team 2, Team C: Simulation & Auftritt (Köder, Sprechdauer, Verlauf) ---- */
+{ const C = s => vm.runInContext(s, ctx);
+  const ids = A.TERMS.slice(0, 5).map(t => t.id);
+  const cp = C('cleanProfile')({ firma: 'X', koeder: [ids[0], 'gibt-es-nicht', ids[0], ids[1], ids[2], ids[3]] });
+  ok(cp && cp.koeder.length === 3 && cp.koeder[0] === ids[0] && !cp.koeder.includes('gibt-es-nicht'), 'Köder: nur gültige ids, ohne Doppel, höchstens 3');
+  ok(!('koeder' in C('cleanProfile')({ firma: 'X', koeder: 'kaputt' })), 'Köder: ungültiges Feld wird verworfen');
+  fresh(); A.S.profile = { firma: 'F', koeder: [ids[0], ids[1]], u: 1 }; const code = A.exportCode();
+  fresh(); A.importCode(code); ok(A.S.profile && Array.isArray(A.S.profile.koeder) && A.S.profile.koeder.join() === [ids[0], ids[1]].join(), 'Köder übersteht Export/Import');
+  { const b = A.defaultState(), m = A.defaultState(); b.profile = { koeder: [ids[2]], u: 500 }; m.profile = { koeder: [ids[3]], u: 100 };
+    ok(A.mergeState(b, m).profile.koeder[0] === ids[2], 'Köder: neuerer Profilstand gewinnt beim Zusammenführen'); }
+  fresh(); A.S.profile = { firma: '• Muster GmbH, Onlinehandel für Sportartikel\n• Abteilung E-Commerce', u: 1 };
+  ok(C('profileFirmName')() === 'Muster GmbH', 'Firmenname aus erster Stichpunktzeile');
+  A.S.profile = { firma: 'Ich war in der Praxisphase in einem großen Unternehmen der Lebensmittelbranche tätig', u: 1 };
+  ok(C('profileFirmName')() === '', 'kein Firmenname aus langem Satz');
+  const run = { bait: [ids[0]], used: new Set(), items: [{}], baitDone: false }; C('Exam').run = run;
+  ok(C('Exam').baitPick() === ids[0] && run.baitDone, 'Köder spätestens als zweiter Begriff');
+  ok(C('Exam').baitPick() === null, 'höchstens ein Köder je Simulation');
+  C('Exam').run = { bait: [ids[0]], used: new Set([ids[0]]), items: [], baitDone: false }; ok(C('Exam').baitPick() === null, 'schon gefragter Köder wird nicht wiederholt');
+  C('Exam').run = null;
+  const pace = C('examPaceNote');
+  ok(pace(12, true) === 'knapp' && pace(12, false) === '' && pace(200, false) === 'lang' && pace(60, true) === '', 'Sprechdauer: knapp < 20 s (bei Gewusst), lang > 3 Min.');
+  const trend = C('examTrendHTML');
+  ok(trend([{ ts: 1, n: 5, score: .5 }]) === '' && /<svg[^>]+role="img"/.test(trend([{ ts: 1, n: 5, score: .5 }, { ts: 2, n: 6, score: .8 }])), 'Verlauf erst ab zwei Simulationen'); }
+
+/* ---- Go-Live (Ideen-Team 3): App-Begriffe, Herkunft, Build-Kennung ---- */
+{ const help = vm.runInContext('APP_HELP', ctx), files = readdirSync(join(ROOT, 'src/js'), { recursive: true }).filter(f => f.endsWith('.js'));
+  const keys = files.flatMap(f => [...read('src/js/' + f).matchAll(/helpTip\('([^']+)'\)/g)].map(m => m[1]));
+  ok(keys.length >= 8 && keys.every(k => help[k]), 'jeder ?-Knopf (helpTip) hat eine Erklärung in APP_HELP');
+  const srcAll = files.map(f => read('src/js/' + f)).join('\n');
+  ok(!/Vorjahrgang|WDCM23/.test(srcAll), 'keine alternden Herkunftsangaben („Vorjahrgang“, „WDCM23“) mehr im Code');
+  ok(/const BUILD_ID = 'dev';/.test(read('src/js/core/config.js')), 'BUILD_ID-Platzhalter für den Build vorhanden'); }
+
+/* ---- Go-Live G5: Sicherungsdatei ---- */
+{ const C = n => vm.runInContext(n, ctx);
+  fresh(); A.rate(core.id, 3); A.rate(rest.id, 1); A.S.days[d - 3] = 4; A.S.settings.examDate = iso(20); A.S.profile = { firma: 'Muster GmbH', u: 5 };
+  const before = JSON.stringify({ c: A.S.cards, d: A.S.days });
+  const file = C('backupFileText')(); const parsed = JSON.parse(file);
+  ok(parsed.app === 'Prüfungsreif' && parsed.code.startsWith('PR1.') && parsed.begriffe === 2, 'Sicherungsdatei: JSON mit Kopf und PR1-Code');
+  ok(/\.json$/.test(C('backupFileName')()), 'Sicherungsdatei heißt pruefungsreif-sicherung-JJJJ-MM-TT.json');
+  fresh(); const p = C('parseBackup')(file); ok(p.n === 2 && p.created, 'Sicherung wird vor dem Laden geprüft (Anzahl, Datum)');
+  const n = A.importCode(p.code);
+  const strip = c => JSON.stringify(Object.fromEntries(Object.entries(c).map(([k, r]) => { const { u, ...x } = r; return [k, x]; })));
+  ok(n === 2 && strip(A.S.cards) === strip(JSON.parse(before).c) && JSON.stringify(A.S.days) === JSON.stringify(JSON.parse(before).d) && A.S.settings.examDate === iso(20) && A.S.profile.firma === 'Muster GmbH',
+    'Datei sichern → leerer Stand → Datei laden → identischer Lernstand');
+  ok(C('parseBackup')('\uFEFF' + p.code + '\n').n === 2, 'alte .txt-Sicherung (nur Code) wird gelesen');
+  let err = ''; try { C('parseBackup')('{"foo":1}'); } catch (e) { err = e.message; } ok(/kein Lernstand/.test(err), 'fremde JSON-Datei wird abgelehnt');
+  err = ''; try { C('parseBackup')('hallo'); } catch (e) { err = e.message; } ok(/keine Prüfungsreif-Sicherung/.test(err), 'beliebige Textdatei wird abgelehnt'); }
+
+console.log(`${passes} Tests bestanden${fails ? ` · ${fails} fehlgeschlagen` : ''}`);
+process.exit(fails ? 1 : 0);

@@ -1,0 +1,39 @@
+/* ---------- Einführung (ruhiger Dialog mit Schritten) ---------- */
+.dlg-ob{height:min(600px,88vh);height:min(600px,88dvh)}
+.dlg-ob .sheet-head{border-bottom:none;padding-top:var(--s5);min-height:0}
+.dlg-ob .sheet-head h2{font-size:var(--fs-title2);letter-spacing:-.03em}
+.dlg-ob .sheet-body{padding-top:var(--s2)}
+.ob{display:flex;flex-direction:column;gap:var(--s5)}
+.ob-body p{line-height:1.55;margin-bottom:var(--s3);font-size:var(--fs-callout);max-width:60ch}
+.ob-body .fine{font-size:var(--fs-foot)}
+.ob-lead{font-size:var(--fs-title3)!important;line-height:1.35!important;font-weight:var(--fw-semi);letter-spacing:-.015em;color:var(--label-2)}
+/* Willkommen: drei Kennzahlen nebeneinander */
+.ob-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-top:var(--s6)}
+.ob-figs div{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s5);border-radius:var(--r-m);background:var(--dlg-tint);box-shadow:inset 0 0 0 1px var(--dlg-line)}
+.ob-figs b{font-size:var(--fs-hero);font-weight:var(--fw-bold);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.ob-figs span{font-size:var(--fs-body);color:var(--label-2)}
+/* So lernst du: nummerierte Schritte */
+.ob-steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;background:var(--dlg-tint);box-shadow:inset 0 0 0 1px var(--dlg-line);border-radius:var(--r-m);overflow:hidden;counter-reset:s}
+.ob-steps li{padding:var(--s4) var(--s5) var(--s4) 64px;position:relative;counter-increment:s}
+.ob-steps li+li{box-shadow:inset 0 1px 0 var(--dlg-line)}
+.ob-steps li::before{content:counter(s);position:absolute;left:var(--s5);top:var(--s4);width:28px;height:28px;border-radius:50%;background:var(--pos);color:var(--on-pos);font-weight:var(--fw-bold);font-size:var(--fs-foot);display:grid;place-items:center}
+.ob-steps b{display:block;font-size:var(--fs-callout)}
+.ob-steps span{font-size:var(--fs-body);color:var(--label-2)}
+/* Termin: Text links, Kalender rechts */
+.ob-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:var(--s6);align-items:start}
+.ob-date{font-weight:var(--fw-semi);color:var(--pos-text)}
+.ob .cal{margin-top:0;background:var(--dlg-tint);box-shadow:inset 0 0 0 1px var(--dlg-line);padding:var(--s3)}
+/* Fußzeile: Fortschrittspunkte links, Aktionen rechts */
+.ob-actions{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);width:100%}
+.ob-btns{display:flex;gap:var(--s3)}
+.ob-btns .btn{min-width:8.5rem}
+.ob-dots{display:flex;gap:6px}
+.ob-dots span{width:8px;height:8px;border-radius:4px;background:var(--label-3);transition:width var(--t-med) var(--ease)}
+/* Schritt-Punkte: aktiv Petrol-Pille (dunkel Geisterweiß), erledigt 40 %. Kein Neon – das N1 (#obNext) sitzt daneben. */
+.ob-dots span.done{background:color-mix(in srgb, var(--label) 40%, transparent)}
+.ob-dots span.on{background:var(--label);width:24px}
+@media (max-width:760px){.ob-split{grid-template-columns:1fr;gap:var(--s4)}}
+/* Willkommen: Inhalt ruhig in der Mitte der Fläche */
+.dlg-ob .sheet-body{display:flex;flex-direction:column}
+.dlg-ob .ob{flex:1 0 auto}
+.dlg-ob .ob-step-1{justify-content:center;padding-bottom:var(--s5)}

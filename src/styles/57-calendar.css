@@ -1,0 +1,34 @@
+/* Kalender (Prüfungstermin) */
+.lr-action-txt{font-weight:var(--fw-semi);font-size:var(--fs-body);color:var(--label);text-decoration:underline;text-decoration-color:var(--label-3);text-underline-offset:3px;flex:none}
+.cal{background:var(--surface);border-radius:var(--r-l);padding:var(--s3)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s2)}
+.cal-title{font-size:var(--fs-callout);font-weight:var(--fw-semi)}
+.cal-nav{background:var(--surface-2)}
+.cal-nav svg{width:9px;height:15px}
+.cal-nav:disabled{opacity:.3;cursor:default}
+.cal-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.cal-wd{text-align:center;font-size:var(--fs-caption);font-weight:var(--fw-semi);color:var(--label-2);padding:var(--s1) 0}
+.cal-wd abbr{text-decoration:none;cursor:default}
+.cal-row [role="gridcell"]{display:flex;justify-content:center}
+.cal-day{width:100%;max-width:var(--tap);aspect-ratio:1;min-height:var(--tap);border:none;border-radius:50%;background:none;font-size:var(--fs-body);font-weight:var(--fw-semi);color:var(--label);font-variant-numeric:tabular-nums;transition:background var(--t-fast) var(--ease)}
+@media (hover:hover){.cal-day:hover:not(:disabled):not(.sel){background:var(--surface-2)}}
+.cal-day.today{box-shadow:inset 0 0 0 1.5px var(--label)}
+/* Gewählter Tag: hell Petrol-Fläche + 4-px-Neon-Punkt darunter (N2, liegt auf Petrol);
+   dunkel Petrol-Türkis (--pos) mit Petrol-Zahl, ohne Punkt (Neon auf Türkis trägt nicht). Heute: Ring in Textfarbe. */
+:root{--cal-sel:var(--primary);--on-cal-sel:var(--on-primary);--cal-sel-dot:var(--accent-neon)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--cal-sel:var(--pos);--on-cal-sel:var(--on-pos);--cal-sel-dot:transparent}}
+:root[data-theme="dark"],:root[data-focus="dark"]{--cal-sel:var(--pos);--on-cal-sel:var(--on-pos);--cal-sel-dot:transparent}
+.cal-day.sel{position:relative;background:var(--cal-sel);color:var(--on-cal-sel)}
+.cal-day.sel::after{content:"";position:absolute;left:50%;bottom:16%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--cal-sel-dot);pointer-events:none}
+.cal-day:disabled{color:var(--label-2);opacity:.45;cursor:default}
+.ob .cal{margin-top:var(--s3)}
+.cal-day{width:min(var(--tap),100%);height:auto;min-height:0;max-width:none;aspect-ratio:1;padding:0;display:grid;place-items:center;line-height:1}
+.cal-pad{visibility:hidden}
+/* Feste Maße unabhängig vom Monatsinhalt (Safari berechnete Zeilen je nach Monat minimal unterschiedlich):
+   Kopf immer Tap-Höhe, jede Wochenzeile so hoch wie eine Spalte breit ist (max. Tap-Höhe). */
+.cal-head{height:var(--tap)}
+.cal-title{white-space:nowrap;line-height:1.2}
+.cal-grid{container-type:inline-size}
+.cal-row:not(:first-child){height:min(var(--tap), calc((100cqw - 12px) / 7));overflow:hidden}
+.cal-row:not(:first-child) [role="gridcell"]{height:100%;align-items:center;min-height:0}
+.cal-row:not(:first-child) .cal-day{height:100%;width:auto;aspect-ratio:1}

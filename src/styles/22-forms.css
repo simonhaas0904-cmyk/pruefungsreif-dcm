@@ -1,0 +1,35 @@
+/* ---------- Segment, Optionen, Schalter ---------- */
+.seg{display:flex;background:var(--surface-2);border-radius:var(--r-s);padding:2px;gap:2px}
+.panel .seg{background:var(--surface-2)}
+.seg button{flex:1;border:none;background:none;border-radius:8px;min-height:40px;font-size:var(--fs-body);font-weight:var(--fw-semi);color:var(--label-2);transition:background var(--t-fast) var(--ease), color var(--t-fast) var(--ease)}
+.seg button[aria-pressed="true"]{background:var(--seg-on);color:var(--label);box-shadow:0 1px 2px rgba(9,39,66,.12)}
+.option-list{display:flex;flex-direction:column;background:var(--elevated);border-radius:var(--r-m);overflow:hidden}
+.option{display:flex;gap:var(--s3);align-items:center;text-align:left;width:100%;border:none;background:none;min-height:56px;padding:var(--s3) var(--s4);transition:background var(--t-fast) var(--ease)}
+.option + .option{box-shadow:inset 0 .5px 0 var(--sep)}
+.option:active{background:var(--surface-press)}
+.option b{display:block;font-size:var(--fs-body);font-weight:var(--fw-semi)}
+.option span>span{display:block;font-size:var(--fs-foot);color:var(--label-2);margin-top:1px}
+.radio{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--label-2);position:relative;order:2;margin-left:auto;transition:border-color var(--t-fast) var(--ease)}
+/* Auswahl ist Zustand, kein Weg: Petrol (dunkel Geisterweiß), nie Neon */
+.option[aria-checked="true"] .radio{border-color:var(--primary);background:var(--primary)}
+.option[aria-checked="true"] .radio::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid var(--on-primary);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.toggle{display:flex;gap:var(--s3);align-items:center;font-size:var(--fs-body);cursor:pointer;min-height:var(--tap);background:var(--elevated);border-radius:var(--r-m);padding:var(--s3) var(--s4)}
+.toggle>span{flex:1;min-width:0}
+.toggle input{appearance:none;-webkit-appearance:none;order:2;flex:none;width:51px;height:31px;border-radius:999px;background:var(--surface-2);position:relative;margin:0;cursor:pointer;transition:background var(--t-med) var(--ease)}
+.toggle input::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 4px rgba(9,39,66,.2);transition:transform var(--t-med) var(--ease)}
+.toggle input:checked{background:var(--pos)}   /* „an“ = Petrol-Türkis, nicht Neon */
+.toggle input:checked::after{transform:translateX(20px)}
+.toggle .muted{font-size:var(--fs-foot)}
+.setting{display:flex;flex-direction:column;gap:var(--s2)}
+.setting .label{font-weight:var(--fw-semi);font-size:var(--fs-foot);color:var(--label-2);padding-left:var(--s1)}
+.setting .hint{font-size:var(--fs-foot);color:var(--label-2)}
+textarea,input[type="date"],select,input[type="search"]{font-family:inherit;font-size:var(--fs-callout);color:var(--label)}
+textarea,input[type="date"],select{width:100%;background:var(--bg);border:none;box-shadow:inset 0 0 0 1px var(--sep);border-radius:var(--r-m);padding:var(--s3);min-height:var(--tap)}
+textarea{font-family:var(--mono);font-size:var(--fs-caption);resize:vertical}
+::placeholder{color:var(--label-2);opacity:.8}
+kbd{font-family:var(--mono);font-size:0.6875rem;padding:1px 6px;border-radius:5px;background:var(--surface-2);color:var(--label-2)}
+.kbd-hint{font-size:var(--fs-caption);text-align:center;color:var(--label-2)}
+@media (hover:none){.kbd-hint{display:none}}
+
+/* Schalter im Aus-Zustand sichtbar abgrenzen (Fläche allein hat < 3 : 1) */
+.toggle input:not(:checked){box-shadow:inset 0 0 0 1.5px var(--label-2)}

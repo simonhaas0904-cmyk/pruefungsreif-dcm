@@ -1,0 +1,130 @@
+/* ==========================================================================
+   65-web-overlays – Dialoge als Web-App-Dialoge (ab 1.8.0)
+   Grundgerüst in 40-sheets.css; hier: Dialog-Tokens (hell/dunkel), Ein-/Ausblenden,
+   und die Inhalte der einzelnen Dialoge (Einstellungen, Mein Einstieg, Glossar, Datum, Einführung).
+   Steht bewusst nach 52–58, damit ältere Sheet-/Handy-Regeln überschrieben werden.
+   ========================================================================== */
+/* Dialog-Tokens „Petrol & Neon“ (docs/design-team/01-farbsystem.md §5) */
+:root{
+  --dlg-bg:var(--surface);
+  --dlg-foot:#F5F6F5;          /* 2,5 % Petrol */
+  --dlg-tint:#FAFBFB;
+  --dlg-field:#FFFFFF;
+  --dlg-line:rgba(9,39,66,.10);
+  --dlg-line-2:rgba(9,39,66,.18);
+  --dlg-shadow:0 24px 64px rgba(9,39,66,.20),0 2px 6px rgba(9,39,66,.08);
+  --dlg-btn:var(--surface-2);--dlg-btn-hover:var(--surface-press);   /* sekundäre Knöpfe, Segment-Spur, Monatspfeile */
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --dlg-bg:#102D48;--dlg-foot:#052039;--dlg-tint:rgba(99,204,190,.05);--dlg-field:#03172D;
+    --dlg-line:rgba(251,251,250,.12);--dlg-line-2:rgba(251,251,250,.20);
+    --dlg-shadow:0 24px 64px rgba(0,0,0,.55),0 0 0 1px rgba(251,251,250,.10);
+    --dlg-btn:#1D3B58;--dlg-btn-hover:#2A4966;
+  }
+}
+:root[data-theme="dark"],:root[data-focus="dark"]{
+  --dlg-bg:#102D48;--dlg-foot:#052039;--dlg-tint:rgba(99,204,190,.05);--dlg-field:#03172D;
+  --dlg-line:rgba(251,251,250,.12);--dlg-line-2:rgba(251,251,250,.20);
+  --dlg-shadow:0 24px 64px rgba(0,0,0,.55),0 0 0 1px rgba(251,251,250,.10);
+    --dlg-btn:#1D3B58;--dlg-btn-hover:#2A4966;
+}
+
+/* ---------- Neon-Signal (N1) in Dialogen: genau eine Aktion je Dialog ----------
+   Nur #obNext (Einführung) und #spGo (Lernplan-Kalender). Einstellungen, Lesedialoge, Kalender: kein N1.
+   Hell: Neon-Fläche mit Petrol-Text und Petrol-Kontur (Neon gegen Weiß nur 1,25 : 1). Dunkel: ohne Kontur, mit Leuchten. */
+.sheet .btn.cta{background:var(--accent-neon);color:var(--on-neon);font-weight:var(--fw-bold);box-shadow:inset 0 0 0 1.5px var(--neon-edge),var(--neon-glow)}
+.sheet .btn.cta:hover{background:#C6E300;opacity:1}
+.sheet .btn.cta:active{background:#B5CF00}
+.sheet .btn.cta:focus-visible{outline:2px solid var(--label);outline-offset:3px}
+.sheet .btn.cta:disabled{background:var(--surface-2);color:var(--label-2);box-shadow:none}
+/* Letzter Einführungsschritt („Los geht’s“): einmaliges Aufleuchten, 700 ms, nicht bei reduzierter Bewegung */
+@keyframes dlgNeonArrive{0%{box-shadow:inset 0 0 0 1.5px var(--neon-edge),0 0 0 0 rgba(210,240,0,.45)}40%{box-shadow:inset 0 0 0 1.5px var(--neon-edge),0 0 0 6px rgba(210,240,0,.45)}100%{box-shadow:inset 0 0 0 1.5px var(--neon-edge),var(--neon-glow)}}
+.sheet .btn.cta.ob-last{animation:dlgNeonArrive 700ms var(--ease) 1}
+@media (prefers-reduced-motion: reduce){.sheet .btn.cta.ob-last{animation:none}}
+
+/* ---------- Ein-/Ausblenden: leicht skalieren statt von unten hereinschieben ---------- */
+.sheet{transform:translateY(8px) scale(.98);opacity:0;transition:transform var(--t-slow) var(--ease), opacity var(--t-med) var(--ease)}
+.sheet-backdrop.open .sheet{transform:none;opacity:1}
+.sheet-backdrop.swap,.sheet-backdrop.swap .sheet{transition:none}
+.sheet-backdrop.swap .sheet-body{animation:fadeUp var(--t-slow) var(--ease)}
+.sheet-head{touch-action:pan-y}
+/* Frühere Vollbild-Variante wie ein normaler Dialog */
+.sheet-full{height:auto;max-height:min(88vh,920px)}
+.sheet-full .sheet-head{align-items:center;padding-top:var(--s4)}
+.sheet-full .sheet-head h2{font-size:var(--fs-title3);letter-spacing:-.02em;line-height:1.2}
+@media (prefers-reduced-motion: reduce){.sheet,.sheet-backdrop{transition:none}.sheet-backdrop.swap .sheet-body{animation:none}}
+
+/* ---------- Einstellungen: Abschnitte als Zeilen (Titel + Erklärung | Bedienung) ---------- */
+.set-list{display:flex;flex-direction:column}
+.set-row{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:var(--s3) var(--s6);align-items:start;padding:var(--s5) 0}
+.set-row + .set-row{border-top:1px solid var(--dlg-line)}
+.set-list > .set-row:first-child{padding-top:var(--s2)}
+.set-list > .set-row:last-child{padding-bottom:var(--s2)}
+.set-meta{display:flex;flex-direction:column;gap:var(--s1);padding-top:10px}
+.set-row .set-meta .label{font-size:var(--fs-body);font-weight:var(--fw-semi);color:var(--label);padding-left:0}
+.set-row .set-meta .hint{line-height:1.45}
+.set-ctl{display:flex;flex-direction:column;gap:var(--s3);min-width:0}
+.set-ctl .seg{max-width:26rem}
+.set-ctl textarea{min-height:5.25rem}
+.set-ctl .set-sub{margin-top:var(--s2);font-weight:var(--fw-semi);color:var(--label)}
+.set-ctl #ioStatus:empty{display:none}
+.set-danger .set-meta .label{color:var(--neg)}
+@media (max-width:720px){.set-row{grid-template-columns:1fr}.set-meta{padding-top:0}}
+
+/* ---------- Mein Einstieg: Felder links, Anschlussfragen rechts ---------- */
+.pf-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:var(--s6);align-items:start}
+.pf-main{gap:var(--s5)}
+.pf-main > .fine{line-height:1.5;max-width:68ch}
+.pf-side{position:sticky;top:0}
+.pf-side .panel{padding:var(--s5)}
+.pf-side .profile-q{font-size:var(--fs-foot);line-height:1.45;gap:var(--s3);color:var(--label)}
+.profile-field.setting{gap:var(--s1)}
+.sheet .profile-field .label{font-size:var(--fs-body);color:var(--label);padding-left:0}
+.sheet .profile-field textarea{margin-top:var(--s2);font-family:var(--font);font-size:var(--fs-body);line-height:1.5}
+@media (max-width:860px){.pf-grid{grid-template-columns:1fr}.pf-side{position:static}}
+
+/* ---------- Abkürzungen: Suche oben, zweispaltige Liste ---------- */
+.dlg-glossary .sheet-body{padding-top:0}
+.gl-tools{position:sticky;top:0;z-index:1;background:var(--dlg-bg);padding:var(--s4) 0 var(--s3);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2) var(--s4);align-items:center;border-bottom:1px solid var(--dlg-line);margin-bottom:var(--s2)}
+.gl-tools > .fine:first-child{grid-column:1 / -1;margin:0}
+.gl-search{position:relative}
+.gl-search svg{position:absolute;left:var(--s3);top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--label-2);pointer-events:none}
+.gl-search input{width:100%;min-height:var(--tap);border:none;border-radius:var(--r-s);padding:0 var(--s3) 0 40px;-webkit-appearance:none;appearance:none}
+.gl-count{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sheet .glossary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s6)}
+.sheet .glossary div{grid-template-columns:5rem minmax(0,1fr);padding:var(--s3) 0;align-items:baseline;border-bottom:1px solid var(--dlg-line)}
+.sheet .glossary div[hidden]{display:none}
+.sheet .glossary dt{font-variant-numeric:tabular-nums}
+.sheet .glossary dd{font-size:var(--fs-body);line-height:1.45;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word}
+.gl-empty{padding:var(--s6) 0;text-align:center}
+@media (max-width:760px){.sheet .glossary{grid-template-columns:1fr}}
+
+/* ---------- Datumsauswahl (schmal) und Kalender im Dialog ---------- */
+.dlg-date .sheet-body{padding:var(--s4) var(--s5) var(--s5)}
+.dlg-date .sheet-head{padding-left:var(--s5)}
+.dlg-date .sheet-foot{padding-inline:var(--s5);justify-content:flex-start}
+.dlg-date .cal{background:none;padding:0}
+.sheet .cal-nav{background:var(--dlg-btn)}
+.sheet .seg{background:var(--dlg-btn)}
+
+/* ---------- Über diese App ---------- */
+.dlg-about .about{gap:var(--s4)}
+.dlg-about .about > .panel:not(.acc):not(.about-hero){background:none;box-shadow:none;padding:0}
+
+/* ---------- Einführung (überschreibt ältere Regeln aus 52-motion.css) ---------- */
+.dlg-ob .ob-lead{color:var(--label-2)}
+.dlg-ob .ob-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-top:var(--s6)}
+.dlg-ob .ob-figs div{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2)}
+.dlg-ob .ob-figs b{font-size:var(--fs-hero);min-width:0}
+.dlg-ob .ob-figs span{font-size:var(--fs-body)}
+.dlg-ob .ob-actions{position:static;background:none;padding:0;margin:0}
+.dlg-ob .ob{min-height:0}
+.ob-step-4 .profile-field textarea{min-height:4.5rem}
+
+/* ---------- Abkürzungs-Popover ---------- */
+.abbr-pop{background:var(--dlg-bg);color:var(--label);max-width:min(360px,calc(100vw - 32px));padding:var(--s3) var(--s4);border-radius:var(--r-s);
+  font-size:var(--fs-foot);line-height:1.45;box-shadow:var(--dlg-shadow);border:1px solid var(--dlg-line);animation:fadeUp var(--t-med) var(--ease)}
+.abbr-pop b{display:block;font-size:var(--fs-body);margin-bottom:2px}
+@media (prefers-reduced-motion: reduce){.abbr-pop{animation:none}}
+.dlg-glossary{height:min(88vh,920px);height:min(88dvh,920px)}

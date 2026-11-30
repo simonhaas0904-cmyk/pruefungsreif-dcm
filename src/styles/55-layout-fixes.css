@@ -1,0 +1,14 @@
+/* Fokus nie unter fest stehenden Leisten (WCAG 2.4.11) */
+html{scroll-padding-top:calc(var(--appbar-h,60px) + 56px + env(safe-area-inset-top,0px));scroll-padding-bottom:var(--s5)}
+/* Geringe Höhe (kleines Laptopfenster, 200 % Zoom): App-Leiste scrollt mit, nichts klebt außer der Seitenleiste */
+@media (max-height:500px){
+  .appbar{position:relative}
+  .cat-header{position:static}
+  html{scroll-padding-top:var(--s4)}
+}
+/* Abstands-Utilities (statt Inline-Pixelwerten) */
+.mt-1{margin-top:var(--s1)} .mt-2{margin-top:var(--s2)} .mt-3{margin-top:var(--s3)} .mt-4{margin-top:var(--s4)} .mt-5{margin-top:var(--s5)}
+.btn.text.armed{color:var(--neg)}
+.row-center{justify-content:center}
+.resume-row{background:var(--surface);border-radius:var(--r-l)}
+.seg button[data-len="goal"]{flex:1.8;white-space:nowrap}

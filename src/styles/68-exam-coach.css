@@ -1,0 +1,42 @@
+/* 68-exam-coach – Ideen-Team 2 (Version 2.0): Simulation & Auftritt (Team C)
+   Praxisbezug-Nachfrage, Köder im Einstieg, Verlauf „gewusst“, Sprechdauer im Protokoll */
+
+/* ---------- Praxisbezug „Und bei Ihnen im Betrieb?“ ---------- */
+.ex-biz .flash-hint{margin:0;font-size:var(--fs-foot);color:var(--label-2);line-height:var(--lh-body)}
+
+/* ---------- Verlauf „gewusst“ (Setup-Seitenspalte und Protokoll) ---------- */
+.ex-trend{margin:var(--s2) 0 0;display:flex;flex-direction:column;gap:var(--s1)}
+.ex-trend-lbl{font-size:var(--fs-caption);font-weight:var(--fw-semi);color:var(--label-2)}
+.ex-trend svg{display:block;width:100%;max-width:280px;height:40px;overflow:visible}
+.ex-trend polyline{fill:none;stroke:var(--label-2);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ex-trend circle{fill:var(--surface);stroke:var(--label-2);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.ex-trend circle.last{fill:var(--accent-neon);stroke:var(--neon-edge)}
+.ex-trend-vals{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--s1);font-size:var(--fs-caption);color:var(--label-2);font-variant-numeric:tabular-nums}
+.ex-trend-vals .last{font-weight:var(--fw-semi);color:var(--label)}
+.ex-trend-sep{color:var(--label-3)}
+.ex-res-note{color:var(--label-2)}
+
+/* ---------- Protokoll: Sprechdauer je Begriff ---------- */
+.ex-pace-note{margin:0 0 var(--s1);max-width:68ch}
+#view-pruefung .ex-log .pt{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.ex-pace{font-family:var(--font);font-size:var(--fs-caption);font-weight:var(--fw-semi);color:var(--label-2);background:var(--surface-2);border-radius:999px;padding:0 var(--s2)}
+.pfu-t{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--label-2);margin-left:var(--s1)}
+.pfu li.ex-p-extra::before{content:"·"/"";color:var(--label-2)}
+
+/* ---------- Mein Einstieg: Köder-Begriffe ---------- */
+.pf-bait{gap:var(--s1)}
+.sheet .pf-bait .label{font-size:var(--fs-body);color:var(--label);padding-left:0}
+.pf-bait .hint{max-width:68ch;line-height:var(--lh-body)}
+.bait-list,.bait-hits{list-style:none;margin:var(--s2) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--s1)}
+.bait-list li{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2) var(--s3);min-height:var(--tap);padding:0 var(--s1) 0 var(--s4);background:var(--surface-2);border-radius:var(--r-m)}
+.bait-t{font-weight:var(--fw-semi);font-size:var(--fs-body);color:var(--label)}
+.bait-warn{font-size:var(--fs-foot);color:var(--label-2)}
+.bait-x{margin-left:auto}
+.bait-list li.bait-empty,.bait-hits li.bait-empty{background:none;padding:0;min-height:0;font-size:var(--fs-foot);color:var(--label-2)}
+.bait-find{margin-top:var(--s2)}
+.bait-find[hidden]{display:none}
+.bait-find input{width:100%;min-height:var(--tap);font:inherit;font-size:var(--fs-body);padding:0 var(--s3);border-radius:var(--r-m);border:none;background:var(--surface);color:var(--label);box-shadow:inset 0 0 0 1px var(--sep)}
+.bait-hit{display:flex;width:100%;align-items:baseline;justify-content:space-between;gap:var(--s3);min-height:var(--tap);padding:var(--s2) var(--s4);border:none;border-radius:var(--r-m);background:transparent;color:var(--label);font:inherit;font-size:var(--fs-body);text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px var(--sep)}
+.bait-hit:hover{background:var(--surface-2)}
+.bait-hit .muted{font-size:var(--fs-foot);flex:none}
+

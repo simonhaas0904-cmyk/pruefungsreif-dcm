@@ -1,0 +1,27 @@
+/* ---------- Sprint 3: Kern-Screens ---------- */
+.filter-row{align-items:center}
+.chip.ghost{background:none;color:var(--label-2);padding:0 var(--s3)}
+.chip.ghost[aria-pressed="true"]{background:var(--surface);color:var(--label)}
+.chip-sep{flex:none;width:1px;height:20px;background:var(--sep)}
+/* Gruppierte iOS-Liste: Karten einer Kategorie bilden eine Fläche */
+#learnList .card{border-radius:0;margin:0}
+#learnList .card + .card{box-shadow:inset 0 .5px 0 var(--sep)}
+#learnList .cat-header + .card{border-top-left-radius:var(--r-l);border-top-right-radius:var(--r-l)}
+#learnList .card:has(+ .cat-header),#learnList .card:last-child{border-bottom-left-radius:var(--r-l);border-bottom-right-radius:var(--r-l)}
+#learnList .card[open]{background:var(--surface)}
+.cat-header{position:sticky;top:calc(var(--appbar-h,60px) + env(safe-area-inset-top,0px));z-index:5;background:var(--bg);padding-block:var(--s2);margin-top:var(--s5);margin-bottom:0}
+.card summary .lvl .lvl-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.card summary .lvl{min-width:12px;justify-content:center}
+.form-stack{display:flex;flex-direction:column;gap:var(--s5);margin-top:var(--s6)}
+.form-stack .setting .label{text-transform:none}
+.hero-compact .today-n{font-size:3rem}
+.split{display:flex;gap:3px;height:8px;margin-top:var(--s2)}
+.split span{border-radius:4px;min-width:0}
+.sp-pos{background:var(--pos)} .sp-mid{background:var(--lern)} .sp-neg{background:var(--label-3)}
+.btn.text{background:none;padding:0 var(--s2);font-weight:var(--fw-semi)}
+.btn.text:hover{background:var(--surface)}
+.btn.text[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);padding:0 var(--s4)}
+.delta{font-size:var(--fs-body);font-weight:var(--fw-semi);color:var(--label-2);margin-bottom:var(--s2)}
+.delta.up{color:var(--pos-text)}
+.delta .muted{font-weight:var(--fw-reg)}
+.hero .verdict-t{margin-top:var(--s1)}
