@@ -31,6 +31,16 @@ function scaffoldHTML(t, opts={}){
     ${n?`<p class="scaffold-kp"><span class="scaffold-dots" aria-hidden="true">${'<i></i>'.repeat(n)}</span><span>${n} ${n===1?'Kernpunkt':'Kernpunkte'}</span></p>`:''}
   </div>`;
 }
+/* L3 „Ich hänge“: Anstöße in Stufen vor dem Aufdecken – 1. erster Kernpunkt (sonst erste Hälfte der Kernaussage),
+   2. das Praxisbeispiel. Wer Hilfe nutzt, kann höchstens „Unsicher“ bewerten. */
+function hintSteps(t){
+  let first = Array.isArray(t.kp) && t.kp.length ? t.kp[0] : '';
+  if(!first){ const w=String(kernOf(t).k||'').split(' '); first = w.length>5 ? w.slice(0,Math.ceil(w.length/2)).join(' ')+' …' : ''; }
+  return [first && {l:'Erster Anstoß', x:first}, t.x && {l:'Praxisbeispiel', x:t.x}].filter(Boolean);
+}
+/* L4 Hörmodus: was vorgelesen wird */
+function listenQuestion(t){ return (t.c==='aktuell' ? 'Was weißt du zu: ' : 'Erkläre: ')+t.t; }
+function listenAnswer(t){ return examQA(t).a || kernOf(t).k; }
 /* Mini-Runde (Ideen-Team 2, #2): 5 Begriffe (ca. 4 Min.) als Standard-Einstieg, danach „Noch 5?“ */
 const MINI_ROUND = 5;
 /* Rundenende (#4): Prozentzahl erst ab so vielen Begriffen – darunter zählt, was getan wurde */
@@ -56,16 +66,17 @@ function interleave(ids){
   return out;
 }
 const Practice = {
-  cfg:{src:'smart', len:MINI_ROUND, cat:'', feynman:false, deep:true},
+  cfg:{src:'smart', len:MINI_ROUND, cat:'', feynman:false, deep:true, listen:false},
   /* chunk: laufende Runde ist eine Mini-Runde · chunkSkip: in den Mini-Runden davor schon geübte Begriffe (für „Noch 5“) */
-  queue:[], idx:0, revealed:false, busy:false, swipeT:null, results:[], retried:new Set(), kpOn:null, deep:null, chunk:false, chunkSkip:[],
+  queue:[], idx:0, revealed:false, busy:false, swipeT:null, results:[], retried:new Set(), kpOn:null, deep:null, chunk:false, chunkSkip:[], help:0, listenT:null,
   render(){
     if(this.queue.length && this.idx < this.queue.length){ this.drawCard(); return; }
     this.drawSetup();
   },
-  leave(){ /* Sitzung bleibt erhalten, wenn man kurz wechselt */ },
+  leave(){ /* Sitzung bleibt erhalten, wenn man kurz wechselt; Vorlesen stoppt */ this.listenStop(); },
   drawSetup(){
-    setSession(false); this.cfg.noRate=false;
+    setSession(false); this.cfg.noRate=false; this.listenStop();
+    if(this.cfg.listen && !speechOK()) this.cfg.listen=false;
     const v=this.view.el, plan=dailyPlan(), goal=plan.total, weak=weakIds().length;
     /* Ohne Tagesziel gibt es keine Option „Tagesziel“ */
     if(this.cfg.len==='goal' && (this.cfg.src!=='smart' || !goal)) this.cfg.len=MINI_ROUND;
@@ -99,6 +110,7 @@ const Practice = {
             <div class="p-toggles">
               <label class="toggle"><input type="checkbox" id="pFeyn" ${this.cfg.feynman?'checked':''}><span><b>Feynman-Modus</b>${helpTip('Feynman-Modus')}<br><span class="muted">Erklär jeden Begriff so, dass ein Erstsemester ihn versteht. Was du einfach erklären kannst, hast du verstanden.</span></span></label>
               <label class="toggle"><input type="checkbox" id="pDeep" ${this.cfg.deep?'checked':''}><span><b>Prüfer-Nachfragen</b><br><span class="muted">Weißt du ein Kernthema, das du schon kennst, hakt der Prüfer einmal nach – wie in der echten Prüfung.</span></span></label>
+              ${speechOK()?`<label class="toggle"><input type="checkbox" id="pListen" ${this.cfg.listen?'checked':''}><span><b>Hörmodus</b><br><span class="muted">Für unterwegs: Die App liest den Begriff vor, lässt dir ${speechPrefs().pause} Sekunden Denkpause und liest dann die Antwort. Nichts wird aufgenommen.</span></span></label>`:''}
             </div>
           </section>
           ${typeof contrastSetupHTML==='function'?contrastSetupHTML():''}
@@ -118,6 +130,7 @@ const Practice = {
     const sel=$('#pCat',v); if(!this.cfg.cat) this.cfg.cat=CAT_ORDER[0]; sel.addEventListener('change',()=>{ this.cfg.cat=sel.value; upd(); });
     $('#pFeyn',v).addEventListener('change',e=>{ this.cfg.feynman=e.target.checked; upd(); });
     $('#pDeep',v).addEventListener('change',e=>{ this.cfg.deep=e.target.checked; upd(); });
+    const pl=$('#pListen',v); if(pl) pl.addEventListener('change',e=>{ this.cfg.listen=e.target.checked; upd(); });
     $('#pStart',v).addEventListener('click',()=>this.start());
     /* U4: dieselbe Runde für die Lerngruppe – die Warteschlange wird hier festgelegt und geteilt */
     $('#pGroup',v).addEventListener('click',()=>{
@@ -137,6 +150,7 @@ const Practice = {
         <li><span>Auswahl</span><b>${esc(src)}</b></li>
         <li><span>Feynman-Modus</span><b>${c.feynman?'an':'aus'}</b></li>
         <li><span>Prüfer-Nachfragen</span><b>${c.deep?'an':'aus'}</b></li>
+        ${c.listen?`<li><span>Hörmodus</span><b>an · ${speechPrefs().pause} s Pause</b></li>`:''}
       </ul>`;
   },
   opt(src,title,desc,off){
@@ -190,28 +204,80 @@ const Practice = {
   },
   drawCard(){
     const v=this.view.el, id=this.queue[this.idx], t=BY_ID[id], n=this.queue.length;
-    clearTimeout(this.swipeT); this.busy=false; this.revealed=false; this.kpOn=null; this.deep=null; setSession(true); closeAbbrPop();
+    clearTimeout(this.swipeT); this.busy=false; this.revealed=false; this.kpOn=null; this.deep=null; this.help=0; this.listenStop(); setSession(true); closeAbbrPop();
+    const hints=this.cfg.noRate?[]:hintSteps(t), listen=this.listening();
     v.innerHTML = this.sessionHTML(`
       <article class="flash" aria-labelledby="title-ueben">
         <div class="flash-meta"><span class="cat-tag" style="--c:var(--c-${t.c})">${esc(CATS[t.c])}</span>${this.cfg.noRate?'<span class="fu-tag">Aufwärmen</span>':`<span class="lvl ${level(id)}">${LEVEL_LABEL[level(id)]}</span>`}</div>
         <h1 class="flash-q" id="title-ueben" tabindex="-1"><span class="sr-only">${t.c==='aktuell'?'Was weißt du zu':'Erkläre:'} </span>${termHTML(t)}</h1>
         <p class="flash-hint">${this.cfg.feynman ? '<b>Feynman:</b> Erklär es so, dass ein Erstsemester es versteht – ohne Fachjargon, mit einem Alltagsbeispiel.' : 'Sag die Antwort laut oder in Gedanken, bevor du aufdeckst.'}</p>
+        ${listen?this.listenBoxHTML():''}
         ${scaffoldHTML(t, {cls:'p-scaffold'})}
+        <div class="p-hint" id="pHint" hidden></div>
         <div class="flash-answer" id="pAnswer" hidden></div>
       </article>
       <div class="flash-actions dock" id="pActions">
+        ${hints.length?`<button class="btn block p-help-btn" type="button" id="pHelp"><kbd aria-hidden="true">H</kbd>Ich hänge</button>`:''}
         <button class="btn primary cta block" type="button" id="pReveal">Antwort aufdecken</button>
-      </div>`, {live:true, mode:this.cfg.noRate?'warm':'card'});
+      </div>`, {live:true, mode:this.cfg.noRate?'warm':listen?'listen':'card', hint:hints.length>0});
     $('#pQuit',v).addEventListener('click',()=>this.finish(true));
     $('#pReveal',v).addEventListener('click',()=>this.reveal());
+    const hb=$('#pHelp',v); if(hb) hb.addEventListener('click',()=>this.helpStep());
     this.bindGestures($('.flash',v));
     $('#title-ueben',v).focus({preventScroll:true});
     saveSession();
+    if(listen) this.listenRun(listenQuestion(t), ()=>this.reveal());
   },
+  /* L3: nächste Hilfestufe zeigen; der Knopf verschwindet, wenn alle Anstöße gezeigt sind */
+  helpStep(){
+    if(this.revealed || this.cfg.noRate || this.deep) return;
+    const v=this.view.el, t=BY_ID[this.queue[this.idx]], steps=hintSteps(t);
+    if(this.help>=steps.length) return;
+    this.help++; haptic(4);
+    const box=$('#pHint',v);
+    box.innerHTML = `<p class="p-hint-note">Mit Hilfe zählt die Antwort höchstens als „Unsicher“.</p>`
+      + steps.slice(0,this.help).map(s=>`<div class="p-hint-step"><span class="eyebrow">${s.l}</span><p>${escAbbr(s.x,new Set())}</p></div>`).join('');
+    box.hidden=false;
+    const b=$('#pHelp',v);
+    if(b){ if(this.help>=steps.length){ const r=$('#pReveal',v); b.remove(); if(r) r.focus({preventScroll:true}); } else b.innerHTML='<kbd aria-hidden="true">H</kbd>Noch ein Anstoß'; }
+    if(this.listening()){ this.listenStop(); this.listenRun(steps[this.help-1].x, ()=>this.reveal()); }   /* Anstoß vorlesen, dann neue Denkpause */
+  },
+  /* L4: Hörmodus aktiv (nicht beim Aufwärmen) */
+  listening(){ return !!this.cfg.listen && !this.cfg.noRate && speechOK(); },
+  listenBoxHTML(){
+    return `<div class="p-listen" id="pListen" aria-live="polite"><span class="pl-ico" aria-hidden="true">${ico('volume')}</span>
+      <span class="pl-state" id="plState">Liest vor …</span>
+      <span class="pl-bar" aria-hidden="true"><span id="plBar"></span></span>
+      <button class="btn text pl-replay" type="button" id="plReplay">Nochmal vorlesen</button></div>`;
+  },
+  /* Vorlesen → Denkpause mit sichtbarem Balken → then() (aufdecken). Jeder neue Lauf bricht den alten ab. */
+  listenRun(text, then){
+    const v=this.view.el, run=++this.listenN, alive=()=>run===this.listenN;
+    const st=$('#plState',v), bar=$('#plBar',v), rp=$('#plReplay',v);
+    if(rp) rp.onclick=()=>{ this.listenStop(); this.listenRun(text, then); };
+    if(st) st.textContent='Liest vor …'; if(bar){ bar.style.transition='none'; bar.style.width='0'; }
+    speak(text).then(()=>{
+      if(!alive()) return;
+      const sec=speechPrefs().pause;
+      if(st) st.textContent=`Denkpause · ${sec} s – antworte laut`;
+      if(bar){ void bar.offsetWidth; bar.style.transition=`width ${sec}s linear`; bar.style.width='100%'; }
+      this.listenT=setTimeout(()=>{ this.listenT=null; if(alive()) then(); }, sec*1000);
+    });
+  },
+  /* Antwort vorlesen (nach dem Aufdecken) */
+  listenSay(text){
+    const v=this.view.el, run=++this.listenN, st=$('#plState',v), bar=$('#plBar',v), rp=$('#plReplay',v);
+    clearTimeout(this.listenT); this.listenT=null;
+    if(bar){ bar.style.transition='none'; bar.style.width='100%'; }
+    if(st) st.textContent='Antwort …';
+    if(rp) rp.onclick=()=>this.listenSay(text);
+    speak(text).then(ok=>{ if(run===this.listenN && st) st.textContent='Wie war deine Antwort?'; });
+  },
+  listenStop(){ this.listenN=(this.listenN||0)+1; clearTimeout(this.listenT); this.listenT=null; if(typeof speechStop==='function') speechStop(); },
   /* Sitzungsrahmen (Web): Hauptspalte mit Karte und Bewertung, daneben klebende Seitenspalte mit
      Rundenfortschritt, Bewertungen bisher und Tastenkürzeln. Seitenspalte steht im DOM zuerst (Beenden bleibt
      erstes Bedienelement wie bisher), das Raster setzt sie rechts daneben. */
-  sessionHTML(main, {live, mode}){
+  sessionHTML(main, {live, mode, hint}){
     const n=this.queue.length, i=this.idx, pct=i/n*100;
     const cnt=[0,0,0,0,0]; this.results.forEach(r=>cnt[r.g]++);
     const tally = this.cfg.noRate ? '' : `<div class="p-tally-wrap"><span class="eyebrow" id="tallyLbl">Bisher bewertet</span>
@@ -219,9 +285,11 @@ const Practice = {
     const k=(keys,label,step)=>`<li data-step="${step}"><span class="p-keys-k">${keys}</span><span>${label}</span></li>`;
     const keys = mode==='deep'
       ? k('<kbd>Leertaste</kbd>','Antwort aufdecken','ask')+k('<kbd>1</kbd>','Nicht gewusst','rate')+k('<kbd>2</kbd>','Gewusst','rate')
+      : mode==='listen'
+      ? (hint?k('<kbd>H</kbd>','Ich hänge – Anstoß','ask'):'')+k('<kbd>Leertaste</kbd>','Sofort aufdecken','ask')+k('<kbd>1</kbd>','Nicht gewusst','rate')+k('<kbd>2</kbd>','Unsicher','rate')+k('<kbd>3</kbd>','Gewusst','rate')
       : mode==='warm'
       ? k('<kbd>Leertaste</kbd>','Antwort aufdecken','ask')+k('<kbd>Leertaste</kbd>','Nächster Begriff','rate')
-      : k('<kbd>Leertaste</kbd>','Antwort aufdecken','ask')+k('<kbd>1</kbd>','Nicht gewusst','rate')+k('<kbd>2</kbd>','Unsicher','rate')+k('<kbd>3</kbd>','Gewusst','rate')+k('<kbd>4</kbd>','Sofort sicher','rate');
+      : (hint?k('<kbd>H</kbd>','Ich hänge – Anstoß','ask'):'')+k('<kbd>Leertaste</kbd>','Antwort aufdecken','ask')+k('<kbd>1</kbd>','Nicht gewusst','rate')+k('<kbd>2</kbd>','Unsicher','rate')+k('<kbd>3</kbd>','Gewusst','rate')+k('<kbd>4</kbd>','Sofort sicher','rate');
     return `<div class="wgrid p-session" data-step="ask">
       <aside class="c-4 p-side" aria-label="Rundenfortschritt">
         <div class="wcard p-round">
@@ -255,20 +323,26 @@ const Practice = {
     a.hidden=false; a.classList.add('reveal');
     const fl=$('.flash',v); fl.classList.add('revealed'); haptic(6); this.step('rate');
     const sc=$('.p-scaffold',fl); if(sc) sc.remove();   /* Denkraum verschwindet, sobald die Antwort da ist */
+    if(this.listening()) this.listenSay(listenAnswer(t)); else this.listenStop();
     if(this.cfg.noRate){
       $('#pActions',v).innerHTML = `<button class="btn primary cta neon-once block" type="button" id="pWarmNext">${this.idx+1<this.queue.length?'Nächster Begriff':'Fertig'}</button>`;
       $('#pWarmNext',v).addEventListener('click',()=>this.commit(3));
       a.setAttribute('tabindex','-1'); a.focus({preventScroll:true}); return;
     }
+    const helped=this.help>0, listen=this.listening();
+    /* Hörmodus: drei große Knöpfe und „Weiter ohne Bewertung“ (keine Stufenänderung) */
+    const grades = listen ? [[1,'Nicht gewusst','r1'],[2,'Unsicher','r2'],[3,'Gewusst','r3']] : [[1,'Nicht gewusst','r1'],[2,'Unsicher','r2'],[3,'Gewusst','r3'],[4,'Sofort sicher','r4']];
     $('#pActions',v).innerHTML = `
-      <p class="rate-q" id="rateLbl" aria-live="polite">${kp?'Hake ab, was du gesagt hast – oder bewerte direkt':'Wie gut konntest du es erklären?'}</p>
-      <div class="rate-grid" role="group" aria-labelledby="rateLbl">
-        ${[[1,'Nicht gewusst','r1'],[2,'Unsicher','r2'],[3,'Gewusst','r3'],[4,'Sofort sicher','r4']].map(([g,l,c])=>
-          `<button type="button" class="rate ${c}" data-g="${g}"><kbd aria-hidden="true">${g}</kbd><b>${l}</b><span>${nextIntervalLabel(id,g)}</span></button>`).join('')}
+      <p class="rate-q" id="rateLbl" aria-live="polite">${helped?'Mit Hilfe geht höchstens „Unsicher“':kp?'Hake ab, was du gesagt hast – oder bewerte direkt':'Wie gut konntest du es erklären?'}</p>
+      <div class="rate-grid${listen?' rate-grid-3':''}" role="group" aria-labelledby="rateLbl">
+        ${grades.map(([g,l,c])=>{ const off=helped && g>=3;
+          return `<button type="button" class="rate ${c}" data-g="${g}"${off?' disabled aria-disabled="true"':''}><kbd aria-hidden="true">${g}</kbd><b>${l}</b><span>${off?'nach Hilfe gesperrt':nextIntervalLabel(id,g)}</span></button>`; }).join('')}
       </div>
+      ${listen?`<button class="btn block p-hold" type="button" id="pHold">Weiter ohne Bewertung</button>`:''}
       <p class="fine rubric">Gewusst: Kernaussage und Beispiel frei erklärt. Sofort sicher: dazu die Einordnung, ohne Zögern. Unsicher: nur Teile oder mit Hängern.</p>
       <p class="swipe-hint" aria-hidden="true">Oder wischen: ← nicht gewusst · gewusst →</p>`;
     v.querySelectorAll('.rate').forEach(b=>b.addEventListener('click',()=>this.grade(+b.dataset.g)));
+    const ph=$('#pHold',v); if(ph) ph.addEventListener('click',()=>this.hold());
     a.querySelectorAll('.kp').forEach(b=>b.addEventListener('click',()=>{ const i=+b.dataset.i; this.kpOn[i]=!this.kpOn[i]; b.setAttribute('aria-pressed',this.kpOn[i]); haptic(4); this.suggest(); }));
     a.setAttribute('tabindex','-1'); a.focus({preventScroll:true});
   },
@@ -277,7 +351,8 @@ const Practice = {
   suggestedGrade(){
     if(!this.kpOn) return null;
     const n=this.kpOn.length, k=this.kpOn.filter(Boolean).length, r=rec(this.queue[this.idx]);
-    return k===n ? (r && r.b>=2 ? 4 : 3) : k/n>=.6 ? 2 : 1;
+    const g = k===n ? (r && r.b>=2 ? 4 : 3) : k/n>=.6 ? 2 : 1;
+    return this.help ? Math.min(g,2) : g;
   },
   suggest(){
     const v=this.view.el, g=this.suggestedGrade(), k=this.kpOn.filter(Boolean).length, n=this.kpOn.length;
@@ -305,12 +380,14 @@ const Practice = {
       <div class="flash-actions dock" id="pActions"><button class="btn primary cta block" type="button" id="pDeepReveal">Antwort aufdecken</button></div>`, {live:false, mode:'deep'});
     $('#pQuit',v).addEventListener('click',()=>this.finish(true));
     $('#pDeepReveal',v).addEventListener('click',()=>this.revealDeep());
+    if(this.listening()){ const box=h(this.listenBoxHTML()); $('.deep-card .flash-hint',v).after(box); this.listenRun(q, ()=>this.revealDeep()); }
     $('.deep-card',v).addEventListener('click',e=>{ if(!this.deep.shown && !e.target.closest('button,a,abbr')) this.revealDeep(); });
     $('#title-ueben',v).focus({preventScroll:true}); window.scrollTo(0,0);
   },
   revealDeep(){
     if(!this.deep || this.deep.shown) return; this.deep.shown=true;
-    const v=this.view.el; $('#pDeepAns',v).hidden=false; $('#pDeepAns',v).classList.add('reveal'); haptic(6); this.step('rate');
+    const v=this.view.el; $('#pDeepAns',v).hidden=false;
+    if(this.listening()) this.listenSay(examQA(BY_ID[this.queue[this.idx]]).n[this.deep.qi][1]); else this.listenStop(); $('#pDeepAns',v).classList.add('reveal'); haptic(6); this.step('rate');
     $('#pActions',v).innerHTML = `<p class="rate-q" id="deepLbl">Konntest du die Nachfrage beantworten?</p>
       <div class="yn" role="group" aria-labelledby="deepLbl"><button type="button" class="yn-btn no" data-r="0"><kbd aria-hidden="true">1</kbd>Nicht gewusst</button><button type="button" class="yn-btn ok" data-r="1"><kbd aria-hidden="true">2</kbd>Gewusst</button></div>`;
     v.querySelectorAll('.yn-btn').forEach(b=>b.addEventListener('click',()=>this.answerDeep(b.dataset.r==='1')));
@@ -359,6 +436,8 @@ const Practice = {
       return;
     }
     const id=this.queue[this.idx];
+    /* L3: nach „Ich hänge“ höchstens „Unsicher“ (auch per Taste oder Wischen) */
+    if(this.help && g>=3){ g=2; toast('Mit Hilfe als „Unsicher“ gewertet'); }
     /* „Sofort sicher“ trotz fehlender Kernpunkte: als „Gewusst“ werten (Überstimmen bleibt möglich, aber nicht der Sprung) */
     if(g===4 && this.kpOn && this.kpOn.some(Boolean) && !this.kpOn.every(Boolean)){ g=3; toast('Als „Gewusst“ gewertet – es fehlten Kernpunkte'); }
     if(this.needsDeep(id,g)){ this.showDeep(g); return; }
@@ -368,13 +447,15 @@ const Practice = {
   commit(g, extra={}){
     const id=this.queue[this.idx]; if(!id) return;
     if(!this.cfg.noRate) rate(id, extra.rateAs || g);   /* Aufwärmen am Prüfungstag: ohne Bewertung */
-    const res={id,g}; if(extra.miss && extra.miss.length) res.miss=extra.miss; if(extra.deep!=null) res.deep=extra.deep;
+    const res={id,g}; if(extra.miss && extra.miss.length) res.miss=extra.miss; if(extra.deep!=null) res.deep=extra.deep; if(this.help) res.help=1;
     this.results.push(res); this.deep=null;
     /* Nicht gewusst: Karte kommt am Ende der Sitzung einmal wieder */
     if(g===1 && !this.retried.has(id)){ this.retried.add(id); this.queue.push(id); }
     this.idx++;
     if(this.idx>=this.queue.length) this.finish(); else { this.drawCard(); window.scrollTo(0,0); }
   },
+  /* L4: Weiter ohne Bewertung – keine Stufenänderung (wie eine offene Prüfer-Nachfrage), im Ergebnis g=0 */
+  hold(){ if(!this.revealed || this.busy) return; this.commit(0, {rateAs:'hold'}); },
   /* Eine laufende Wisch-Animation sofort abschließen (z. B. wenn während der 160 ms „Beenden“ getippt wird) */
   flushSwipe(){
     if(!this.busy || !this.swipeT) return;
@@ -384,14 +465,15 @@ const Practice = {
     this.pendingG=null;
   },
   finish(early){
-    this.flushSwipe(); this.revealed=false;
+    this.flushSwipe(); this.revealed=false; this.listenStop();
     /* Beenden während der Prüfer-Nachfrage: zählt wie eine nicht beantwortete Nachfrage (kein Aufstieg, keine Abwertung) */
     if(this.deep){ const id=this.queue[this.idx]; if(id){ if(!this.cfg.noRate) rate(id,'hold'); this.results.push({id,g:3,deep:0}); this.idx++; } this.deep=null; }
     setSession(false);
     const v=this.view.el, res=this.results;
     const firstTry = {}; res.forEach(r=>{ if(!(r.id in firstTry)) firstTry[r.id]=r.g; });
     const ids=Object.keys(firstTry), cnt=[0,0,0,0,0]; ids.forEach(id=>cnt[firstTry[id]]++);
-    const wrong = ids.filter(id=>firstTry[id]<=2);
+    const wrong = ids.filter(id=>firstTry[id]>=1 && firstTry[id]<=2);
+    const helpN = ids.filter(id=>res.some(r=>r.id===id && r.help)).length;
     const gained = ids.filter(id=>{ const r=rec(id); return r && r.sureAt===today() && level(id)==='sicher'; }).length;
     this.queue=[]; this.idx=0; saveSession();
     if(!ids.length){ this.drawSetup(); return; }
@@ -420,7 +502,7 @@ const Practice = {
     const more = !chunk || (this.cfg.src==='smart' && !goalLeft) ? 0 : this.buildQueue(this.cfg.src, this.cfg.cat, MINI_ROUND, this.chunkSkip).length;
     /* Rundenende ohne Schlag (#4): großes % nur bei vollständigen Runden ab PRACTICE_SCORE_MIN Begriffen,
        sonst steht vorn, was getan wurde und wann die Begriffe wiederkommen. Die Aufteilung bleibt sichtbar. */
-    const n=ids.length, pct=Math.round((cnt[3]+cnt[4])/n*100), showPct=n>=PRACTICE_SCORE_MIN, bigPct=showPct && !early;
+    const n=ids.length, rated=n-cnt[0], pct=rated?Math.round((cnt[3]+cnt[4])/rated*100):0, showPct=rated>=PRACTICE_SCORE_MIN, bigPct=showPct && !early;
     const d=today(), nx=[0,0,0]; ids.forEach(id=>{ const k=effDue(id)-d; nx[k<=0?0:k===1?1:2]++; });
     const nextTxt=[nx[0]?`${nx[0]} heute noch einmal`:'', nx[1]?`${nx[1]} morgen`:'', nx[2]?`${nx[2]} in ein paar Tagen`:''].filter(Boolean).join(' · ');
     const title = early ? 'Runde beendet' : chunk ? 'Mini-Runde geschafft' : 'Geschafft';
@@ -452,13 +534,14 @@ const Practice = {
             <div class="stat warn"><b>${cnt[2]}</b><span>unsicher</span></div>
             <div class="stat bad"><b>${cnt[1]}</b><span>nicht gewusst</span></div>
           </div>
+          ${helpN||cnt[0]?`<p class="fine p-help-sum">${[helpN?`Mit Hilfe: ${helpN}`:'', cnt[0]?`Ohne Bewertung: ${cnt[0]}`:''].filter(Boolean).join(' · ')}</p>`:''}
           ${deepRes.length?`<p class="fine p-deep-sum">Prüfer-Nachfragen: ${deepRes.filter(r=>r.deep).length} von ${deepRes.length} beantwortet.</p>`:''}
         </section>
         ${side?`<div class="c-7 p-gaps">
           ${ent.length?`<section class="wcard" aria-labelledby="missLbl"><div class="wcard-head"><h2 id="missLbl">Diese Kernpunkte fehlten</h2></div><ul class="miss-list">${ent.map(([id,m])=>`<li><b>${termHTML(BY_ID[id])}</b><span>${m.map(i=>esc(BY_ID[id].kp[i]||'')).filter(Boolean).join(' · ')}</span></li>`).join('')}</ul></section>`:''}
           ${wrong.length?`<section class="wcard" aria-labelledby="wrongLbl"><div class="wcard-head"><h2 id="wrongLbl">Noch einmal anschauen</h2><span class="fine">${wrong.length} ${wrong.length===1?'Begriff':'Begriffe'}</span></div><ul class="mini-list">${wrong.map(id=>`<li><button type="button" class="link" data-id="${id}">${termHTML(BY_ID[id])}</button></li>`).join('')}</ul></section>`:''}
         </div>`:''}
-        ${group?`<div class="c-12">${groupTalkHTML(ids.filter(id=>firstTry[id]<=2).sort((a,b)=>firstTry[a]-firstTry[b]))}</div>`:''}
+        ${group?`<div class="c-12">${groupTalkHTML(ids.filter(id=>firstTry[id]>=1 && firstTry[id]<=2).sort((a,b)=>firstTry[a]-firstTry[b]))}</div>`:''}
       </div>`;
     v.querySelectorAll('.link[data-id]').forEach(b=>b.addEventListener('click',()=>go('lernen',{focusId:b.dataset.id, focus:false})));
     if(wrong.length) $('#pRetry',v).addEventListener('click',()=>this.start(shuffle(wrong)));
@@ -482,7 +565,8 @@ document.addEventListener('keydown',e=>{
     else if(Practice.deep.shown && /^[12]$/.test(e.key)){ e.preventDefault(); Practice.answerDeep(e.key==='2'); }
     return;
   }
+  if(!Practice.revealed && (e.key==='h' || e.key==='H')){ e.preventDefault(); Practice.helpStep(); return; }
   if(!Practice.revealed && (e.key===' ' || e.key==='Enter') && !(e.target.closest && e.target.closest('button:not(#pReveal)'))){ e.preventDefault(); Practice.reveal(); return; }
   if(Practice.revealed && Practice.cfg.noRate && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); Practice.commit(3); return; }
-  if(Practice.revealed && !Practice.cfg.noRate && /^[1-4]$/.test(e.key)){ e.preventDefault(); Practice.grade(+e.key); }
+  if(Practice.revealed && !Practice.cfg.noRate && (Practice.listening()?/^[1-3]$/:/^[1-4]$/).test(e.key)){ e.preventDefault(); Practice.grade(+e.key); }
 });

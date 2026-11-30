@@ -61,6 +61,11 @@ Der Service Worker wird nur im Build registriert (`registerOffline` in `main.js`
 
 Sobald es Lernfortschritt gibt, bittet die App den Browser per `navigator.storage.persist()`, den Speicher nicht automatisch zu löschen (`requestPersistence`). Auf dem iPad schützt zusätzlich das Installieren auf dem Home-Bildschirm vor der 7-Tage-Löschung von Safari.
 
+## Üben: „Ich hänge“ und Hörmodus (2.5.0)
+
+- **L3 „Ich hänge“** (`views/practice.js`, `hintSteps(t)`): vor dem Aufdecken bis zu zwei Anstöße – 1. erster Kernpunkt `kp[0]` (ohne Kernpunkte: erste Hälfte der Kernaussage mit „…“), 2. Praxisbeispiel `x`. Taste `H`. `Practice.help` zählt die Stufen der aktuellen Karte. Mit Hilfe sind „Gewusst“/„Sofort sicher“ gesperrt; Tasten 3/4 und Wischen nach rechts werden zu „Unsicher“ (2), `suggestedGrade()` höchstens 2. Ergebnis bekommt `help:1`, das Rundenende zeigt „Mit Hilfe: n“. Nicht beim Aufwärmen und nicht in der Simulation (dort gibt es das Gerüst).
+- **L4 Hörmodus** (`ui/speech.js`, `views/practice.js`): reine Ausgabe über `speechSynthesis`, nichts wird aufgenommen. Nur sichtbar, wenn eine deutsche Stimme da ist (`speechOK()`). Ablauf je Karte: `listenRun()` liest die Frage → Denkpause mit Balken (10/20/30 s) → `reveal()` → `listenSay()` liest `p.a` bzw. die Kernaussage. Prüfer-Nachfragen laufen genauso. Bewertung: drei große Knöpfe oder „Weiter ohne Bewertung“ (`hold()` → `rate(id,'hold')`, im Ergebnis `g:0`, zählt nicht in die Prozentzahl). `speechText()` schreibt Abkürzungen aus `ABBR` aus (ohne Klammerzusatz) und glättet →, –, /, §. Einstellungen › Hörmodus: Stimme, Tempo, Denkpause in `S.settings.speech`. `listenStop()` bei Kartenwechsel, Rundenende und Verlassen des Tabs; der Schalter `cfg.listen` wird nach dem Neuladen nicht wiederhergestellt (Vorlesen braucht eine Nutzergeste).
+
 ## Teilen: Lerngruppe und App weitergeben (2.4.0)
 
 - `APP_URL` (config.js) ist die feste Adresse aus G1. QR-Code und Lerngruppen-Links zeigen immer dorthin, auch aus dem Artefakt oder der Einzeldatei.

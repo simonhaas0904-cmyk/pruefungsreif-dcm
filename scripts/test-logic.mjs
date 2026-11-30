@@ -12,7 +12,7 @@ const read = p => readFileSync(join(ROOT, p), 'utf8');
 /* Reihenfolge wie in index.html; DOM-Module werden nur so weit geladen, wie die Logik sie braucht */
 const html = read('index.html');
 const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1])
-  .filter(p => p.startsWith('src/content/') || /core\/(config|store|learning|utils)\.js$|views\/(practice|exam|progress)\.js$|ui\/(glossary|import-export|profile|exam-day|group|qr)\.js$/.test(p));
+  .filter(p => p.startsWith('src/content/') || /core\/(config|store|learning|utils)\.js$|views\/(practice|exam|progress)\.js$|ui\/(glossary|answer|import-export|profile|exam-day|group|qr|speech)\.js$/.test(p));
 
 const mem = new Map();
 const noop = () => {};
@@ -243,6 +243,25 @@ ok(!coreNoKp.length, `alle Kernthemen haben Kernpunkte (fehlen: ${coreNoKp.map(t
   const finder = (r, c) => [0, 6].every(i => m[r + i][c] && m[r][c + i] && m[r + 6][c + i] && m[r + i][c + 6]) && m[r + 3][c + 3] && !m[r + 1][c + 1];
   ok(n === 33 && finder(0, 0) && finder(0, n - 7) && finder(n - 7, 0), 'QR: App-Adresse ergibt Version 4 mit drei Finder-Mustern');
   let err = ''; try { C('qrMatrix')('x'.repeat(200)); } catch (e) { err = e.message; } ok(/zu lang/.test(err), 'QR: zu langer Text wird abgelehnt'); }
+
+/* L3 „Ich hänge“ und L4 Hörmodus */
+{ const C = n => vm.runInContext(n, ctx); const P = A.Practice, steps = C('hintSteps');
+  const kpT = A.TERMS.find(t => Array.isArray(t.kp) && t.kp.length && t.x), noKp = A.TERMS.find(t => !t.kp && t.x && (t.k || t.d).split(' ').length > 8);
+  const s1 = steps(kpT), s2 = steps(noKp);
+  ok(s1.length === 2 && s1[0].x === kpT.kp[0] && s1[1].x === kpT.x, 'Ich hänge: Stufe 1 erster Kernpunkt, Stufe 2 Praxisbeispiel');
+  ok(s2.length === 2 && s2[0].x.endsWith('…') && s2[0].x.length < C('kernOf')(noKp).k.length + 2, 'Ich hänge: ohne Kernpunkte die erste Hälfte der Kernaussage');
+  fresh(); P.queue = [kpT.id]; P.idx = 0; P.kpOn = kpT.kp.map(() => true); P.help = 0;
+  const g0 = P.suggestedGrade(); P.help = 1;
+  ok(g0 >= 3 && P.suggestedGrade() === 2, 'Ich hänge: mit Hilfe schlägt der Abgleich höchstens „Unsicher“ vor');
+  /* Weiter ohne Bewertung: keine Stufenänderung, im Ergebnis g=0 */
+  fresh(); A.rate(rest.id, 3); const b0 = A.S.cards[rest.id].b;
+  P.cfg.noRate = false; P.help = 0; P.queue = [rest.id, core.id]; P.idx = 0; P.results = []; P.retried = new Set(); P.view = { el };
+  const dc = P.drawCard; P.drawCard = () => {}; P.commit(0, { rateAs: 'hold' }); P.drawCard = dc;
+  ok(A.S.cards[rest.id].b === b0 && P.results[0].g === 0 && P.queue.length === 2, 'Hörmodus: „Weiter ohne Bewertung“ ändert die Stufe nicht und wiederholt nicht');
+  P.queue = []; P.idx = 0; P.results = [];
+  const st = C('speechText');
+  ok(st('Die GuV zeigt den EBIT – siehe § 242 HGB.') === 'Die Gewinn- und Verlustrechnung zeigt den Earnings Before Interest and Taxes, siehe Paragraf 242 Handelsgesetzbuch.', 'Hörmodus: Abkürzungen werden ausgeschrieben, Zeichen geglättet');
+  ok(C('speechOK')() === false, 'Hörmodus: ohne Sprachausgabe (keine deutsche Stimme) ist der Modus aus'); }
 
 console.log(`${passes} Tests bestanden${fails ? ` · ${fails} fehlgeschlagen` : ''}`);
 process.exit(fails ? 1 : 0);

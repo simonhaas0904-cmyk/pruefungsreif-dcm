@@ -51,7 +51,7 @@ function restoreSession(){
     const fresh=x=>x && typeof x==='object' && Number.isFinite(x.ts) && Date.now()-x.ts < SESSION_MAX_AGE;
     const p=snap.practice;
     if(fresh(p) && Array.isArray(p.queue) && p.queue.length && p.queue.every(id=>typeof id==='string' && BY_ID[id]) && Number.isInteger(p.idx) && p.idx>=0 && p.idx<p.queue.length){
-      Practice.queue=p.queue; Practice.idx=p.idx; Practice.results=Array.isArray(p.results)?p.results.filter(r=>r && BY_ID[r.id] && [1,2,3,4].includes(r.g) && (r.miss==null || Array.isArray(r.miss))):[];
+      Practice.queue=p.queue; Practice.idx=p.idx; Practice.results=Array.isArray(p.results)?p.results.filter(r=>r && BY_ID[r.id] && [0,1,2,3,4].includes(r.g) && (r.miss==null || Array.isArray(r.miss))):[];
       Practice.retried=new Set(Array.isArray(p.retried)?p.retried.filter(id=>BY_ID[id]):[]);
       /* Mini-Runde (Ideen-Team 2): Status und schon geübte Begriffe für „Noch 5“ */
       Practice.chunk=p.chunk===true; Practice.group=p.group===true; Practice.chunkSkip=Array.isArray(p.chunkSkip)?p.chunkSkip.filter(id=>typeof id==='string' && BY_ID[id]):[];
