@@ -61,6 +61,10 @@ Der Service Worker wird nur im Build registriert (`registerOffline` in `main.js`
 
 Sobald es Lernfortschritt gibt, bittet die App den Browser per `navigator.storage.persist()`, den Speicher nicht automatisch zu löschen (`requestPersistence`). Auf dem iPad schützt zusätzlich das Installieren auf dem Home-Bildschirm vor der 7-Tage-Löschung von Safari.
 
+## Fallaufgaben (2.7.0)
+
+`src/content/cases.js` (L2) liefert `CASES` – 16 Fälle mit je 4 Fragen. Die Übung steckt in `ui/cases.js` (`Cases`, gebaut wie `Contrast`): ein Fall = eine Runde, Ausgangslage einklappbar über jeder Frage, aufdecken → Musterlösung und Karten-Chips (öffnen die Karte im Sheet, ohne die Runde zu verlassen), bewerten „Unsicher“/„Gut beantwortet“ (Tasten 1/2). Keine Leitner-Wirkung. „Unsicher“ schreibt die verlinkten Karten mit Tagesnummer in `S.settings.caseWeak`; `weakIds()` nimmt sie für `CASE_WEAK_DAYS` (21) Tage zu den Schwachstellen, `Practice.commit()` löscht den Eintrag, sobald die Karte in Üben gewusst wird. `S.settings.casesDone` merkt gelöste Fälle; `casePick()` nimmt ungelöste zuerst. Einstieg: Karte „Fall lösen“ in der Üben-Einrichtung (`casesSetupHTML()`).
+
 ## Abgrenzen mit Unterschied-Antworten (2.6.0)
 
 `src/content/contrasts.js` (L1) liefert `CONTRASTS` – 41 redaktionelle Paare mit Kern-Unterschied `k`, Merkmalsvergleich `m` und Denkfehler `f`. `cxPairs()` in `ui/contrast.js` fügt sie zu den automatisch gebildeten Paaren hinzu (vorhandene Paare bekommen `cur`, Reihenfolge a/b wie in der Datei). `cxPick()` bewertet Paare mit `cur` deutlich höher; die Begrenzung `CX_FU_MAX` gilt nur noch für Paare mit bloßer Prüfer-Nachfrage. Nach dem Aufdecken zeigt `curHTML()` Kern-Unterschied, Vergleichstabelle und Denkfehler; die beiden Karten stehen eingeklappt darunter. `check-content.mjs` validiert die Datei.

@@ -12,7 +12,7 @@ const read = p => readFileSync(join(ROOT, p), 'utf8');
 /* Reihenfolge wie in index.html; DOM-Module werden nur so weit geladen, wie die Logik sie braucht */
 const html = read('index.html');
 const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1])
-  .filter(p => p.startsWith('src/content/') || /core\/(config|store|learning|utils)\.js$|views\/(practice|exam|progress)\.js$|ui\/(glossary|answer|knowledge|contrast|import-export|profile|exam-day|group|qr|speech)\.js$/.test(p));
+  .filter(p => p.startsWith('src/content/') || /core\/(config|store|learning|utils)\.js$|views\/(practice|exam|progress)\.js$|ui\/(glossary|answer|knowledge|contrast|cases|import-export|profile|exam-day|group|qr|speech)\.js$/.test(p));
 
 const mem = new Map();
 const noop = () => {};
@@ -270,6 +270,21 @@ ok(!coreNoKp.length, `alle Kernthemen haben Kernpunkte (fehlen: ${coreNoKp.map(t
   fresh(); let curN = 0; for (let i = 0; i < 20; i++) curN += C('cxPick')(pairs).filter(p => p.cur).length;
   ok(curN >= 20 * 4, 'Abgrenzen: eine Runde besteht überwiegend aus Paaren mit Unterschied-Antwort');
   const one = cx[0].a, mine = C('cxPairsOf')(one); ok(mine.some(p => p.cur), 'Abgrenzen: Runde zu einem Begriff enthält dessen redaktionelles Paar'); }
+
+/* L2 Fallaufgaben: Verweise, Auswahl, „im Fall unsicher“ → Schwachstelle, in Üben gewusst → weg */
+{ const C = n => vm.runInContext(n, ctx); const cs = C('CASES');
+  ok(cs.length >= 15 && cs.every(c => c.q.length >= 3 && c.q.every(q => q[2].length && q[2].every(id => A.BY_ID[id]))), 'Fall: mindestens 15 Fälle, jede Frage verweist auf vorhandene Karten');
+  fresh(); A.S.settings.casesDone = Object.fromEntries(cs.slice(1).map(c => [c.id, d]));
+  ok(C('casePick')().id === cs[0].id, 'Fall: noch nicht gelöste Fälle kommen zuerst');
+  fresh(); const P = A.Practice, id = cs[0].q[0][2][0];
+  ok(!C('weakIds')().includes(id), 'Fall: Begriff ist vorher keine Schwachstelle');
+  C('caseWeakAdd')([id]);
+  ok(C('weakIds')().includes(id), 'Fall: „Unsicher“ im Fall macht den Begriff zur Schwachstelle (ohne Leitner-Wirkung)');
+  ok(!A.S.cards[id], 'Fall: Lernstand der Karte bleibt unverändert');
+  P.cfg.noRate = false; P.help = 0; P.queue = [id, rest.id]; P.idx = 0; P.results = []; P.retried = new Set(); P.view = { el };
+  const dc = P.drawCard; P.drawCard = () => {}; P.commit(3); P.drawCard = dc; P.queue = []; P.idx = 0; P.results = [];
+  ok(!C('caseWeakIds')().includes(id), 'Fall: in Üben gewusst → nicht mehr „im Fall unsicher“');
+  A.S.settings.caseWeak = { [id]: d - 30 }; ok(!C('caseWeakIds')().includes(id), 'Fall: Vormerkung läuft nach drei Wochen ab'); }
 
 console.log(`${passes} Tests bestanden${fails ? ` · ${fails} fehlgeschlagen` : ''}`);
 process.exit(fails ? 1 : 0);

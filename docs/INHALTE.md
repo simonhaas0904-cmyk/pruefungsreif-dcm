@@ -55,6 +55,20 @@ Für die wichtigsten Begriffspaare gibt es eine redaktionelle Antwort auf „Was
 - Nur Aussagen, die zu den beiden Karten passen; ändern sich Karten (z. B. Rechtsstand), das Paar mitprüfen
 - `npm run check` meldet unbekannte IDs, doppelte Paare, fehlende Felder und zu lange Texte
 
+## Fallaufgaben (`src/content/cases.js`)
+
+Fächerübergreifende Mini-Fälle für die Übung „Fall lösen“ in Üben.
+
+```js
+{id:'outdoor-expansion', t:'Titel', s:'Ausgangslage in 3–4 Sätzen',
+ q:[['Frage?', 'Musterlösung', ['karten-id', …]], …]}   // 3–4 Fragen
+```
+
+- `id` ist dauerhaft (merkt, welche Fälle gelöst sind) · `s`: 80–450 Zeichen
+- Frage mit „?“, höchstens 110 Zeichen · Musterlösung 40–320 Zeichen · jede Frage verweist auf mindestens eine vorhandene Karte
+- Zahlen und Rechtsstände nur so, wie sie auf den Karten stehen; bei Änderungen an Karten die Fälle mitprüfen
+- `npm run check` meldet unbekannte IDs, fehlende Felder und zu lange Texte
+
 ## Jährliche Aktualisierung – Checkliste
 
 - [ ] Gebiet „Aktuelle Wirtschaftslage“ (`aktuell.js`): alle Zahlen bei der Primärquelle prüfen, die im Warnhinweis `w` steht (Destatis, EZB, Bundesagentur für Arbeit, Gemeinschaftsdiagnose, EU-Kommission)

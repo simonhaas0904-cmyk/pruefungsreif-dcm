@@ -27,7 +27,7 @@ const APP_HELP = {
   'Gesprächsfluss':'Wie in der echten Prüfung springt die Simulation nicht nur zufällig zwischen Themen: Nach einem gewussten Begriff geht es manchmal mit einem verwandten Begriff weiter („Anknüpfend an …“).',
   'Hilfen':'Hilfen erleichtern die Simulation. Das Antwortgerüst ist eine stille Gliederung unter der Frage, an der du beim Sprechen entlanggehen kannst. Für eine echte Generalprobe schaltest du es aus.',
   'Stufen':'Jeder Begriff ist neu, lernend oder sicher. Sicher ist er, wenn du ihn an zwei verschiedenen Tagen gewusst hast. Sichere Begriffe kommen nach 7, 14 und 30 Tagen wieder, damit sie bis zur Prüfung sitzen.',
-  'Schwachstellen':'Begriffe, die beim Üben zuletzt nicht saßen oder die du öfter nicht gewusst als gewusst hast. Sie verschwinden von selbst, sobald du sie wieder weißt.',
+  'Schwachstellen':'Begriffe, die beim Üben zuletzt nicht saßen, die du öfter nicht gewusst als gewusst hast oder bei denen du in einer Fallaufgabe unsicher warst. Sie verschwinden von selbst, sobald du sie wieder weißt.',
   'Prüfungsraum':'Der Prüfungsbereich ist bewusst dunkel gestaltet, damit er sich vom Lernen abhebt – wie ein eigener Raum. Mit dem Dunkelmodus hat das nichts zu tun.'
 };
 /* Kleiner ?-Knopf neben einem App-Begriff; öffnet die Erklärung aus APP_HELP */

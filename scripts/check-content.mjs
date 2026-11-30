@@ -94,6 +94,26 @@ const wCount = ctx.TERMS.filter(t => t.w).length, chkCount = ctx.TERMS.filter(t 
 console.log(`Frischecheck: ${wCount} Karten mit Prüfhinweis w · ${chkCount} Karten mit Prüfdatum chk · ${fresh.length} Frische-Warnungen (Liste: node scripts/frischecheck.mjs --md)`);
 warnings.forEach(w => console.log('Hinweis:', w));
 errors.push(...contrastErrors);
+/* L2: Fallaufgaben (src/content/cases.js) */
+{
+  const cs = vm.runInContext(readFileSync(join(ROOT, 'src/content/cases.js'), 'utf8') + ';CASES', ctx);
+  const known = new Set(ctx.TERMS.map(t => t.id)), caseIds = new Set();
+  cs.forEach((c, i) => {
+    const at = `cases.js › ${c.id || i + 1}`;
+    if (!c.id || caseIds.has(c.id)) errors.push(`${at}: id fehlt oder doppelt`); caseIds.add(c.id);
+    if (!c.t || typeof c.s !== 'string' || c.s.length < 80 || c.s.length > 450) errors.push(`${at}: Titel oder Ausgangslage s (80–450 Zeichen) fehlt`);
+    if (!Array.isArray(c.q) || c.q.length < 3 || c.q.length > 4) errors.push(`${at}: q braucht 3–4 Fragen`);
+    else c.q.forEach((q, j) => {
+      if (!Array.isArray(q) || q.length !== 3 || typeof q[0] !== 'string' || !q[0].endsWith('?') || q[0].length > 110) errors.push(`${at} › Frage ${j + 1}: [Frage mit „?“ (max. 110), Lösung, [IDs]] nötig`);
+      else {
+        if (typeof q[1] !== 'string' || q[1].length < 40 || q[1].length > 320) errors.push(`${at} › Frage ${j + 1}: Musterlösung 40–320 Zeichen`);
+        if (!Array.isArray(q[2]) || !q[2].length) errors.push(`${at} › Frage ${j + 1}: verweist auf keine Karte`);
+        else q[2].forEach(id => { if (!known.has(id)) errors.push(`${at} › Frage ${j + 1}: unbekannte Karten-ID „${id}“`); });
+      }
+    });
+  });
+  console.log(`Fallaufgaben: ${cs.length} Fälle mit ${cs.reduce((a, c) => a + (c.q || []).length, 0)} Fragen`);
+}
 console.log(`Abgrenzen: ${globalThis.__cxCount} Paare mit Unterschied-Antwort`);
 errors.forEach(e => console.log('FEHLER: ', e));
 console.log(`\n${ctx.TERMS.length} Karten in ${files.length} Dateien · ${errors.length} Fehler · ${warnings.length} Hinweise · ${fresh.length} Frische-Warnungen`);

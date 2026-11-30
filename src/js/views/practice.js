@@ -4,8 +4,9 @@ function dueIds(){ const d=today(); return TERMS.filter(t=>{ const r=rec(t.id); 
 /* Neue Begriffe: Kernthemen nach Gewicht, dann aktuelle Lage, dann der Rest (passt zum Tagesziel in dailyPlan) */
 function newIds(){ const w=t=>(t.f||0)+(t.c==='aktuell'?.5:0); return TERMS.filter(t=>!rec(t.id) || !rec(t.id).b).sort((a,b)=>w(b)-w(a)).map(t=>t.id); }
 function weakIds(){
-  return TERMS.filter(t=>{ const r=rec(t.id); return r && (r.b<=1 || r.ng>r.ok); })
-    .sort((a,b)=>{ const ra=rec(a.id), rb=rec(b.id); return (rb.ng-rb.ok)-(ra.ng-ra.ok) || ra.b-rb.b; }).map(t=>t.id);
+  const cw = typeof caseWeakIds==='function' ? new Set(caseWeakIds()) : new Set();   /* L2: im Fall unsicher */
+  return TERMS.filter(t=>{ const r=rec(t.id); return (r && (r.b<=1 || r.ng>r.ok)) || cw.has(t.id); })
+    .sort((a,b)=>{ const ra=rec(a.id)||{b:0,ok:0,ng:0}, rb=rec(b.id)||{b:0,ok:0,ng:0}; return (rb.ng-rb.ok)-(ra.ng-ra.ok) || ra.b-rb.b; }).map(t=>t.id);
 }
 function nextIntervalLabel(id, grade){
   const r = rec(id) || {b:0};
@@ -114,6 +115,7 @@ const Practice = {
             </div>
           </section>
           ${typeof contrastSetupHTML==='function'?contrastSetupHTML():''}
+          ${typeof casesSetupHTML==='function'?casesSetupHTML():''}
         </div>
         <aside class="c-4 wcard p-sum" aria-labelledby="sumLbl">
           <div class="wcard-head"><h2 id="sumLbl">Deine Runde</h2></div>
@@ -446,6 +448,7 @@ const Practice = {
   /* Bewertung speichern und weiter (nach Karte oder nach Prüfer-Nachfrage) */
   commit(g, extra={}){
     const id=this.queue[this.idx]; if(!id) return;
+    if(!this.cfg.noRate && g>=3 && extra.rateAs!=='hold' && typeof caseWeakClear==='function') caseWeakClear(id);   /* L2: in Üben gewusst → nicht mehr „im Fall unsicher“ */
     if(!this.cfg.noRate) rate(id, extra.rateAs || g);   /* Aufwärmen am Prüfungstag: ohne Bewertung */
     const res={id,g}; if(extra.miss && extra.miss.length) res.miss=extra.miss; if(extra.deep!=null) res.deep=extra.deep; if(this.help) res.help=1;
     this.results.push(res); this.deep=null;
@@ -556,7 +559,7 @@ Practice.view = {id:'ueben', label:'Üben', icon:'practice', render:()=>Practice
 /* Tastaturkürzel für Üben (nicht in Eingabefeldern, nicht bei offenem Dialog) */
 document.addEventListener('keydown',e=>{
   if(!current || current.id!=='ueben' || !Practice.queue.length) return;
-  if(!document.querySelector('#view-ueben .p-session:not(.cx-session)')) return;   /* nur bei eigener Übungskarte (nicht Abgrenzen, nicht Einrichtung) */
+  if(!document.querySelector('#view-ueben .p-session:not(.cx-session):not(.case-session)')) return;   /* nur bei eigener Übungskarte (nicht Abgrenzen, nicht Einrichtung) */
   if($('#overlayRoot .sheet-backdrop:not(.closing)')) return;
   if(/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||''))) return;
   if(e.metaKey||e.ctrlKey||e.altKey) return;

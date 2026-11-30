@@ -149,7 +149,7 @@ const Progress = {
       </div>
       <section class="wcard c-6 pr-weak" aria-labelledby="prWeakH">
         <div class="wcard-head"><h2 id="prWeakH">Deine Schwachstellen${helpTip('Schwachstellen')}</h2>${weak.length?`<button class="btn primary" type="button" id="prWeak">Jetzt üben</button>`:''}</div>
-        ${weak.length?`<ul class="mini-list">${weak.map(id=>{ const r=rec(id); return `<li><button type="button" class="link" data-id="${id}">${termHTML(BY_ID[id])}</button> <span class="fine">${r.ng}× nicht/unsicher</span></li>`; }).join('')}</ul>`
+        ${weak.length?`<ul class="mini-list">${weak.map(id=>{ const r=rec(id); return `<li><button type="button" class="link" data-id="${id}">${termHTML(BY_ID[id])}</button> <span class="fine">${r && r.ng ? `${r.ng}× nicht/unsicher` : 'im Fall unsicher'}</span></li>`; }).join('')}</ul>`
           : `<div class="pr-empty">${ico('star')}<p class="muted">Noch keine Schwachstellen. Sobald du beim Üben etwas nicht weißt, taucht es hier auf.</p></div>`}
       </section>
       <section class="wcard c-6 pr-exams" aria-labelledby="prExamH">

@@ -129,3 +129,16 @@ body.in-session .flash-actions.dock .rate-grid.rate-grid-3,.rate-grid.rate-grid-
 .cx-more{margin-top:var(--s2)}
 .cx-more summary{cursor:pointer;font-weight:600;padding:var(--s2) 0}
 .cx-more .cx-cols{margin-top:var(--s2)}
+
+/* ===== L2 Fallaufgaben ===== */
+.case-sit{margin-top:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-m);background:var(--surface-2)}
+.case-sit summary{cursor:pointer;list-style:none}
+.case-sit summary::-webkit-details-marker{display:none}
+.case-sit summary .eyebrow::after{content:" · ausblenden";font-weight:400}
+.case-sit:not([open]) summary .eyebrow::after{content:" · einblenden"}
+.case-sit p{margin-top:var(--s2)}
+.flash-q.case-q{margin-top:var(--s4);font-size:var(--fs-title2)}
+.case-links{margin-top:var(--s3)}
+.case-chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s2)}
+.case-chip{background:var(--surface-2)}
+.case-entry .fine{margin-bottom:var(--s3)}
