@@ -39,6 +39,22 @@ Die Simulation zeigt nicht die lange Antwort `d`, sondern eine eigene, knappe Fa
 
 Fehlt `p`, nimmt die Simulation die Kernaussage und die normalen Nachfragen `n`. `npm run check` meldet fehlende oder zu lange Prüfungsfassungen.
 
+## Abgrenzen: Unterschied-Antworten (`src/content/contrasts.js`)
+
+Für die wichtigsten Begriffspaare gibt es eine redaktionelle Antwort auf „Was ist der Unterschied zwischen A und B?“. Die Übung „Abgrenzen“ nimmt diese Paare bevorzugt; andere Paare bildet sie weiter automatisch aus Nachfragen und Verweisen.
+
+```js
+{a:'eigenfinanzierung', b:'fremdfinanzierung',
+ k:'Kern-Unterschied in einem Satz',
+ m:[['Kriterium','bei a','bei b'], …],   // 2–3 Merkmale
+ f:'typischer Denkfehler'}
+```
+
+- `a`, `b`: Karten-IDs (a wird in der Frage zuerst genannt, Spalte links)
+- `k`: 30–240 Zeichen · `f`: 20–200 Zeichen · jede Zelle in `m` höchstens 110 Zeichen
+- Nur Aussagen, die zu den beiden Karten passen; ändern sich Karten (z. B. Rechtsstand), das Paar mitprüfen
+- `npm run check` meldet unbekannte IDs, doppelte Paare, fehlende Felder und zu lange Texte
+
 ## Jährliche Aktualisierung – Checkliste
 
 - [ ] Gebiet „Aktuelle Wirtschaftslage“ (`aktuell.js`): alle Zahlen bei der Primärquelle prüfen, die im Warnhinweis `w` steht (Destatis, EZB, Bundesagentur für Arbeit, Gemeinschaftsdiagnose, EU-Kommission)

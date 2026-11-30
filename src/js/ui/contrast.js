@@ -4,6 +4,7 @@
    2. verwandte Begriffe (REL aus r) im selben Gebiet → Paar ohne Musterantwort (beide Kernaussagen + Kernpunkte),
       aber nur, wenn sich beide Karten wechselseitig verbinden (r oder Nennung im Text, je in beide Richtungen)
       und keine davon ein Sammelbegriff ist („Arten …“, „… im Überblick“) – sonst verwandt, aber nicht abgrenzbar
+   3. redaktionelle Paare aus content/contrasts.js (Go-Live L1) mit eigener Unterschied-Antwort (cur) – werden bevorzugt
    Bewusst ohne Leitner-Wirkung: Abgrenzen prüft das Verhältnis zweier Begriffe, nicht einen Begriff allein.
    Wer „Noch unscharf“ wählt, kann am Ende beide Begriffe selbst auf „Nochmal üben“ setzen (wie im Lernen). */
 'use strict';
@@ -63,6 +64,12 @@ function cxPairs(){
   });
   TERMS.forEach(t=>(REL[t.id]||[]).forEach(id=>{ const o=BY_ID[id];
     if(o && o.c===t.c && cxLinks(t,o) && cxLinks(o,t) && !CX_UMBRELLA.test(t.t) && !CX_UMBRELLA.test(o.t)) add(t,o,null); }));
+  /* L1: redaktionelle Paare – Reihenfolge a/b wie in der Datei, vorhandene Paare bekommen die Unterschied-Antwort dazu */
+  (typeof CONTRASTS!=='undefined' ? CONTRASTS : []).forEach(c=>{
+    if(!BY_ID[c.a] || !BY_ID[c.b] || c.a===c.b) return;
+    const k=key(c.a,c.b), cur=map.get(k);
+    if(cur) Object.assign(cur, {a:c.a, b:c.b, cur:c}); else map.set(k, {a:c.a, b:c.b, cur:c});
+  });
   CX_PAIRS = [...map.values()];
   return CX_PAIRS;
 }
@@ -73,9 +80,10 @@ function cxPairsOf(id){ return cxPairs().filter(p=>p.a===id || p.b===id); }
 const CX_FU_MAX = 2;
 function cxPick(pool, n=CX_ROUND, skip=new Set()){
   const learned = id => { const r=rec(id); return r && r.b>0 ? 1 : 0; };
-  const scored = shuffle(pool.filter(p=>!skip.has(p.a+'|'+p.b))).map(p=>[p, (p.q?1:0) + learned(p.a) + learned(p.b) + Math.random()*1.5]).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);
+  /* L1: redaktionelle Paare (cur) klar vorn – sie haben die beste Antwort; die Begrenzung gilt nur für Paare mit bloßer Nachfrage */
+  const scored = shuffle(pool.filter(p=>!skip.has(p.a+'|'+p.b))).map(p=>[p, (p.cur?3:p.q?1:0) + learned(p.a) + learned(p.b) + Math.random()*1.5]).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);
   const used = new Set(), out=[]; let fu=0;
-  scored.forEach(p=>{ if(out.length<n && !used.has(p.a) && !used.has(p.b) && !(p.q && fu>=CX_FU_MAX)){ out.push(p); used.add(p.a); used.add(p.b); if(p.q) fu++; } });
+  scored.forEach(p=>{ const capped=p.q && !p.cur; if(out.length<n && !used.has(p.a) && !used.has(p.b) && !(capped && fu>=CX_FU_MAX)){ out.push(p); used.add(p.a); used.add(p.b); if(capped) fu++; } });
   scored.forEach(p=>{ if(out.length<n && !out.includes(p)) out.push(p); });
   return shuffle(out);
 }
@@ -134,6 +142,15 @@ const Contrast = {
     $('.cx-card',v).addEventListener('click',e=>{ if(!this.shown && !e.target.closest('button,a,abbr,summary')) this.reveal(); });
     $('#title-ueben',v).focus({preventScroll:true});
   },
+  /* L1: Unterschied-Antwort – Kern-Unterschied, Vergleich nach Merkmalen, typischer Denkfehler */
+  curHTML(c, A, B){
+    const seen=new Set();
+    return `<div class="cx-model cx-cur"><span class="eyebrow">Musterantwort</span>
+      <p class="cx-cur-k">${escAbbr(c.k,seen)}</p>
+      <table class="cx-tab"><thead><tr><th scope="col"><span class="sr-only">Merkmal</span></th><th scope="col">${termHTML(A)}</th><th scope="col">${termHTML(B)}</th></tr></thead>
+        <tbody>${c.m.map(([l,x,y])=>`<tr><th scope="row">${esc(l)}</th><td>${escAbbr(x,seen)}</td><td>${escAbbr(y,seen)}</td></tr>`).join('')}</tbody></table>
+      <p class="cx-cur-f"><b>Typischer Denkfehler:</b> ${escAbbr(c.f,seen)}</p></div>`;
+  },
   colHTML(t){
     const seen=new Set(), k=kernOf(t).k, kp=Array.isArray(t.kp)?t.kp:[];
     return `<section class="cx-col" aria-label="${esc(t.t)}">
@@ -145,8 +162,9 @@ const Contrast = {
   reveal(){
     if(this.shown) return; this.shown=true;
     const v=this.el(), p=this.queue[this.idx], A=BY_ID[p.a], B=BY_ID[p.b], a=$('#cxAnswer',v);
-    const model = p.q ? `<div class="cx-model"><span class="eyebrow">Musterantwort</span><p class="cx-model-q">Prüferfrage zu ${termHTML(BY_ID[p.src])}: ${esc(p.q)}</p><p>${escAbbr(p.ans,new Set())}</p></div>` : '';
-    a.innerHTML = `${model}<div class="cx-cols">${this.colHTML(A)}${this.colHTML(B)}</div>`;
+    const model = p.cur ? this.curHTML(p.cur, A, B) : p.q ? `<div class="cx-model"><span class="eyebrow">Musterantwort</span><p class="cx-model-q">Prüferfrage zu ${termHTML(BY_ID[p.src])}: ${esc(p.q)}</p><p>${escAbbr(p.ans,new Set())}</p></div>` : '';
+    const cols = `<div class="cx-cols">${this.colHTML(A)}${this.colHTML(B)}</div>`;
+    a.innerHTML = p.cur ? `${model}<details class="cx-more"><summary>Beide Begriffe im Überblick</summary>${cols}</details>` : model+cols;
     a.hidden=false; a.classList.add('reveal'); $('.cx-card',v).classList.add('revealed');
     const ps=$('.cx-session',v); if(ps) ps.dataset.step='rate';
     $('#cxActions',v).innerHTML = `<p class="rate-q" id="cxRateLbl">Konntest du die beiden sauber abgrenzen?</p>

@@ -12,7 +12,7 @@ const read = p => readFileSync(join(ROOT, p), 'utf8');
 /* Reihenfolge wie in index.html; DOM-Module werden nur so weit geladen, wie die Logik sie braucht */
 const html = read('index.html');
 const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1])
-  .filter(p => p.startsWith('src/content/') || /core\/(config|store|learning|utils)\.js$|views\/(practice|exam|progress)\.js$|ui\/(glossary|answer|import-export|profile|exam-day|group|qr|speech)\.js$/.test(p));
+  .filter(p => p.startsWith('src/content/') || /core\/(config|store|learning|utils)\.js$|views\/(practice|exam|progress)\.js$|ui\/(glossary|answer|knowledge|contrast|import-export|profile|exam-day|group|qr|speech)\.js$/.test(p));
 
 const mem = new Map();
 const noop = () => {};
@@ -262,6 +262,14 @@ ok(!coreNoKp.length, `alle Kernthemen haben Kernpunkte (fehlen: ${coreNoKp.map(t
   const st = C('speechText');
   ok(st('Die GuV zeigt den EBIT – siehe § 242 HGB.') === 'Die Gewinn- und Verlustrechnung zeigt den Earnings Before Interest and Taxes, siehe Paragraf 242 Handelsgesetzbuch.', 'Hörmodus: Abkürzungen werden ausgeschrieben, Zeichen geglättet');
   ok(C('speechOK')() === false, 'Hörmodus: ohne Sprachausgabe (keine deutsche Stimme) ist der Modus aus'); }
+
+/* L1 Abgrenzen: redaktionelle Paare sind in der Übung und werden bevorzugt */
+{ const C = n => vm.runInContext(n, ctx); const cx = C('CONTRASTS'), pairs = C('cxPairs')();
+  ok(cx.length >= 30, 'Abgrenzen: mindestens 30 Paare mit Unterschied-Antwort');
+  ok(cx.every(c => pairs.some(p => p.cur === c && p.a === c.a && p.b === c.b)), 'Abgrenzen: jedes redaktionelle Paar ist in der Übung, Reihenfolge wie in der Datei');
+  fresh(); let curN = 0; for (let i = 0; i < 20; i++) curN += C('cxPick')(pairs).filter(p => p.cur).length;
+  ok(curN >= 20 * 4, 'Abgrenzen: eine Runde besteht überwiegend aus Paaren mit Unterschied-Antwort');
+  const one = cx[0].a, mine = C('cxPairsOf')(one); ok(mine.some(p => p.cur), 'Abgrenzen: Runde zu einem Begriff enthält dessen redaktionelles Paar'); }
 
 console.log(`${passes} Tests bestanden${fails ? ` · ${fails} fehlgeschlagen` : ''}`);
 process.exit(fails ? 1 : 0);

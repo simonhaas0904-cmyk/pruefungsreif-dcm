@@ -19,6 +19,23 @@ for (const f of files) {
 }
 
 const cfg = readFileSync(join(ROOT, 'src/js/core/config.js'), 'utf8');
+/* L1: redaktionelle Abgrenzungs-Paare (src/content/contrasts.js) */
+const contrastErrors = [];
+{
+  const cx = vm.runInContext(readFileSync(join(ROOT, 'src/content/contrasts.js'), 'utf8') + ';CONTRASTS', ctx);
+  const known = new Set(ctx.TERMS.map(t => t.id)), seenPairs = new Set();
+  cx.forEach((c, i) => {
+    const at = `contrasts.js › ${i + 1} (${c.a} | ${c.b})`;
+    if (!known.has(c.a) || !known.has(c.b)) contrastErrors.push(`${at}: unbekannte Karten-ID`);
+    if (c.a === c.b) contrastErrors.push(`${at}: zweimal dieselbe Karte`);
+    const key = [c.a, c.b].sort().join('|'); if (seenPairs.has(key)) contrastErrors.push(`${at}: Paar doppelt`); seenPairs.add(key);
+    if (typeof c.k !== 'string' || c.k.length < 30 || c.k.length > 240) contrastErrors.push(`${at}: k (Kern-Unterschied) fehlt oder länger als 240 Zeichen`);
+    if (typeof c.f !== 'string' || c.f.length < 20 || c.f.length > 200) contrastErrors.push(`${at}: f (Denkfehler) fehlt oder länger als 200 Zeichen`);
+    if (!Array.isArray(c.m) || c.m.length < 2 || c.m.length > 3) contrastErrors.push(`${at}: m braucht 2–3 Merkmale`);
+    else c.m.forEach((r, j) => { if (!Array.isArray(r) || r.length !== 3 || r.some(x => typeof x !== 'string' || !x.trim())) contrastErrors.push(`${at}: m[${j}] braucht [Kriterium, a, b]`); else if (r.some(x => x.length > 110)) contrastErrors.push(`${at}: m[${j}] Zelle länger als 110 Zeichen`); });
+  });
+  globalThis.__cxCount = cx.length;
+}
 const cats = JSON.parse(cfg.match(/const CAT_ORDER = (\[[^\]]*\])/)[1]);
 const errors = [], warnings = [];
 const ids = new Set(), titles = new Set(ctx.TERMS.map(t => t.t));
@@ -76,6 +93,8 @@ fresh.forEach(f => console.log('Frische:', f));
 const wCount = ctx.TERMS.filter(t => t.w).length, chkCount = ctx.TERMS.filter(t => t.chk).length;
 console.log(`Frischecheck: ${wCount} Karten mit Prüfhinweis w · ${chkCount} Karten mit Prüfdatum chk · ${fresh.length} Frische-Warnungen (Liste: node scripts/frischecheck.mjs --md)`);
 warnings.forEach(w => console.log('Hinweis:', w));
+errors.push(...contrastErrors);
+console.log(`Abgrenzen: ${globalThis.__cxCount} Paare mit Unterschied-Antwort`);
 errors.forEach(e => console.log('FEHLER: ', e));
 console.log(`\n${ctx.TERMS.length} Karten in ${files.length} Dateien · ${errors.length} Fehler · ${warnings.length} Hinweise · ${fresh.length} Frische-Warnungen`);
 process.exit(errors.length ? 1 : 0);

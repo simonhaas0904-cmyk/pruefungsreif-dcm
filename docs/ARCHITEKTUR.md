@@ -61,6 +61,10 @@ Der Service Worker wird nur im Build registriert (`registerOffline` in `main.js`
 
 Sobald es Lernfortschritt gibt, bittet die App den Browser per `navigator.storage.persist()`, den Speicher nicht automatisch zu löschen (`requestPersistence`). Auf dem iPad schützt zusätzlich das Installieren auf dem Home-Bildschirm vor der 7-Tage-Löschung von Safari.
 
+## Abgrenzen mit Unterschied-Antworten (2.6.0)
+
+`src/content/contrasts.js` (L1) liefert `CONTRASTS` – 41 redaktionelle Paare mit Kern-Unterschied `k`, Merkmalsvergleich `m` und Denkfehler `f`. `cxPairs()` in `ui/contrast.js` fügt sie zu den automatisch gebildeten Paaren hinzu (vorhandene Paare bekommen `cur`, Reihenfolge a/b wie in der Datei). `cxPick()` bewertet Paare mit `cur` deutlich höher; die Begrenzung `CX_FU_MAX` gilt nur noch für Paare mit bloßer Prüfer-Nachfrage. Nach dem Aufdecken zeigt `curHTML()` Kern-Unterschied, Vergleichstabelle und Denkfehler; die beiden Karten stehen eingeklappt darunter. `check-content.mjs` validiert die Datei.
+
 ## Üben: „Ich hänge“ und Hörmodus (2.5.0)
 
 - **L3 „Ich hänge“** (`views/practice.js`, `hintSteps(t)`): vor dem Aufdecken bis zu zwei Anstöße – 1. erster Kernpunkt `kp[0]` (ohne Kernpunkte: erste Hälfte der Kernaussage mit „…“), 2. Praxisbeispiel `x`. Taste `H`. `Practice.help` zählt die Stufen der aktuellen Karte. Mit Hilfe sind „Gewusst“/„Sofort sicher“ gesperrt; Tasten 3/4 und Wischen nach rechts werden zu „Unsicher“ (2), `suggestedGrade()` höchstens 2. Ergebnis bekommt `help:1`, das Rundenende zeigt „Mit Hilfe: n“. Nicht beim Aufwärmen und nicht in der Simulation (dort gibt es das Gerüst).

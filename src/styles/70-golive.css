@@ -118,3 +118,14 @@ body.in-session .flash-actions.dock .rate-grid.rate-grid-3,.rate-grid.rate-grid-
 .sp-set{display:flex;flex-direction:column;gap:var(--s2);align-items:stretch;min-width:240px}
 .sp-set .seg button{white-space:nowrap}
 .sp-set .btn.text{align-self:flex-start}
+
+/* ===== L1 Abgrenzen: Unterschied-Antwort ===== */
+.cx-cur-k{font-weight:600;margin-bottom:var(--s3)}
+.cx-tab{width:100%;border-collapse:collapse;font-size:var(--fs-body);table-layout:fixed}
+.cx-tab th,.cx-tab td{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;text-align:left;vertical-align:top;padding:var(--s2) var(--s3) var(--s2) 0;border-top:.5px solid var(--sep)}
+.cx-tab thead th{border-top:0;font-size:var(--fs-foot);color:var(--label-2);font-weight:600}
+.cx-tab tbody th{width:24%;font-weight:600;color:var(--label-2);font-size:var(--fs-foot)}
+.cx-cur-f{margin-top:var(--s3);font-size:var(--fs-foot);color:var(--label-2)}
+.cx-more{margin-top:var(--s2)}
+.cx-more summary{cursor:pointer;font-weight:600;padding:var(--s2) 0}
+.cx-more .cx-cols{margin-top:var(--s2)}
