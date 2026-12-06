@@ -1,5 +1,4 @@
 /* Kalender (Prüfungstermin) */
-.lr-action-txt{font-weight:var(--fw-semi);font-size:var(--fs-body);color:var(--label);text-decoration:underline;text-decoration-color:var(--label-3);text-underline-offset:3px;flex:none}
 .cal{background:var(--surface);border-radius:var(--r-l);padding:var(--s3)}
 .cal-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s2)}
 .cal-title{font-size:var(--fs-callout);font-weight:var(--fw-semi)}

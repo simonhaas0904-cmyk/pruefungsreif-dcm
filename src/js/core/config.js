@@ -1,7 +1,7 @@
 'use strict';
 /* ================= KONFIGURATION ================= */
-const APP_VERSION = '2.7.1';
-const CONTENT_STAND = '30.11.2026';
+const APP_VERSION = '2.8.0';
+const CONTENT_STAND = '06.12.2026';
 /* true nur im ausgelieferten Build (scripts/build.mjs) – schaltet Service Worker und Offline-Modus ein */
 const IS_BUILD = false;
 /* Build-Kennung (setzt scripts/build.mjs, = Cache-Version des Service Workers) – für den Update-Hinweis */

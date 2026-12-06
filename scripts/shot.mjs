@@ -68,8 +68,14 @@ try {
   if (!target) throw new Error('Chrome nicht erreichbar');
   ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise(r => ws.addEventListener('open', r));
-  ws.addEventListener('message', e => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.rej(new Error(m.error.message)) : p.res(m.result); } });
-  await send('Page.enable'); await send('Runtime.enable');
+  // Konsolenfehler und unbehandelte Ausnahmen der App mitschreiben (nach dem Vorbelegen, die 404-Seite zählt nicht;
+  // Chromes Hinweis „Blocked call to navigator.vibrate“ bei Klicks per Skript ist kein App-Fehler)
+  const pageErrs = []; let collect = false;
+  ws.addEventListener('message', e => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.rej(new Error(m.error.message)) : p.res(m.result); }
+    else if (collect && m.method === 'Runtime.exceptionThrown') pageErrs.push(m.params.exceptionDetails.exception?.description?.split('\n')[0] || m.params.exceptionDetails.text);
+    else if (collect && m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') pageErrs.push('console.error: ' + m.params.args.map(a => a.value ?? a.description).join(' '));
+    else if (collect && m.method === 'Log.entryAdded' && m.params.entry.level === 'error' && !/navigator\.vibrate/.test(m.params.entry.text)) pageErrs.push(m.params.entry.text + (m.params.entry.url ? ' ' + m.params.entry.url : '')); });
+  await send('Page.enable'); await send('Runtime.enable'); await send('Log.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false });
   if (theme !== 'system') await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] });
   // Erst eine Seite derselben Herkunft laden, Lernstand setzen, dann die App öffnen
@@ -77,12 +83,13 @@ try {
   await send('Page.navigate', { url: base + '/__shot_seed__' });
   for (let i = 0; i < 40; i++) { await sleep(100); try { if (await evaluate(`location.origin===${JSON.stringify(new URL(base).origin)} && document.readyState!=='loading'`)) break; } catch {} }
   await evaluate(`localStorage.clear(); sessionStorage.clear(); localStorage.setItem('pruefungsreif_v1', ${JSON.stringify(JSON.stringify(state))}); true`);
+  collect = true;
   await send('Page.navigate', { url: `${base}/?shot=${Date.now()}#${view}` }); await sleep(1200);
   for (const e of evals) { await evaluate(e); await sleep(400); }
   await evaluate(`document.querySelectorAll('*').forEach(el=>{el.style.animation='none';}); true`); await sleep(300);
   let clip;
   if (full) { const m = await send('Page.getLayoutMetrics'); const ch = Math.ceil(m.cssContentSize.height); await send('Emulation.setDeviceMetricsOverride', { width: W, height: ch, deviceScaleFactor: 1, mobile: false }); await sleep(300); clip = { x: 0, y: 0, width: W, height: ch, scale: 1 }; }
-  const errs = await evaluate(`(window.__errs||[]).join('\\n')`).catch(() => '');
+  const errs = pageErrs.join('\n');
   const shot = await send('Page.captureScreenshot', Object.assign({ format: 'png' }, clip ? { clip, captureBeyondViewport: true } : {}));
   writeFileSync(out, Buffer.from(shot.data, 'base64'));
   console.log(`${out} (${W}×${H}, ${view}, ${theme}${demo ? ', Demo' : ''})${errs ? '\nFehler: ' + errs : ''}`);

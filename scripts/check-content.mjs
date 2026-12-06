@@ -1,5 +1,6 @@
 // Prüft alle Karten in src/content/terms/: Pflichtfelder, eindeutige IDs, gültige Kategorien,
-// Verweise in r (verwandte Begriffe) auf existierende Titel, Format der Prüfungsfassung p.
+// Verweise in r (verwandte Begriffe) auf existierende Titel, Format der Prüfungsfassung p, Abgrenzungen, Fallaufgaben;
+// dazu Schreib-Hinweise (doppelte Leerzeichen, unpaarige Klammern, tote Kartenverweise …), die den Build nie brechen.
 // Aufruf: node scripts/check-content.mjs   – Exit-Code 1 bei Fehlern.
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -115,6 +116,57 @@ errors.push(...contrastErrors);
   console.log(`Fallaufgaben: ${cs.length} Fälle mit ${cs.reduce((a, c) => a + (c.q || []).length, 0)} Fragen`);
 }
 console.log(`Abgrenzen: ${globalThis.__cxCount} Paare mit Unterschied-Antwort`);
+
+/* Schreib-Hinweise (nur Hinweise, brechen nichts): Tippspuren, die beim Lesen auf dem iPad stören.
+   Doppelte Leerzeichen, Leerraum am Rand, Leerzeichen vor Satzzeichen, unpaarige Klammern/Anführungszeichen,
+   Platzhalter, Verweise „Karte „…““ auf Titel, die es nicht gibt, sehr lange Kurzantworten, doppelte Titel/Verweise. */
+const style = [];
+{
+  const cx = vm.runInContext('CONTRASTS', ctx), cs = vm.runInContext('CASES', ctx);
+  const allTitles = new Set(ctx.TERMS.map(t => t.t));
+  const fieldsOf = t => {
+    const out = []; const add = (k, s) => { if (typeof s === 'string') out.push([k, s]); };
+    ['t', 'k', 'd', 'x', 'tip', 'w'].forEach(k => add(k, t[k]));
+    (t.kp || []).forEach((s, i) => add(`kp[${i}]`, s));
+    (t.n || []).forEach((q, i) => { add(`n[${i}]`, q[0]); add(`n[${i}] Antwort`, q[1]); });
+    if (t.p) { add('p.a', t.p.a); (t.p.n || []).forEach((q, i) => { add(`p.n[${i}]`, q[0]); add(`p.n[${i}] Antwort`, q[1]); if (Array.isArray(q[2]?.[0])) { add(`p.n[${i}] Vertiefung`, q[2][0][0]); add(`p.n[${i}] Vertiefung Antwort`, q[2][0][1]); } }); }
+    return out;
+  };
+  const texts = [
+    ...ctx.TERMS.flatMap(t => fieldsOf(t).map(([k, s]) => [`${fileOf[t.id]} › ${t.id} › ${k}`, s])),
+    ...cx.flatMap((c, i) => [['k', c.k], ['f', c.f], ...(c.m || []).flat().map((s, j) => [`m${j}`, s])].map(([k, s]) => [`contrasts.js › ${i + 1} › ${k}`, s])),
+    ...cs.flatMap(c => [['s', c.s], ...(c.q || []).flatMap((q, j) => [[`q${j + 1}`, q[0]], [`q${j + 1} Lösung`, q[1]]])].map(([k, s]) => [`cases.js › ${c.id} › ${k}`, s])),
+  ].filter(([, s]) => typeof s === 'string');
+  const pairs = [['(', ')'], ['[', ']'], ['„', '“']];
+  /* Klammern der Reihe nach zählen; „1)“ oder „a)“ ohne offene Klammer ist ein Aufzählungszeichen, kein Fehler */
+  const unbalanced = (s, a, b) => {
+    let depth = 0;
+    for (let i = 0; i < s.length; i++) {
+      if (s[i] === a) depth++;
+      else if (s[i] === b) { if (depth) depth--; else if (!(a === '(' && /(^|\s)(\d{1,2}|[a-z])$/.test(s.slice(Math.max(0, i - 3), i)))) return true; }
+    }
+    return depth > 0;
+  };
+  for (const [at, s] of texts) {
+    const short = s.length > 60 ? s.slice(0, 57) + '…' : s;
+    if (/ {2,}/.test(s)) style.push(`${at}: doppeltes Leerzeichen – ${short}`);
+    if (s !== s.trim()) style.push(`${at}: Leerraum am Anfang/Ende`);
+    if (/\S [,.;:!?](?![\d.])/.test(s.replace(/ \.\.\./g, '').replace(/(\d) : (\d)/g, '$1:$2'))) style.push(`${at}: Leerzeichen vor Satzzeichen – ${short}`);
+    for (const [a, b] of pairs) if (unbalanced(s, a, b)) style.push(`${at}: ${a}…${b} unpaarig – ${short}`);
+    if ((s.split('"').length - 1) % 2) style.push(`${at}: ungerade Zahl gerader Anführungszeichen "`);
+    if (/\b(TODO|FIXME|XXX)\b|\?\?|lorem ipsum/i.test(s)) style.push(`${at}: Platzhalter? – ${short}`);
+    for (const m of s.matchAll(/Karten?\s+„([^“]+)“/g)) if (!allTitles.has(m[1])) style.push(`${at}: Verweis auf Karte „${m[1]}“ – kein Titel heißt so`);
+    if (/Antwort$/.test(at) && !/Vertiefung/.test(at) && s.length > 340) style.push(`${at}: Kurzantwort mit ${s.length} Zeichen sehr lang`);
+  }
+  const seenT = new Map();
+  for (const t of ctx.TERMS) {
+    if (seenT.has(t.t)) style.push(`${fileOf[t.id]} › ${t.id}: Titel „${t.t}“ auch bei ${seenT.get(t.t)}`); else seenT.set(t.t, t.id);
+    const r = t.r || [];
+    if (r.includes(t.t)) style.push(`${fileOf[t.id]} › ${t.id}: verweist in r auf sich selbst`);
+    if (new Set(r).size !== r.length) style.push(`${fileOf[t.id]} › ${t.id}: verwandter Begriff doppelt in r`);
+  }
+}
+style.forEach(s => console.log('Schreib-Hinweis:', s));
 errors.forEach(e => console.log('FEHLER: ', e));
-console.log(`\n${ctx.TERMS.length} Karten in ${files.length} Dateien · ${errors.length} Fehler · ${warnings.length} Hinweise · ${fresh.length} Frische-Warnungen`);
+console.log(`\n${ctx.TERMS.length} Karten in ${files.length} Dateien · ${errors.length} Fehler · ${warnings.length} Hinweise · ${fresh.length} Frische-Warnungen · ${style.length} Schreib-Hinweise`);
 process.exit(errors.length ? 1 : 0);

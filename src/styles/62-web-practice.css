@@ -71,7 +71,7 @@
 /* Tastenkürzel auf den Bewertungsknöpfen (nur mit Maus/Trackpad) */
 @media (hover:hover) and (pointer:fine){
   #view-ueben .rate{position:relative}
-  #view-ueben .rate kbd{display:block;position:absolute;top:6px;left:8px;padding:0 5px;background:var(--sep);color:inherit;opacity:.75}
+  #view-ueben .rate kbd{display:block;position:absolute;top:6px;left:8px;padding:0 5px;background:var(--sep);color:inherit}
   #view-ueben .rate.r4 kbd{background:color-mix(in srgb, var(--on-pos) 20%, transparent)}
 }
 #view-ueben .yn .yn-btn{min-height:56px}
@@ -96,7 +96,7 @@
 #view-ueben .p-keys-k{flex:none;min-width:5.25rem}
 #view-ueben .p-keys kbd{font-size:.75rem;padding:2px 7px;background:var(--surface-2);color:var(--label);box-shadow:inset 0 -1px 0 var(--surface-press)}
 #view-ueben .p-session[data-step="ask"] .p-keys li[data-step="rate"],
-#view-ueben .p-session[data-step="rate"] .p-keys li[data-step="ask"]{opacity:.45}
+#view-ueben .p-session[data-step="rate"] .p-keys li[data-step="ask"]{opacity:.66}   /* gedimmt, aber noch 4,5 : 1 */
 #view-ueben .p-keys .fine{margin:0}
 @media (hover:none){#view-ueben .p-keys{display:none}}
 

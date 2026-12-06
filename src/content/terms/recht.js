@@ -5,7 +5,7 @@ TERMS.push(...[
     "t": "Besonderer und allgemeiner Kündigungsschutz",
     "c": "recht",
     "f": 2,
-    "d": "Der allgemeine Kündigungsschutz nach dem Kündigungsschutzgesetz gilt ab einer Betriebszugehörigkeit von 6 Monaten in Betrieben mit mehr als 10 Mitarbeitenden und verlangt, dass eine ordentliche Kündigung sozial gerechtfertigt ist (personen-, verhaltens- oder betriebsbedingt). Der besondere Kündigungsschutz geht darüber hinaus und schützt bestimmte Personengruppen wie Schwangere und Mütter in der Schutzfrist, Schwerbehinderte oder Betriebsratsmitglieder zusätzlich – eine ordentliche Kündigung ist hier meist ganz ausgeschlossen oder an eine behördliche Zustimmung (z. B. des Integrationsamts) gebunden.",
+    "d": "Der allgemeine Kündigungsschutz nach dem Kündigungsschutzgesetz gilt ab einer Betriebszugehörigkeit von 6 Monaten in Betrieben mit mehr als 10 Mitarbeitenden und verlangt, dass eine ordentliche Kündigung sozial gerechtfertigt ist (personen-, verhaltens- oder betriebsbedingt). Der besondere Kündigungsschutz geht darüber hinaus und schützt bestimmte Personengruppen wie Schwangere und Mütter bis vier Monate nach der Entbindung (§ 17 MuSchG), Beschäftigte in Elternzeit, Schwerbehinderte oder Betriebsratsmitglieder zusätzlich – eine ordentliche Kündigung ist hier meist ganz ausgeschlossen oder an eine behördliche Zustimmung (z. B. des Integrationsamts) gebunden.",
     "n": [
       [
         "Was heißt „sozial gerechtfertigt“?",
@@ -49,15 +49,15 @@ TERMS.push(...[
   },
   {
     "id": "kapitalgesellschaften",
-    "chk": "2026-11",
+    "chk": "2026-12",
     "t": "Kapitalgesellschaften",
     "c": "recht",
     "f": 2,
-    "d": "Unternehmensformen wie GmbH oder AG, bei denen das Kapital im Vordergrund steht, die Gesellschaft eine eigene Rechtspersönlichkeit besitzt und Gesellschafter meist nur beschränkt haften. Sie unterliegen der Körperschaftsteuer (15 % zzgl. Solidaritätszuschlag) und der Gewerbesteuer und erfordern i. d. R. ein Mindestkapital (25.000 € bei GmbH, 50.000 € bei AG). Beschlossen ist eine schrittweise Senkung der Körperschaftsteuer ab 2028 um jährlich einen Prozentpunkt: 14 % (2028), 13 %, 12 %, 11 % und 10 % ab 2032 (Investitionssofortprogramm 2025).",
+    "d": "Unternehmensformen wie GmbH oder AG, bei denen das Kapital im Vordergrund steht, die Gesellschaft eine eigene Rechtspersönlichkeit besitzt und Gesellschafter meist nur beschränkt haften. Sie unterliegen der Körperschaftsteuer (15 % zzgl. Solidaritätszuschlag) und der Gewerbesteuer und erfordern i. d. R. ein Mindestkapital (25.000 € bei GmbH, 50.000 € bei AG; Sonderform UG (haftungsbeschränkt) ab 1 €). Bei einem Gewerbesteuer-Hebesatz von 400 % liegt die Gesamtsteuerbelastung der Gewinne bei rund 30 %. Beschlossen ist eine schrittweise Senkung der Körperschaftsteuer ab 2028 um jährlich einen Prozentpunkt: 14 % (2028), 13 %, 12 %, 11 % und 10 % ab 2032 (Investitionssofortprogramm 2025).",
     "n": [
       [
         "Welche Organe hat eine GmbH?",
-        "Geschäftsführung und Gesellschafterversammlung, ab bestimmter Größe ein Aufsichtsrat."
+        "Geschäftsführung und Gesellschafterversammlung; ein Aufsichtsrat ist bei mehr als 500 Arbeitnehmern Pflicht (Drittelbeteiligungsgesetz), sonst freiwillig."
       ],
       [
         "Wer haftet bei einer GmbH?",
@@ -147,7 +147,7 @@ TERMS.push(...[
     "t": "Kaufvertrag",
     "c": "recht",
     "f": 1,
-    "d": "Ein zweiseitiges Rechtsgeschäft nach § 433 BGB, bei dem sich der Verkäufer zur Übergabe und Übereignung einer mangelfreien Sache und der Käufer zur Zahlung des vereinbarten Kaufpreises verpflichtet. Er kommt durch zwei übereinstimmende Willenserklärungen (Angebot und Annahme) zustande und ist formfrei gültig, sofern gesetzlich keine besondere Form vorgeschrieben ist.",
+    "d": "Ein zweiseitiges Rechtsgeschäft nach § 433 BGB, bei dem sich der Verkäufer zur Übergabe und Übereignung einer mangelfreien Sache und der Käufer zur Zahlung des vereinbarten Kaufpreises und zur Abnahme der Sache verpflichtet. Er kommt durch zwei übereinstimmende Willenserklärungen (Angebot und Annahme) zustande und ist formfrei gültig, sofern gesetzlich keine besondere Form vorgeschrieben ist.",
     "n": [
       [
         "Was ist das Abstraktionsprinzip?",
@@ -161,7 +161,7 @@ TERMS.push(...[
     "kp": [
       "Zweiseitiges Rechtsgeschäft nach § 433 BGB",
       "Verkäufer schuldet Übergabe und Übereignung einer mangelfreien Sache",
-      "Käufer schuldet die Zahlung des Kaufpreises",
+      "Käufer schuldet Kaufpreiszahlung und Abnahme der Sache",
       "Entsteht durch Angebot und Annahme, grundsätzlich formfrei"
     ],
     "p": {
@@ -243,7 +243,7 @@ TERMS.push(...[
   },
   {
     "id": "widerrufsrecht",
-    "chk": "2026-11",
+    "chk": "2026-12",
     "t": "Widerrufsrecht",
     "c": "recht",
     "f": 2,
@@ -294,7 +294,7 @@ TERMS.push(...[
     "t": "Fernabsatzvertrag",
     "c": "recht",
     "f": 1,
-    "d": "Ein Vertrag zwischen Unternehmer und Verbraucher, der ausschließlich unter Verwendung von Fernkommunikationsmitteln (z. B. Internet, Telefon, Katalog) ohne gleichzeitige körperliche Anwesenheit beider Parteien geschlossen wird. Für ihn gelten besondere Informationspflichten und ein Widerrufsrecht, da der Verbraucher die Ware vor dem Kauf nicht prüfen konnte. Wie der Widerruf im Einzelnen funktioniert, steht auf der Karte „Widerrufsrecht“.",
+    "d": "Ein Vertrag zwischen Unternehmer und Verbraucher, der ausschließlich unter Verwendung von Fernkommunikationsmitteln (z. B. Internet, Telefon, Katalog) ohne gleichzeitige körperliche Anwesenheit beider Parteien geschlossen wird, sofern der Unternehmer dafür ein Vertriebssystem organisiert hat (§ 312c BGB). Für ihn gelten besondere Informationspflichten und ein Widerrufsrecht, da der Verbraucher die Ware vor dem Kauf nicht prüfen konnte. Wie der Widerruf im Einzelnen funktioniert, steht auf der Karte „Widerrufsrecht“.",
     "n": [
       [
         "Ist ein Kauf per Telefon ein Fernabsatzvertrag?",
@@ -302,7 +302,7 @@ TERMS.push(...[
       ],
       [
         "Was ist die Button-Lösung?",
-        "Der Bestellbutton muss eindeutig auf die Zahlungspflicht hinweisen, z. B. „zahlungspflichtig bestellen“, sonst kommt kein Vertrag zustande."
+        "Der Bestellbutton muss eindeutig auf die Zahlungspflicht hinweisen, z. B. „zahlungspflichtig bestellen“, sonst kommt kein Vertrag zustande (§ 312j Abs. 3 und 4 BGB)."
       ]
     ],
     "kp": [
@@ -375,8 +375,8 @@ TERMS.push(...[
     "t": "Datenschutz-Grundverordnung (DSGVO)",
     "c": "recht",
     "f": 1,
-    "d": "Eine EU-weit unmittelbar geltende Verordnung, die die Verarbeitung personenbezogener Daten an Grundsätze wie Rechtmäßigkeit, Zweckbindung und Datenminimierung bindet. Sie verlangt u. a. eine Rechtsgrundlage für jede Verarbeitung (z. B. Einwilligung oder Vertragserfüllung), umfassende Informationspflichten und sieht bei Verstößen Bußgelder von bis zu 4 % des weltweiten Jahresumsatzes vor.",
-    "x": "Sammelt ein Onlineshop E-Mail-Adressen für einen Newsletter, braucht er dafür eine ausdrückliche Einwilligung der Nutzer und muss ihnen jederzeit eine einfache Abmeldemöglichkeit bieten.",
+    "d": "Eine EU-weit unmittelbar geltende Verordnung, die die Verarbeitung personenbezogener Daten an Grundsätze wie Rechtmäßigkeit, Zweckbindung und Datenminimierung bindet. Sie verlangt u. a. eine Rechtsgrundlage für jede Verarbeitung (z. B. Einwilligung oder Vertragserfüllung), umfassende Informationspflichten und sieht bei Verstößen Bußgelder von bis zu 20 Mio. € oder 4 % des weltweiten Jahresumsatzes vor, je nachdem, welcher Betrag höher ist.",
+    "x": "Sammelt ein Onlineshop E-Mail-Adressen für einen Newsletter, braucht er dafür eine ausdrückliche Einwilligung der Nutzer und muss ihnen jederzeit eine einfache Abmeldemöglichkeit bieten (praktisch per Double-Opt-in nachgewiesen). Ausnahme nach § 7 Abs. 3 UWG: Werbung an Bestandskunden für ähnliche eigene Produkte, wenn bei Erhebung der Adresse und in jeder Mail auf das Widerspruchsrecht hingewiesen wird.",
     "n": [
       [
         "Welche Rechtsgrundlagen gibt es für eine Datenverarbeitung?",
@@ -426,7 +426,7 @@ TERMS.push(...[
     "n": [
       [
         "Welche Ansprüche hat ein Mitbewerber bei einem UWG-Verstoß?",
-        "Vorrangig Beseitigung und Unterlassung (§ 8 UWG), in der Regel zunächst durch Abmahnung mit strafbewehrter Unterlassungserklärung durchgesetzt. Bei Vorsatz oder Fahrlässigkeit kommt Schadensersatz hinzu (§ 9 UWG)."
+        "Vorrangig Beseitigung und Unterlassung (§ 8 UWG), in der Regel zunächst durch Abmahnung mit strafbewehrter Unterlassungserklärung durchgesetzt. Bei Vorsatz oder Fahrlässigkeit kommt Schadensersatz hinzu (§ 9 UWG); seit 2022 können auch geschädigte Verbraucher Schadensersatz verlangen (§ 9 Abs. 2 UWG)."
       ],
       [
         "Was ist die „Schwarze Liste“ des UWG?",
@@ -588,11 +588,11 @@ TERMS.push(...[
   },
   {
     "id": "produkthaftung",
-    "chk": "2026-11",
+    "chk": "2026-12",
     "t": "Produkthaftung",
     "c": "recht",
     "r": ["Gewährleistung vs. Garantie", "Plattformhaftung", "Kaufvertrag"],
-    "d": "Die verschuldensunabhängige Haftung eines Herstellers für Schäden durch ein fehlerhaftes Produkt (Produkthaftungsgesetz): bei Tötung, Körper- und Gesundheitsverletzung sowie bei Schäden an anderen, privat genutzten Sachen. Geschützt ist jeder Geschädigte, auch der Käufer selbst; ein Vertrag ist nicht nötig. Typische Fehler sind Konstruktions-, Fabrikations- und Instruktionsfehler. Neues Recht für Produkte, die ab dem 09.12.2026 in Verkehr gebracht werden (Umsetzung der EU-Richtlinie 2024/2853, vom Bundestag im Oktober 2026 beschlossen): Auch Software wie Apps, KI-Systeme und Updates gilt als Produkt, die bisherige Selbstbeteiligung von 500 € bei Sachschäden entfällt, und auch der Verlust privater Daten ist ein ersatzfähiger Schaden. Für ältere Produkte gilt das bisherige Gesetz weiter.",
+    "d": "Die verschuldensunabhängige Haftung eines Herstellers für Schäden durch ein fehlerhaftes Produkt (Produkthaftungsgesetz): bei Tötung, Körper- und Gesundheitsverletzung sowie bei Schäden an anderen, privat genutzten Sachen. Geschützt ist jeder Geschädigte, auch der Käufer selbst; ein Vertrag ist nicht nötig. Typische Fehler sind Konstruktions-, Fabrikations- und Instruktionsfehler. Neues Recht für Produkte, die ab dem 09.12.2026 in Verkehr gebracht werden (Umsetzung der EU-Richtlinie 2024/2853, vom Bundestag im Oktober 2026 beschlossen): Auch Software wie Apps, KI-Systeme und Updates gilt als Produkt, die bisherige Selbstbeteiligung von 500 € bei Sachschäden entfällt, und auch der Verlust privater Daten ist ein ersatzfähiger Schaden. Sitzt der Hersteller außerhalb der EU, haften Importeur oder Bevollmächtigter, ersatzweise der Fulfilment-Dienstleister; Online-Marktplätze können wie ein Händler haften, wenn sie wie ein Verkäufer auftreten. Für ältere Produkte gilt das bisherige Gesetz weiter.",
     "x": "Der Akku eines E-Bikes überhitzt wegen eines Fabrikationsfehlers und löst einen Wohnungsbrand aus. Der Hersteller haftet nach dem Produkthaftungsgesetz für Personen- und Sachschäden, auch wenn ihn kein Verschulden trifft und der Geschädigte das Rad gar nicht bei ihm gekauft hat.",
     "n": [
       [
@@ -633,7 +633,7 @@ TERMS.push(...[
         ]
       ]
     },
-    "w": "Rechtsstand Ende November 2026: Der Bundestag hat die Umsetzung der Richtlinie (EU) 2024/2853 am 08.10.2026 beschlossen; sie gilt für Produkte, die ab 09.12.2026 in Verkehr gebracht werden. Die Verkündung im Bundesgesetzblatt war bei Redaktionsschluss nicht bestätigt – vor der Prüfung kurz prüfen."
+    "w": "Rechtsstand Anfang Dezember 2026: Der Bundestag hat die Umsetzung der Richtlinie (EU) 2024/2853 am 08.10.2026 beschlossen, das Gesetz ist laut IHK-Angaben Ende Oktober 2026 verkündet worden; es gilt für Produkte, die ab 09.12.2026 in Verkehr gebracht werden. Fundstelle vor der Prüfung kurz prüfen (Bundesgesetzblatt)."
   },
   {
     "id": "handelsrecht-kaufmannseigenschaft-",
@@ -715,7 +715,7 @@ TERMS.push(...[
     "n": [
       [
         "Wann haftet ein Marktplatz gegenüber Verbrauchern wie ein Verkäufer?",
-        "Nach Art. 6 Abs. 3 DSA entfällt das Haftungsprivileg im Verbraucherschutzrecht, wenn die Plattform das Angebot so darstellt, dass ein durchschnittlicher Verbraucher annimmt, das Produkt werde von der Plattform selbst oder unter ihrer Aufsicht angeboten. Gleiches gilt allgemein, wenn die Plattform eine aktive Rolle einnimmt und Kenntnis oder Kontrolle über die Inhalte hat."
+        "Nach Art. 6 Abs. 3 DSA entfällt das Haftungsprivileg im Verbraucherschutzrecht, wenn ein durchschnittlicher Verbraucher annimmt, die Plattform selbst oder jemand unter ihrer Aufsicht biete das Produkt an. Allgemein gilt das auch, wenn sie eine aktive Rolle einnimmt und Kenntnis oder Kontrolle über die Inhalte hat."
       ],
       [
         "Welche Pflichten hat ein Marktplatz gegenüber seinen Händlern nach dem DSA?",
@@ -742,10 +742,11 @@ TERMS.push(...[
   },
   {
     "id": "compliance-pflichten-im-e-commerce",
+    "chk": "2026-12",
     "t": "Compliance-Pflichten im E-Commerce",
     "c": "recht",
     "r": ["Impressumspflicht", "Datenschutz-Grundverordnung (DSGVO)", "Barrierefreiheitsstärkungsgesetz (BFSG)", "Preisdifferenzierung & Dynamic Pricing"],
-    "d": "Die Gesamtheit rechtlicher Anforderungen, die ein Onlinehändler einhalten muss, u. a. Preisangabenverordnung, Verpackungsgesetz, Textilkennzeichnung und die Button-Lösung (eindeutige Kennzeichnung zahlungspflichtiger Bestellbuttons). Verstöße führen häufig zu Abmahnungen durch Mitbewerber oder Verbraucherschutzverbände.",
+    "d": "Die Gesamtheit rechtlicher Anforderungen, die ein Onlinehändler einhalten muss, u. a. Preisangabenverordnung, Verpackungsgesetz, Textilkennzeichnung, die Button-Lösung (eindeutige Kennzeichnung zahlungspflichtiger Bestellbuttons) und seit 13.12.2024 die EU-Produktsicherheitsverordnung (GPSR): Im Angebot müssen u. a. Hersteller bzw. verantwortliche Person in der EU, Produktbild und Warnhinweise angegeben werden. Verstöße führen häufig zu Abmahnungen durch Mitbewerber oder Verbraucherschutzverbände.",
     "x": "Ein Onlineshop beschriftet den Bestellbutton nur mit „Weiter“ statt z. B. „zahlungspflichtig bestellen“. Folge: Ein Vertrag mit dem Verbraucher kommt nicht zustande (§ 312j Abs. 3 und 4 BGB), und Mitbewerber können den Verstoß abmahnen.",
     "n": [
       [
@@ -828,7 +829,7 @@ TERMS.push(...[
     "c": "recht",
     "r": ["Bonität", "Fremdfinanzierung", "Handelsrecht (Kaufmannseigenschaft)"],
     "d": "Ein Vertrag, durch den sich eine Person oder ein Unternehmen (Bürge) gegenüber einem Gläubiger verpflichtet, für die Schulden eines Dritten (Hauptschuldners) einzustehen, falls dieser seine Zahlungsverpflichtung nicht erfüllt. Sie dient Gläubigern als zusätzliche Sicherheit, etwa bei der Kreditvergabe, wenn die Bonität des eigentlichen Schuldners allein nicht ausreicht.",
-    "x": "Eine junge GmbH erhält von ihrer Bank einen Kredit über 100.000 € nur, weil der Gesellschafter-Geschäftsführer zusätzlich eine selbstschuldnerische Bürgschaft übernimmt. Kann die GmbH nicht zahlen, greift die Bank direkt auf das Privatvermögen des Gesellschafters zu, obwohl die GmbH selbst nur beschränkt haftet.",
+    "x": "Eine junge GmbH erhält von ihrer Bank einen Kredit über 100.000 € nur, weil der Gesellschafter-Geschäftsführer zusätzlich eine selbstschuldnerische Bürgschaft übernimmt. Kann die GmbH nicht zahlen, greift die Bank direkt auf das Privatvermögen des Gesellschafters zu, obwohl er als Gesellschafter sonst nicht persönlich für die Schulden der GmbH haftet.",
     "n": [
       [
         "Was bedeutet die Akzessorietät der Bürgschaft?",
@@ -864,7 +865,7 @@ TERMS.push(...[
         ],
         [
           "Warum verlangen Banken bei jungen GmbHs eine Bürgschaft des Gesellschafters?",
-          "Die GmbH haftet beschränkt; über die Bürgschaft greift die Bank auf das Privatvermögen des Gesellschafters zu."
+          "Gesellschafter haften nicht persönlich für GmbH-Schulden, die Bank hat nur das oft kleine Gesellschaftsvermögen; die Bürgschaft öffnet das Privatvermögen."
         ]
       ]
     }
@@ -955,7 +956,7 @@ TERMS.push(...[
       ],
       [
         "Was ist die Abfärbewirkung?",
-        "Übt eine Personengesellschaft von Freiberuflern auch gewerbliche Tätigkeiten aus, gilt grundsätzlich ihr gesamter Gewinn als gewerblich (§ 15 Abs. 3 Nr. 1 EStG) und unterliegt der Gewerbesteuer. Bei nur äußerst geringfügigen gewerblichen Umsätzen greift die Abfärbung nach der Rechtsprechung nicht."
+        "Übt eine Freiberufler-Personengesellschaft auch gewerbliche Tätigkeiten aus, gilt grundsätzlich ihr gesamter Gewinn als gewerblich und gewerbesteuerpflichtig (§ 15 Abs. 3 Nr. 1 EStG). Ausnahme nach BFH bei äußerst geringen gewerblichen Umsätzen: höchstens 3 % des Gesamtumsatzes und nicht mehr als 24.500 € im Jahr."
       ]
     ],
     "p": {
@@ -1016,7 +1017,7 @@ TERMS.push(...[
     "t": "Gewerbesteuer",
     "c": "recht",
     "f": 1,
-    "d": "Eine kommunale Steuer, die Gewerbebetriebe auf ihren Gewerbeertrag zahlen müssen: Gewerbesteuer = Gewerbeertrag × Steuermesszahl (3,5 %) × gemeindespezifischer Hebesatz. Der Hebesatz wird von jeder Gemeinde individuell festgelegt, wodurch die tatsächliche Steuerlast je nach Unternehmensstandort stark variieren kann. Einzelunternehmen und Personengesellschaften haben einen Freibetrag von 24.500 € und können die Gewerbesteuer weitgehend auf ihre Einkommensteuer anrechnen (§ 35 EStG); der Mindesthebesatz beträgt 200 %.",
+    "d": "Eine kommunale Steuer, die Gewerbebetriebe auf ihren Gewerbeertrag zahlen müssen: Gewerbesteuer = Gewerbeertrag × Steuermesszahl (3,5 %) × gemeindespezifischer Hebesatz. Der Gewerbeertrag ist der steuerliche Gewinn plus Hinzurechnungen (z. B. ein Viertel der Schuldzinsen über einem Freibetrag von 200.000 €) minus Kürzungen. Der Hebesatz wird von jeder Gemeinde individuell festgelegt, wodurch die tatsächliche Steuerlast je nach Unternehmensstandort stark variieren kann. Einzelunternehmen und Personengesellschaften haben einen Freibetrag von 24.500 € und können die Gewerbesteuer weitgehend auf ihre Einkommensteuer anrechnen (§ 35 EStG); der Mindesthebesatz beträgt 200 %.",
     "x": "Bei einem Gewerbeertrag von 100.000 € und einem Hebesatz von 460 % (wie in Frankfurt) ergibt sich eine Gewerbesteuer von 100.000 € × 3,5 % × 4,60 = 16.100 € – bei einer Gemeinde mit niedrigerem Hebesatz fiele dieselbe Steuer entsprechend geringer aus.",
     "n": [
       [
@@ -1077,7 +1078,7 @@ TERMS.push(...[
       ],
       [
         "Darf der Arbeitgeber bestimmte Arbeitnehmer aus der Sozialauswahl herausnehmen?",
-        "Ja, sogenannte Leistungsträger, deren Weiterbeschäftigung wegen ihrer Kenntnisse, Fähigkeiten und Leistungen oder zur Sicherung einer ausgewogenen Personalstruktur im berechtigten betrieblichen Interesse liegt (§ 1 Abs. 3 Satz 2 KSchG). Die Gewichtung der Sozialkriterien kann zudem in einem Punkteschema mit dem Betriebsrat festgelegt werden."
+        "Ja, Leistungsträger, deren Weiterbeschäftigung wegen Kenntnissen, Fähigkeiten und Leistungen oder für eine ausgewogene Personalstruktur im berechtigten betrieblichen Interesse liegt (§ 1 Abs. 3 Satz 2 KSchG). Die Sozialkriterien können zudem per Punkteschema mit dem Betriebsrat gewichtet werden."
       ]
     ],
     "p": {
@@ -1114,7 +1115,7 @@ TERMS.push(...[
     "n": [
       [
         "Welche typischen Fallgruppen der unzulässigen Rechtsausübung gibt es?",
-        "Etwa widersprüchliches Verhalten (venire contra factum proprium), die Verwirkung eines Rechts durch längere Nichtausübung bei geschaffenem Vertrauenstatbestand (Zeit- und Umstandsmoment) sowie das Verlangen einer Leistung, die sofort wieder zurückzugewähren wäre. Daneben begründet § 242 BGB vertragliche Nebenpflichten wie Rücksichtnahme- und Aufklärungspflichten."
+        "Etwa widersprüchliches Verhalten (venire contra factum proprium), Verwirkung durch längere Nichtausübung bei geschaffenem Vertrauen (Zeit- und Umstandsmoment) und das Verlangen einer Leistung, die sofort zurückzugewähren wäre. Zudem begründet § 242 BGB Nebenpflichten wie Rücksichtnahme- und Aufklärungspflichten."
       ],
       [
         "Wo liegen die Grenzen von § 242 BGB?",
@@ -1355,7 +1356,7 @@ TERMS.push(...[
     "t": "Vertragsarten im BGB",
     "c": "recht",
     "f": 1,
-    "d": "Kaufvertrag (§ 433): Eigentum gegen Geld. Mietvertrag (§ 535): entgeltliche Gebrauchsüberlassung. Pachtvertrag: Gebrauch plus Fruchtziehung. Leihe: unentgeltliche Gebrauchsüberlassung. Darlehensvertrag (§ 488): Geld- oder Sachdarlehen gegen Rückzahlung. Dienstvertrag (§ 611): geschuldet ist die Tätigkeit, nicht der Erfolg. Werkvertrag (§ 631): geschuldet ist ein Erfolg. Arbeitsvertrag (§ 611a): weisungsgebundener Sonderfall des Dienstvertrags. Leasing gilt als atypischer Mietvertrag.",
+    "d": "Kaufvertrag (§ 433): Eigentum gegen Geld. Mietvertrag (§ 535): entgeltliche Gebrauchsüberlassung. Pachtvertrag (§ 581): Gebrauch plus Fruchtziehung. Leihe (§ 598): unentgeltliche Gebrauchsüberlassung. Darlehensvertrag (§ 488): Gelddarlehen gegen Rückzahlung (das Sachdarlehen regelt § 607). Dienstvertrag (§ 611): geschuldet ist die Tätigkeit, nicht der Erfolg. Werkvertrag (§ 631): geschuldet ist ein Erfolg. Arbeitsvertrag (§ 611a): weisungsgebundener Sonderfall des Dienstvertrags. Leasing gilt als atypischer Mietvertrag.",
     "x": "Ein Berater, der nach Stunden bezahlt wird, arbeitet meist auf Basis eines Dienstvertrags. Eine Agentur, die einen fertigen Onlineshop schuldet, schließt einen Werkvertrag – der Kunde zahlt erst nach Abnahme des funktionierenden Ergebnisses.",
     "n": [
       [
@@ -1501,7 +1502,7 @@ TERMS.push(...[
     "t": "Tarifvertrag vs. Arbeitsvertrag",
     "c": "recht",
     "f": 1,
-    "d": "Der Arbeitsvertrag wird individuell zwischen Arbeitgeber und Arbeitnehmer geschlossen. Der Tarifvertrag wird kollektiv zwischen Gewerkschaft und Arbeitgeberverband (Flächentarif) oder einzelnem Arbeitgeber (Haustarif) ausgehandelt und legt Mindeststandards fest (Entgelt, Arbeitszeit, Urlaub). Es gilt das Günstigkeitsprinzip: Der Arbeitsvertrag darf nur zugunsten des Arbeitnehmers abweichen. Vorteile Tarif: Fairness und Transparenz, weniger Einzelverhandlung, Planbarkeit, Friedenspflicht (keine Streiks während der Laufzeit). Nachteile: geringere Flexibilität, Bindung des Arbeitgebers, Leistungsträger schwer gesondert zu belohnen.",
+    "d": "Der Arbeitsvertrag wird individuell zwischen Arbeitgeber und Arbeitnehmer geschlossen. Der Tarifvertrag wird kollektiv zwischen Gewerkschaft und Arbeitgeberverband (Flächentarif) oder einzelnem Arbeitgeber (Haustarif) ausgehandelt und legt Mindeststandards fest (Entgelt, Arbeitszeit, Urlaub). Er gilt unmittelbar bei beiderseitiger Tarifbindung (Mitgliedschaft in Gewerkschaft und Arbeitgeberverband), bei Allgemeinverbindlicherklärung oder wenn der Arbeitsvertrag auf ihn verweist. Es gilt das Günstigkeitsprinzip: Der Arbeitsvertrag darf nur zugunsten des Arbeitnehmers abweichen. Vorteile Tarif: Fairness und Transparenz, weniger Einzelverhandlung, Planbarkeit, Friedenspflicht (keine Streiks während der Laufzeit). Nachteile: geringere Flexibilität, Bindung des Arbeitgebers, Leistungsträger schwer gesondert zu belohnen.",
     "n": [
       [
         "Was ist das Günstigkeitsprinzip?",
@@ -1595,11 +1596,11 @@ TERMS.push(...[
   },
   {
     "id": "renteneintritt-gesetzliche-rente",
-    "chk": "2026-11",
+    "chk": "2026-12",
     "t": "Renteneintritt & gesetzliche Rente",
     "c": "recht",
     "f": 1,
-    "d": "Die Regelaltersgrenze steigt schrittweise auf 67 Jahre (ab Jahrgang 1964). Wer 45 Beitragsjahre hat, kann als besonders langjährig Versicherter früher abschlagsfrei gehen (Altersgrenze steigt von 63 auf 65). Ein vorzeitiger Renteneintritt mit 63 ist nach 35 Jahren mit Abschlägen von 0,3 % pro Monat möglich. Die Finanzierung erfolgt im Umlageverfahren (Generationenvertrag): Der Beitragssatz von 18,6 % wird hälftig von Arbeitgeber und Arbeitnehmer getragen. Problem: Der demografische Wandel bringt immer weniger Beitragszahler pro Rentner. Seit 01.01.2026 können sozialversicherungspflichtig Beschäftigte nach Erreichen der Regelaltersgrenze mit der „Aktivrente“ bis zu 2.000 € im Monat steuerfrei hinzuverdienen (nicht für Selbstständige).",
+    "d": "Die Regelaltersgrenze steigt schrittweise auf 67 Jahre (ab Jahrgang 1964). Wer 45 Beitragsjahre hat, kann als besonders langjährig Versicherter früher abschlagsfrei gehen (Altersgrenze steigt von 63 auf 65). Ein vorzeitiger Renteneintritt mit 63 ist nach 35 Jahren mit Abschlägen von 0,3 % pro Monat möglich. Die Finanzierung erfolgt im Umlageverfahren (Generationenvertrag): Der Beitragssatz von 18,6 % (2026 und laut Rentenversicherungsbericht auch 2027) wird hälftig von Arbeitgeber und Arbeitnehmer getragen. Mit dem Rentenpaket 2025 gilt eine Haltelinie: Das Rentenniveau soll bis 2031 nicht unter 48 % sinken. Problem: Der demografische Wandel bringt immer weniger Beitragszahler pro Rentner. Seit 01.01.2026 können sozialversicherungspflichtig Beschäftigte nach Erreichen der Regelaltersgrenze mit der „Aktivrente“ bis zu 2.000 € im Monat steuerfrei hinzuverdienen (nicht für Selbstständige).",
     "n": [
       [
         "Was ist das Umlageverfahren?",
@@ -1709,11 +1710,11 @@ TERMS.push(...[
   },
   {
     "id": "eu-ai-act",
-    "chk": "2026-11",
+    "chk": "2026-12",
     "t": "EU AI Act",
     "c": "recht",
     "f": 3,
-    "d": "Die KI-Verordnung der EU (in Kraft seit 08/2024) reguliert KI risikobasiert. Unannehmbares Risiko (verboten seit 02.02.2025): z. B. Social Scoring, manipulative KI, Emotionserkennung am Arbeitsplatz. Hohes Risiko: z. B. KI im Recruiting, Kreditscoring, kritische Infrastruktur – strenge Pflichten zu Risikomanagement, Datenqualität, Dokumentation und menschlicher Aufsicht. Begrenztes Risiko: Transparenzpflichten (Chatbots kennzeichnen, Deepfakes markieren; seit 02.08.2026). Minimales Risiko: keine Pflichten. Seit 08/2025 gelten Pflichten für General-Purpose-AI-Modelle (z. B. LLMs), seit 02/2025 die Pflicht zur KI-Kompetenz der Mitarbeitenden. Durch den „Digital Omnibus“ (Verordnung (EU) 2026/1744, in Kraft seit 27.07.2026) wurden die Hochrisiko-Pflichten verschoben: für Bereiche wie Recruiting oder Kreditscoring auf den 02.12.2027, für KI in regulierten Produkten (z. B. Maschinen, Medizinprodukte) auf den 02.08.2028. Bußgelder bis 35 Mio. € oder 7 % des weltweiten Umsatzes.",
+    "d": "Die KI-Verordnung der EU (in Kraft seit 08/2024) reguliert KI risikobasiert. Unannehmbares Risiko (verboten seit 02.02.2025): z. B. Social Scoring, manipulative KI, Emotionserkennung am Arbeitsplatz. Hohes Risiko: z. B. KI im Recruiting, Kreditscoring, kritische Infrastruktur – strenge Pflichten zu Risikomanagement, Datenqualität, Dokumentation und menschlicher Aufsicht. Begrenztes Risiko: Transparenzpflichten (Chatbots kennzeichnen, Deepfakes und KI-generierte Inhalte markieren; seit 02.08.2026, für generative Systeme, die schon vorher am Markt waren, gilt die Kennzeichnungspflicht seit 02.12.2026). Minimales Risiko: keine Pflichten. Seit 08/2025 gelten Pflichten für General-Purpose-AI-Modelle (z. B. LLMs), seit 02/2025 die Pflicht zur KI-Kompetenz (Art. 4) – der Digital Omnibus hat sie abgeschwächt: Anbieter und Betreiber müssen Maßnahmen zur Förderung der KI-Kompetenz von Beschäftigten ergreifen, ein bestimmtes Kompetenzniveau ist aber nicht mehr vorgeschrieben. Durch den „Digital Omnibus“ (Verordnung (EU) 2026/1744, in Kraft seit 27.07.2026) wurden die Hochrisiko-Pflichten verschoben: für Bereiche wie Recruiting oder Kreditscoring auf den 02.12.2027, für KI in regulierten Produkten (z. B. Maschinen, Medizinprodukte) auf den 02.08.2028. Zudem gelten seit 02.12.2026 zwei zusätzliche Verbote. Bußgelder bis 35 Mio. € oder 7 % des weltweiten Umsatzes.",
     "x": "Setzt ein Unternehmen KI zur Vorauswahl von Bewerbungen ein, ist das ein Hochrisiko-System; ein Kundenservice-Chatbot muss dagegen nur offenlegen, dass Kunden mit einer KI sprechen. Gute Prüfungsbrücke: Bezug zur eigenen Praxisphase herstellen (welche KI-Anwendungen nutzt mein Unternehmen, in welche Risikoklasse fallen sie?).",
     "n": [
       [
@@ -1722,7 +1723,7 @@ TERMS.push(...[
       ],
       [
         "Was bedeutet der AI Act für ein normales Unternehmen?",
-        "KI-Anwendungen inventarisieren und einstufen, Mitarbeitende schulen (KI-Kompetenz), Transparenz bei Chatbots, bei Hochrisiko-Einsatz Risikomanagement und menschliche Aufsicht."
+        "KI-Anwendungen inventarisieren und einstufen, Maßnahmen zur KI-Kompetenz der Mitarbeitenden ergreifen (z. B. Schulungen; seit dem Digital Omnibus ohne festes Kompetenzniveau), Transparenz bei Chatbots, bei Hochrisiko-Einsatz Risikomanagement und menschliche Aufsicht."
       ],
       [
         "Was ist die Kritik am AI Act?",
@@ -1751,7 +1752,7 @@ TERMS.push(...[
         ],
         [
           "Was bedeutet der AI Act für ein normales Unternehmen?",
-          "KI-Anwendungen inventarisieren und einstufen, KI-Kompetenz schulen, Chatbots kennzeichnen, bei Hochrisiko Risikomanagement und Aufsicht."
+          "KI-Anwendungen inventarisieren und einstufen, KI-Kompetenz fördern (z. B. Schulungen), Chatbots kennzeichnen, bei Hochrisiko Risikomanagement und Aufsicht."
         ],
         [
           "Was müssen Anbieter von General-Purpose-AI nach dem AI Act leisten?",
@@ -1894,7 +1895,7 @@ TERMS.push(...[
   },
   {
     "id": "lieferkettengesetz-csddd",
-    "chk": "2026-11",
+    "chk": "2026-12",
     "t": "Lieferkettengesetz (LkSG) und EU-Lieferkettenrichtlinie (CSDDD)",
     "c": "recht",
     "d": "Das Lieferkettensorgfaltspflichtengesetz (LkSG) verpflichtet seit 2023 Unternehmen mit Sitz in Deutschland (seit 2024 ab 1.000 Beschäftigten), menschenrechtliche und umweltbezogene Risiken in ihrer Lieferkette zu ermitteln und zu adressieren: Risikomanagement, regelmäßige Risikoanalyse, Präventions- und Abhilfemaßnahmen, Beschwerdeverfahren. Es ist eine Bemühens-, keine Erfolgspflicht. Die Bundesregierung hat 2025 beschlossen, die Berichtspflicht zu streichen und Bußgelder auf schwere Verstöße zu beschränken; die Sorgfaltspflichten selbst bleiben. Stand Ende 2026 ist diese Änderung noch nicht verkündet; das BAFA prüft aber schon seit Oktober 2025 keine Berichte mehr und verfolgt nur noch schwere Verstöße. Geplant ist außerdem, die Schwelle an die CSDDD anzugleichen. Auf EU-Ebene wurde die Lieferkettenrichtlinie CSDDD mit dem Omnibus-Paket stark eingeschränkt (Richtlinie (EU) 2026/470): Sie erfasst nur noch Unternehmen ab 5.000 Beschäftigten und 1,5 Mrd. € weltweitem Umsatz, ist bis Juli 2028 umzusetzen und gilt ab Juli 2029. Das LkSG soll dann durch ein Gesetz zur internationalen Unternehmensverantwortung abgelöst werden.",
@@ -1937,7 +1938,7 @@ TERMS.push(...[
       "ESG / Sustainable Commerce",
       "Corporate Social Responsibility (CSR)"
     ],
-    "w": "Rechtsstand Ende November 2026: Die LkSG-Änderung war noch nicht verkündet (Entwurf im Bundestag). Vor der Prüfung prüfen (BAFA, Bundesgesetzblatt)."
+    "w": "Rechtsstand Anfang Dezember 2026: Die LkSG-Änderung war noch nicht verkündet (Entwurf im Bundestag); die CSDDD-Änderung (Richtlinie (EU) 2026/470) ist seit 26.02.2026 im EU-Amtsblatt. Vor der Prüfung prüfen (BAFA, Bundesgesetzblatt)."
   },
   {
     "id": "barrierefreiheitsstaerkungsgesetz",
@@ -1990,7 +1991,7 @@ TERMS.push(...[
   },
   {
     "id": "greenwashing-verbot-empco",
-    "chk": "2026-11",
+    "chk": "2026-12",
     "t": "Greenwashing-Verbot (EU-Richtlinie Empowering Consumers)",
     "c": "recht",
     "d": "Die EU-Richtlinie zur Stärkung der Verbraucher für den ökologischen Wandel (Richtlinie (EU) 2024/825, „Empowering Consumers“) verschärft das Lauterkeitsrecht gegen Greenwashing; die Mitgliedstaaten mussten sie bis März 2026 umsetzen. Deutschland hat das mit dem Dritten Gesetz zur Änderung des UWG getan (verkündet im Februar 2026); die neuen Regeln gelten seit dem 27.09.2026. Seitdem stets unzulässig sind unter anderem: allgemeine Umweltaussagen wie „umweltfreundlich“, „grün“ oder „klimafreundlich“ ohne Nachweis einer anerkannten hervorragenden Umweltleistung; Nachhaltigkeitssiegel, die weder auf einem Zertifizierungssystem beruhen noch staatlich festgesetzt sind; die Aussage, ein Produkt sei wegen CO₂-Kompensation klimaneutral; Umweltaussagen über das ganze Produkt, wenn sie nur einen Teil betreffen; und das Herausstellen gesetzlicher Pflichten als Besonderheit. Aussagen über künftige Umweltleistungen („bis 2030 klimaneutral“) brauchen einen überprüfbaren Umsetzungsplan mit unabhängiger Überwachung. Schon vorher hatte der BGH 2024 entschieden, dass mehrdeutige Begriffe wie „klimaneutral“ in der Werbung selbst erklärt werden müssen.",

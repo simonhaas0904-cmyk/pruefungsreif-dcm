@@ -3,6 +3,8 @@
   "short_name": "Prüfungsreif",
   "description": "Trainer für die mündliche Prüfung im Studiengang Digital Commerce Management (DHBW Mannheim).",
   "lang": "de",
+  "dir": "ltr",
+  "categories": ["education"],
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

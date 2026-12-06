@@ -12,8 +12,6 @@
 .cat-header{position:sticky;top:calc(var(--appbar-h,60px) + env(safe-area-inset-top,0px));z-index:5;background:var(--bg);padding-block:var(--s2);margin-top:var(--s5);margin-bottom:0}
 .card summary .lvl .lvl-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 .card summary .lvl{min-width:12px;justify-content:center}
-.form-stack{display:flex;flex-direction:column;gap:var(--s5);margin-top:var(--s6)}
-.form-stack .setting .label{text-transform:none}
 .hero-compact .today-n{font-size:3rem}
 .split{display:flex;gap:3px;height:8px;margin-top:var(--s2)}
 .split span{border-radius:4px;min-width:0}

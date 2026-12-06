@@ -46,10 +46,10 @@ function baitPickerHTML(){
     <span class="hint">Welche 2–3 Fachbegriffe nennst du bewusst? Prüfer knüpfen gern daran an – so lenkst du die ersten Fragen mit. Nimm nur Begriffe, die du sicher erklären kannst. In der Simulation mit Einstieg kommt einer davon früh dran.</span>
     <ul class="bait-list" id="pfBaitList"></ul>
     <div class="bait-find" id="pfBaitFind"><input type="search" id="pfBaitIn" placeholder="Begriff suchen …" aria-label="Begriff für den Einstieg suchen" autocomplete="off">
-      <ul class="bait-hits" id="pfBaitHits" aria-label="Treffer"></ul></div></section>`;
+      <ul class="bait-hits" id="pfBaitHits" aria-label="Treffer"></ul><p class="sr-only" id="pfBaitSr" role="status"></p></div></section>`;
 }
 function bindBaitPicker(root){
-  const list=$('#pfBaitList',root), inp=$('#pfBaitIn',root), hits=$('#pfBaitHits',root), find=$('#pfBaitFind',root);
+  const list=$('#pfBaitList',root), inp=$('#pfBaitIn',root), hits=$('#pfBaitHits',root), find=$('#pfBaitFind',root), sr=$('#pfBaitSr',root);
   const set=ids=>{ S.profile=Object.assign({}, S.profile||{}, {koeder:cleanBait(ids), u:Date.now()}); save(); draw(); };
   const draw=()=>{
     const ids=profileBait();
@@ -61,21 +61,24 @@ function bindBaitPicker(root){
   };
   inp.addEventListener('input',()=>{
     const q=baitNorm(inp.value.trim()), have=new Set(profileBait());
-    if(q.length<2){ hits.innerHTML=''; return; }
+    if(q.length<2){ hits.innerHTML=''; sr.textContent=''; return; }
     let m;
     /* Gleiche Suche wie im Lernen (ui/knowledge.js: Umlaute tolerant, Kürzel wie „GuV“), aber nur Titeltreffer */
     const Q = typeof knQuery==='function' ? knQuery(inp.value.trim()) : null;
     if(Q){
       const hit={};
       m=TERMS.filter(t=>{ if(have.has(t.id)) return false; const x=knMatch(t,Q); if(x && x.rank<=1){ hit[t.id]=x; return true; } return false; });
-      m.sort((a,b)=>knHitCmp(hit[a.id],hit[b.id]) || ((b.f?1:0)-(a.f?1:0)) || a.t.localeCompare(b.t,'de'));
+      m.sort((a,b)=>knHitCmp(hit[a.id],hit[b.id]) || ((b.f?1:0)-(a.f?1:0)) || deCompare(a.t,b.t));
     } else {
       m=TERMS.filter(t=>!have.has(t.id) && baitNorm(t.t).includes(q));
-      m.sort((a,b)=>(baitNorm(b.t).startsWith(q)-baitNorm(a.t).startsWith(q)) || ((b.f?1:0)-(a.f?1:0)) || a.t.localeCompare(b.t,'de'));
+      m.sort((a,b)=>(baitNorm(b.t).startsWith(q)-baitNorm(a.t).startsWith(q)) || ((b.f?1:0)-(a.f?1:0)) || deCompare(a.t,b.t));
     }
     hits.innerHTML = m.slice(0,6).map(t=>`<li><button type="button" class="bait-hit" data-add="${t.id}"><span>${termHTML(t)}</span><span class="muted">${esc(CATS[t.c])}${level(t.id)==='sicher'?' · sicher':''}</span></button></li>`).join('')
       || '<li class="bait-empty">Kein Begriff gefunden.</li>';
-    hits.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{ set(profileBait().concat(b.dataset.add)); inp.value=''; hits.innerHTML=''; if(!find.hidden) inp.focus(); }));
+    const nHits=Math.min(m.length,6); sr.textContent = nHits ? `${nHits} Treffer` : 'Kein Begriff gefunden';
+    /* Nach dem Hinzufügen verschwindet der Knopf: Fokus ins Suchfeld oder – wenn die Suche bei 3 Begriffen ausgeblendet ist – auf den letzten Entfernen-Knopf */
+    hits.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{ set(profileBait().concat(b.dataset.add)); inp.value=''; hits.innerHTML=''; sr.textContent='Hinzugefügt';
+      if(!find.hidden) inp.focus(); else { const xs=list.querySelectorAll('[data-x]'); if(xs.length) xs[xs.length-1].focus(); } }));
   });
   draw();
 }

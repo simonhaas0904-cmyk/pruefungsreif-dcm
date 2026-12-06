@@ -7,7 +7,7 @@ html{scroll-padding-top:calc(var(--appbar-h,60px) + 56px + env(safe-area-inset-t
   html{scroll-padding-top:var(--s4)}
 }
 /* Abstands-Utilities (statt Inline-Pixelwerten) */
-.mt-1{margin-top:var(--s1)} .mt-2{margin-top:var(--s2)} .mt-3{margin-top:var(--s3)} .mt-4{margin-top:var(--s4)} .mt-5{margin-top:var(--s5)}
+.mt-2{margin-top:var(--s2)} .mt-3{margin-top:var(--s3)} .mt-4{margin-top:var(--s4)}
 .btn.text.armed{color:var(--neg)}
 .row-center{justify-content:center}
 .resume-row{background:var(--surface);border-radius:var(--r-l)}

@@ -211,7 +211,7 @@ TERMS.push(...[
     "t": "Optimale Bestellmenge",
     "c": "logistik",
     "r": ["ABC-Analyse", "Servicegrad", "Umschlagshäufigkeit", "Kalkulatorische Zinsen"],
-    "d": "Die Bestellmenge, bei der die Summe aus Bestell- und Lagerkosten minimal ist, klassisch über die Andler-Formel: optimale Bestellmenge = Wurzel aus (2 × Jahresbedarf × Bestellkosten je Bestellung / Lagerkostensatz). Sie dient als Ausgangspunkt für die Beschaffungsplanung, auch wenn reale Nebenbedingungen wie Mindestbestellmengen oft Anpassungen erfordern.",
+    "d": "Die Bestellmenge, bei der die Summe aus Bestell- und Lagerkosten minimal ist, klassisch über die Andler-Formel: optimale Bestellmenge = Wurzel aus (2 × Jahresbedarf × Bestellkosten je Bestellung / Lagerkosten je Stück und Jahr); die Lagerkosten je Stück ergeben sich meist als Einstandspreis × Lager- und Zinskostensatz. Sie dient als Ausgangspunkt für die Beschaffungsplanung, auch wenn reale Nebenbedingungen wie Mindestbestellmengen oft Anpassungen erfordern.",
     "x": "Bei einem Jahresbedarf von 4.000 Stück, Bestellkosten von 50 € je Bestellung und Lagerkosten von 2 € je Stück und Jahr ergibt die Andler-Formel √(2 × 4.000 × 50 / 2) = √200.000 ≈ 447 Stück je Bestellung, also rund neun Bestellungen pro Jahr.",
     "n": [
       [
@@ -344,7 +344,7 @@ TERMS.push(...[
       ],
       [
         "Warum haben Unternehmen ihre Sourcing-Strategien in den letzten Jahren überprüft?",
-        "Lieferengpässe während der Pandemie, etwa bei Halbleitern in der Autoindustrie, zeigten die Risiken von Global und Single Sourcing. Viele Unternehmen setzen seither stärker auf Dual Sourcing, Nearshoring und höhere Sicherheitsbestände, um resilienter zu werden."
+        "Lieferengpässe während der Pandemie, etwa bei Halbleitern in der Autoindustrie, die Umwege um das Rote Meer seit Ende 2023 und die US-Zölle seit 2025 zeigten die Risiken von Global und Single Sourcing. Viele Unternehmen setzen seither stärker auf Dual Sourcing, Nearshoring und höhere Sicherheitsbestände, um resilienter zu werden."
       ]
     ],
     "p": {
@@ -451,7 +451,7 @@ TERMS.push(...[
     "t": "Bullwhip-Effekt (Peitscheneffekt)",
     "c": "logistik",
     "r": ["Supply Chain Management (Just-in-time, Cross-Docking)", "Push- und Pull-Prinzip (Logistik)", "Methoden zur Bedarfsermittlung", "Working Capital"],
-    "d": "Ein Phänomen in Lieferketten, bei dem sich bereits kleine Schwankungen der Endkundennachfrage entlang der vorgelagerten Stufen (Handel, Großhandel, Hersteller, Zulieferer) zunehmend verstärken. Ursachen sind u. a. verzögerte Informationsweitergabe, Sicherheitsbestände und Bestellmengenrundungen an jeder Stufe; das Ergebnis sind überproportionale Schwankungen bei Produktion und Lagerbeständen weiter oben in der Kette.",
+    "d": "Ein Phänomen in Lieferketten, bei dem sich bereits kleine Schwankungen der Endkundennachfrage entlang der vorgelagerten Stufen (Handel, Großhandel, Hersteller, Zulieferer) zunehmend verstärken (bekannt aus dem „Beer Game“ des MIT). Ursachen sind u. a. verzögerte Informationsweitergabe, Sicherheitsbestände und Bestellmengenrundungen an jeder Stufe; das Ergebnis sind überproportionale Schwankungen bei Produktion und Lagerbeständen weiter oben in der Kette.",
     "x": "Steigt die Nachfrage im Einzelhandel nur leicht um 5 %, bestellt der Händler vorsichtshalber 15 % mehr beim Großhändler, dieser wiederum 30 % mehr beim Hersteller – die ursprünglich kleine Schwankung schaukelt sich die Lieferkette hinauf immer weiter auf.",
     "n": [
       [
@@ -585,10 +585,10 @@ TERMS.push(...[
   },
   {
     "id": "retourenmanagement",
-    "chk": "2026-11",
+    "chk": "2026-12",
     "t": "Retourenmanagement",
     "c": "logistik",
-    "d": "Retourenmanagement umfasst alle Maßnahmen, um Rücksendungen zu vermeiden und unvermeidbare Retouren schnell und kostengünstig abzuwickeln. Präventiv wirken genaue Produktbeschreibungen und Bilder, Größenberater, Kundenbewertungen, sorgfältige Verpackung und die Auswertung von Retourengründen. Die Abwicklung reicht von der Retourenanmeldung über Transport, Wareneingang und Prüfung bis zur Aufbereitung, Wiedereinlagerung und Gutschrift. Danach wird verwertet: als Neuware, als B-Ware oder im Outlet, über Restpostenhändler, durch Spende oder Recycling. Kennzahl ist die Retourenquote (zurückgesandte / versandte Artikel); Kosten entstehen durch Transport, Bearbeitung und den Wertverlust der Ware. Rechtlich hängt das Thema am Widerrufsrecht: Verbraucher können Fernabsatzkäufe meist innerhalb von 14 Tagen widerrufen; die Rücksendekosten darf der Händler dem Kunden auferlegen, wenn er vorher darüber informiert hat – viele verzichten aus Wettbewerbsgründen darauf, einige Modehändler haben inzwischen Retourengebühren eingeführt. Nach der EU-Ökodesign-Verordnung dürfen große Unternehmen unverkaufte Kleidung und Schuhe seit dem 19.07.2026 nicht mehr vernichten.",
+    "d": "Retourenmanagement umfasst alle Maßnahmen, um Rücksendungen zu vermeiden und unvermeidbare Retouren schnell und kostengünstig abzuwickeln. Präventiv wirken genaue Produktbeschreibungen und Bilder, Größenberater, Kundenbewertungen, sorgfältige Verpackung und die Auswertung von Retourengründen. Die Abwicklung reicht von der Retourenanmeldung über Transport, Wareneingang und Prüfung bis zur Aufbereitung, Wiedereinlagerung und Gutschrift. Danach wird verwertet: als Neuware, als B-Ware oder im Outlet, über Restpostenhändler, durch Spende oder Recycling. Kennzahl ist die Retourenquote (zurückgesandte / versandte Artikel); Kosten entstehen durch Transport, Bearbeitung und den Wertverlust der Ware. Rechtlich hängt das Thema am Widerrufsrecht: Verbraucher können Fernabsatzkäufe meist innerhalb von 14 Tagen widerrufen; die Rücksendekosten darf der Händler dem Kunden auferlegen, wenn er vorher darüber informiert hat – viele verzichten aus Wettbewerbsgründen darauf, einige Modehändler haben inzwischen Retourengebühren eingeführt. Nach der EU-Ökodesign-Verordnung dürfen große Unternehmen unverkaufte Kleidung und Schuhe seit dem 19.07.2026 nicht mehr vernichten. Seit 19.06.2026 müssen Onlineshops zudem einen gut sichtbaren Widerrufsbutton anbieten (§ 356a BGB); kommentarloses Zurückschicken der Ware gilt dagegen nicht als Widerruf.",
     "k": "Retourenmanagement heißt zuerst Retouren vermeiden (Beschreibung, Größenberater, Gründe auswerten), dann Rücksendungen effizient prüfen, aufbereiten und wiederverwerten.",
     "x": "Ein Modehändler stellt fest, dass ein Sneaker-Modell vor allem mit dem Grund „zu klein“ zurückkommt. Er ergänzt im Shop den Hinweis „fällt eine halbe Nummer kleiner aus“ und einen Größenberater; die Retourenquote des Modells sinkt. Zurückgekommene Ware wird innerhalb von 48 Stunden geprüft und wieder verkaufsfähig eingelagert.",
     "w": "Die deutsche Obhutspflicht (§ 23 KrWG) und eine mögliche Ausweitung des Vernichtungsverbots der Ökodesign-Verordnung (EU) 2024/1781 auf weitere Produkte vor der Prüfung prüfen.",

@@ -45,9 +45,10 @@ TERMS.push(...[
       "Abschreibungsarten & Restwert",
       "Nicht abnutzbares Anlagevermögen",
       "Cashflow",
-      "Niederstwertprinzip"
+      "Niederstwertprinzip",
+      "Innen- und Außenfinanzierung"
     ],
-    "x": "Ein Onlinehändler kauft für 60.000 € eine Verpackungsanlage mit 5 Jahren Nutzungsdauer. Jedes Jahr bucht er 12.000 € Abschreibung als Aufwand – der Gewinn sinkt jeweils um 12.000 €, das Bankkonto aber nur einmal beim Kauf."
+    "x": "Ein Onlinehändler kauft für 60.000 € eine Verpackungsanlage mit 5 Jahren Nutzungsdauer. Jedes Jahr bucht er 12.000 € Abschreibung als Aufwand – der Gewinn sinkt jeweils um 12.000 €, das Bankkonto aber nur einmal beim Kauf."
   },
   {
     "id": "anschaffungsnebenkosten",
@@ -206,7 +207,7 @@ TERMS.push(...[
     "t": "Cashflow",
     "c": "rechnungswesen",
     "r": ["Abschreibung", "Liquiditätsgrade (Liquiditätsrechnung)", "Unternehmensbewertung (DCF, Multiples)", "Auszahlung, Ausgabe, Aufwand, Kosten (Abgrenzung)"],
-    "d": "Der Zahlungsmittelüberschuss eines Unternehmens aus laufender Geschäftstätigkeit; er zeigt, wie viel liquide Mittel tatsächlich erwirtschaftet wurden, unabhängig vom bilanziellen Gewinn. Er wird meist in operativen, Investitions- und Finanzierungs-Cashflow unterteilt und gilt als weniger manipulierbar als der buchhalterische Gewinn.",
+    "d": "Der Zahlungsmittelüberschuss (Einzahlungen − Auszahlungen) einer Periode; er zeigt, wie viel liquide Mittel tatsächlich erwirtschaftet wurden, unabhängig vom bilanziellen Gewinn. In der Kapitalflussrechnung wird er in operativen Cashflow (laufende Geschäftstätigkeit, im engeren Sinne „der“ Cashflow), Investitions- und Finanzierungs-Cashflow unterteilt und gilt als weniger manipulierbar als der buchhalterische Gewinn.",
     "x": "Ein Onlinehändler weist 1 Mio. € Jahresüberschuss aus, hat 300.000 € Abschreibungen und baut seine Vorräte um 500.000 € auf. Der operative Cashflow beträgt vereinfacht 1.000.000 + 300.000 − 500.000 = 800.000 € und liegt damit unter dem Gewinn.",
     "n": [
       [
@@ -414,7 +415,7 @@ TERMS.push(...[
     "t": "Fifo / Lifo (Verbrauchsfolgeverfahren)",
     "c": "rechnungswesen",
     "r": ["Niederstwertprinzip", "Inventur & Inventurverfahren", "Inflation"],
-    "d": "Verbrauchsfolgeverfahren zur Bewertung gleichartiger Vorräte. First In, First Out (Fifo): Zuerst beschaffte Bestände gelten als zuerst verbraucht bzw. verkauft. Last In, First Out (Lifo): Zuletzt beschaffte Bestände gelten als zuerst verbraucht. Bei steigenden Preisen führt Fifo zu einem niedrigeren Wareneinsatz und damit höherem ausgewiesenem Gewinn als Lifo. Nach Handelsrecht (§ 256 HGB) sind Fifo und Lifo zulässig, steuerrechtlich (§ 6 Abs. 1 Nr. 2a EStG) nur Lifo. In der Praxis wird häufig die Durchschnittsbewertung genutzt.",
+    "d": "Verbrauchsfolgeverfahren zur Bewertung gleichartiger Vorräte. First In, First Out (Fifo): Zuerst beschaffte Bestände gelten als zuerst verbraucht bzw. verkauft. Last In, First Out (Lifo): Zuletzt beschaffte Bestände gelten als zuerst verbraucht. Bei steigenden Preisen führt Fifo zu einem niedrigeren Wareneinsatz und damit höherem ausgewiesenem Gewinn als Lifo. Nach Handelsrecht (§ 256 HGB) sind Fifo und Lifo zulässig, steuerrechtlich als Verbrauchsfolge nur Lifo (§ 6 Abs. 1 Nr. 2a EStG), daneben die Durchschnittsbewertung, die in der Praxis am häufigsten genutzt wird. Nach IFRS (IAS 2) ist Lifo verboten.",
     "x": "Bei steigenden Rohstoffpreisen unterstellt Fifo, dass zuerst die günstiger eingekauften älteren Bestände verbraucht werden – der ausgewiesene Wareneinsatz fällt dadurch niedriger und der Gewinn höher aus als bei Lifo.",
     "n": [
       [
@@ -1544,6 +1545,7 @@ TERMS.push(...[
   },
   {
     "id": "grunds-tze-ordnungsm-iger-buchf-hrung-gob-",
+    "chk": "2026-12",
     "t": "Grundsätze ordnungsmäßiger Buchführung (GoB)",
     "c": "rechnungswesen",
     "f": 2,
@@ -1601,11 +1603,11 @@ TERMS.push(...[
   },
   {
     "id": "abschreibungsarten-restwert",
-    "chk": "2026-11",
+    "chk": "2026-12",
     "t": "Abschreibungsarten & Restwert",
     "c": "rechnungswesen",
     "f": 2,
-    "d": "Planmäßige Abschreibung bei abnutzbarem Anlagevermögen: linear (gleiche Jahresbeträge = AK / Nutzungsdauer), degressiv (fester Prozentsatz vom Restbuchwert, anfangs hohe Beträge; steuerlich für Anschaffungen ab 07/2025 bis Ende 2027 wieder erlaubt) oder leistungsabhängig (nach tatsächlicher Nutzung, z. B. Maschinenstunden). Außerplanmäßige Abschreibung bei voraussichtlich dauerhafter Wertminderung (Niederstwertprinzip). Der Restbuchwert ist der Wert nach bisherigen Abschreibungen; ein noch genutztes, voll abgeschriebenes Gut steht mit 1 € Erinnerungswert in der Bilanz. Geringwertige Wirtschaftsgüter bis 800 € netto dürfen sofort abgeschrieben werden.",
+    "d": "Planmäßige Abschreibung bei abnutzbarem Anlagevermögen: linear (gleiche Jahresbeträge = AK / Nutzungsdauer), degressiv (fester Prozentsatz vom Restbuchwert, anfangs hohe Beträge; steuerlich für Anschaffungen von 07/2025 bis Ende 2027 wieder erlaubt, höchstens das Dreifache des linearen Satzes und maximal 30 %) oder leistungsabhängig (nach tatsächlicher Nutzung, z. B. Maschinenstunden). Außerplanmäßige Abschreibung bei voraussichtlich dauerhafter Wertminderung (Niederstwertprinzip). Der Restbuchwert ist der Wert nach bisherigen Abschreibungen; ein noch genutztes, voll abgeschriebenes Gut steht mit 1 € Erinnerungswert in der Bilanz. Geringwertige Wirtschaftsgüter bis 800 € netto dürfen sofort abgeschrieben werden.",
     "x": "Ein Firmenwagen für 30.000 € mit 6 Jahren Nutzungsdauer wird linear mit 5.000 € pro Jahr abgeschrieben – nach 2 Jahren beträgt der Restbuchwert 20.000 €. Wird er durch einen Unfall dauerhaft entwertet, kommt eine außerplanmäßige Abschreibung hinzu.",
     "n": [
       [
@@ -1747,6 +1749,7 @@ TERMS.push(...[
   },
   {
     "id": "umsatzsteuer-vorsteuer",
+    "chk": "2026-12",
     "t": "Umsatzsteuer & Vorsteuer",
     "c": "rechnungswesen",
     "f": 1,
@@ -2077,6 +2080,7 @@ TERMS.push(...[
   },
   {
     "id": "jahresabschluss-groessenklassen",
+    "chk": "2026-12",
     "t": "Jahresabschluss: Bestandteile, Größenklassen, Offenlegung",
     "c": "rechnungswesen",
     "d": "Der Jahresabschluss besteht für alle Kaufleute aus Bilanz und GuV (§ 242 HGB). Kapitalgesellschaften und GmbH & Co. KG ergänzen ihn um den Anhang; mittelgroße und große stellen zusätzlich einen Lagebericht auf (§ 264 HGB), kapitalmarktorientierte Unternehmen außerdem Kapitalflussrechnung und Eigenkapitalspiegel. Die Größenklasse nach § 267 HGB bestimmt Pflichten und Erleichterungen; maßgeblich sind zwei von drei Merkmalen an zwei aufeinanderfolgenden Stichtagen: klein bis 7,5 Mio. € Bilanzsumme, 15 Mio. € Umsatz und 50 Beschäftigte, mittelgroß bis 25 Mio. €, 50 Mio. € und 250 Beschäftigte, darüber groß. Mittelgroße und große Kapitalgesellschaften müssen ihren Abschluss prüfen lassen. Offengelegt wird im Unternehmensregister spätestens 12 Monate nach dem Stichtag; kleine Gesellschaften müssen nur Bilanz und Anhang offenlegen.",
@@ -2120,7 +2124,7 @@ TERMS.push(...[
       "Gewinn- und Verlustrechnung",
       "Kapitalgesellschaften"
     ],
-    "w": "Schwellenwerte nach der Anhebung 2024; vor der Prüfung auf weitere Änderungen prüfen."
+    "w": "Schwellenwerte nach der Anhebung 2024 (anwendbar für Geschäftsjahre ab 2024), Stand Dezember 2026 unverändert; vor der Prüfung auf weitere Änderungen prüfen."
   },
   {
     "id": "handelskalkulation",
@@ -2246,9 +2250,10 @@ TERMS.push(...[
   },
   {
     "id": "inventur-inventurverfahren",
+    "chk": "2026-12",
     "t": "Inventur & Inventurverfahren",
     "c": "rechnungswesen",
-    "d": "Die Inventur ist die mengen- und wertmäßige Bestandsaufnahme aller Vermögensgegenstände und Schulden zu einem Stichtag; ihr Ergebnis ist das Inventar, aus dem die Bilanz abgeleitet wird. Kaufleute müssen sie zu Beginn des Handelsgewerbes und zum Schluss jedes Geschäftsjahres durchführen (§ 240 HGB). Bei körperlichen Gegenständen wird gezählt, gemessen oder gewogen, bei Forderungen und Schulden anhand von Belegen aufgenommen (Buchinventur). § 241 HGB erlaubt Vereinfachungen: die Stichprobeninventur mit anerkannten mathematisch-statistischen Methoden, die permanente Inventur auf Basis einer laufend geführten Lagerbuchführung (z. B. im Warenwirtschaftssystem) sowie die vor- oder nachverlegte Stichtagsinventur innerhalb gesetzlicher Fristen, bei der der Bestand wertmäßig auf den Bilanzstichtag fortgeschrieben oder zurückgerechnet wird. Im Handel macht die Inventur Inventurdifferenzen sichtbar, also Abweichungen zwischen Buch- und Istbestand durch Diebstahl, Bruch, Verderb oder Erfassungsfehler.",
+    "d": "Die Inventur ist die mengen- und wertmäßige Bestandsaufnahme aller Vermögensgegenstände und Schulden zu einem Stichtag; ihr Ergebnis ist das Inventar, aus dem die Bilanz abgeleitet wird. Kaufleute müssen sie zu Beginn des Handelsgewerbes und zum Schluss jedes Geschäftsjahres durchführen (§ 240 HGB). Bei körperlichen Gegenständen wird gezählt, gemessen oder gewogen, bei Forderungen und Schulden anhand von Belegen aufgenommen (Buchinventur). § 241 HGB erlaubt Vereinfachungen: die Stichprobeninventur mit anerkannten mathematisch-statistischen Methoden, die permanente Inventur auf Basis einer laufend geführten Lagerbuchführung (z. B. im Warenwirtschaftssystem) sowie die vor- oder nachverlegte Stichtagsinventur (bis drei Monate vor oder zwei Monate nach dem Stichtag), bei der der Bestand wertmäßig auf den Bilanzstichtag fortgeschrieben oder zurückgerechnet wird. Im Handel macht die Inventur Inventurdifferenzen sichtbar, also Abweichungen zwischen Buch- und Istbestand durch Diebstahl, Bruch, Verderb oder Erfassungsfehler.",
     "k": "Inventur ist die körperliche und buchmäßige Bestandsaufnahme zum Stichtag (§ 240 HGB); § 241 HGB erlaubt Stichproben-, permanente und vor- oder nachverlegte Inventur.",
     "x": "Ein Modehändler mit Warenwirtschaftssystem zählt nicht alles am 31.12., sondern Regal für Regal übers Jahr verteilt (permanente Inventur). Stimmen Buch- und Istbestand nicht überein, wird der Bestand korrigiert; eine dauerhafte Inventurdifferenz in einer Filiale ist ein Hinweis auf Diebstahl oder Fehler beim Wareneingang.",
     "n": [

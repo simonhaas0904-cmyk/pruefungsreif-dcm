@@ -4,17 +4,16 @@ let lastFocus=null;
 const REDUCED = ()=>window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Dialog mittig im Fenster.
    size: 's' (≈ 420 px, z. B. Datumsauswahl) · 'm' (Standard, ≈ 680 px) · 'l' (≈ 860 px, Einstellungen, Glossar) · 'xl' (≈ 1000 px)
-   foot: optionales Element für die Fußzeile (Aktionen), cls: zusätzliche Klasse am Dialog.
-   full: frühere Vollbild-Variante – wird heute wie ein normaler Dialog dargestellt. */
+   foot: optionales Element für die Fußzeile (Aktionen), cls: zusätzliche Klasse am Dialog. */
 const SHEET_SIZES = {s:1, m:1, l:1, xl:1};
-function openSheet(title, bodyEl, {onClose, full, size, foot, cls}={}){
+function openSheet(title, bodyEl, {onClose, size, foot, cls}={}){
   const swap=!!$('#overlayRoot .sheet-backdrop:not(.closing)');   /* Dialog ersetzt Dialog (z. B. Schritte der Einführung): kein erneutes Einblenden */
   closeSheet(true);
   /* Während einer laufenden Prüfung soll die Uhr nicht hinter einem Dialog weiterlaufen */
   if(typeof Exam!=='undefined' && Exam.active() && !Exam.run.pausedAt && current && current.id==='pruefung') Exam.pause();
   lastFocus=document.activeElement;
   const sz=SHEET_SIZES[size] ? size : 'm';
-  const back = h(`<div class="sheet-backdrop${swap?' swap':''}"><div class="sheet dlg-${sz}${full?' sheet-full':''}${cls?' '+esc(cls):''}" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  const back = h(`<div class="sheet-backdrop${swap?' swap':''}"><div class="sheet dlg-${sz}${cls?' '+esc(cls):''}" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="grabber" aria-hidden="true"></div>
     <div class="sheet-head"><h2 id="sheetTitle">${esc(title)}</h2><button class="icon-btn" type="button" id="sheetClose" aria-label="Schließen">${ico('close')}</button></div>
     <div class="sheet-body"></div></div></div>`);
@@ -47,14 +46,18 @@ function closeSheet(instant){
   /* Wurde der Auslöser beim Schließen neu gezeichnet (z. B. Start nach „Mein Einstieg“), per ID wiederfinden */
   const target = lastFocus && document.contains(lastFocus) ? lastFocus : (lastId ? document.getElementById(lastId) : null);
   if(target && target.focus) target.focus();
+  /* War der Dialog über Mitternacht offen, jetzt den neuen Tag zeichnen (main.js) */
+  if(typeof refreshIfNewDay==='function') refreshIfNewDay();
 }
 document.addEventListener('keydown',e=>{
   const back=$('#overlayRoot .sheet-backdrop:not(.closing)'); if(!back) return;
   if(e.key==='Escape'){ e.preventDefault(); closeSheet(); return; }
   if(e.key==='Tab'){ /* Fokus im Dialog halten */
-    const f=[...back.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"]),summary')].filter(x=>!x.disabled && x.offsetParent!==null);
+    const f=[...back.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"]),summary')].filter(x=>!x.disabled && x.tabIndex>=0 && x.offsetParent!==null);
     if(!f.length) return; const first=f[0], last=f[f.length-1];
-    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    /* Fokus ist verloren gegangen (z. B. Auslöser im Dialog wurde neu gezeichnet): zurück in den Dialog */
+    if(!back.contains(document.activeElement)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+    else if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
     else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
   }
 });
@@ -63,6 +66,7 @@ document.addEventListener('keydown',e=>{
    (Reset hier, Reset oder Import in einem anderen Tab) */
 function endSessionsAfterReset(msg){
   Practice.flushSwipe && (Practice.busy=false, clearTimeout(Practice.swipeT));
+  Practice.pendingG=null;   /* verzögerte Bewertung darf nicht in den neuen Lernstand geschrieben werden */
   Practice.queue=[]; Practice.idx=0; Practice.results=[];
   if(Exam.run){ clearInterval(Exam.tick); Exam.tick=null; Exam.lock(false); Exam.run=null; }
   clearSession(); if(msg) toast(msg); go('start',{focus:false});

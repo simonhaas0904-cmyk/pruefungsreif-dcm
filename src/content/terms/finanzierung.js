@@ -1,4 +1,4 @@
-/* Kategorie „finanzierung“ – 15 Karten. Format: siehe _init.js und docs/INHALTE.md */
+/* Kategorie „finanzierung“ – 16 Karten. Format: siehe _init.js und docs/INHALTE.md */
 TERMS.push(...[
   {
     "id": "amortisationsrechnung-statisch-und-dynamisch-",
@@ -128,7 +128,7 @@ TERMS.push(...[
     "t": "Eigenfinanzierung",
     "c": "finanzierung",
     "f": 1,
-    "d": "Die Beschaffung von Kapital aus eigenen Mitteln des Unternehmens bzw. seiner Eigentümer, z. B. Einlagen oder einbehaltene Gewinne. Sie erhöht die Eigenkapitalquote und damit die Kreditwürdigkeit, verwässert bei externer Beteiligungsfinanzierung aber ggf. die Anteile bestehender Eigentümer.",
+    "d": "Die Beschaffung von Eigenkapital – entweder von außen durch Einlagen der bisherigen oder neuer Eigentümer (Beteiligungsfinanzierung) oder von innen durch einbehaltene Gewinne (Selbstfinanzierung). Sie erhöht die Eigenkapitalquote und damit die Kreditwürdigkeit, verwässert bei externer Beteiligungsfinanzierung aber ggf. die Anteile bestehender Eigentümer.",
     "n": [
       [
         "Wie kommt eine GmbH schnell an Eigenkapital?",
@@ -136,11 +136,12 @@ TERMS.push(...[
       ],
       [
         "Was sind Vor- und Nachteile gegenüber Fremdkapital?",
-        "Vorteile: keine Zins- und Tilgungspflicht, höhere Bonität. Nachteile: teurer (Renditeerwartung), Mitspracherechte und Verwässerung der Anteile."
+        "Vorteile: keine Zins- und Tilgungspflicht, haftet für Verluste und verbessert so die Bonität. Nachteile: teurer, weil Eigenkapitalgeber für ihr höheres Risiko mehr Rendite erwarten; Mitspracherechte und Verwässerung der Anteile; Gewinnausschüttungen sind steuerlich nicht abzugsfähig."
       ]
     ],
     "kp": [
       "Kapital aus Mitteln der Eigentümer oder einbehaltenen Gewinnen",
+      "Beteiligungsfinanzierung (außen), Selbstfinanzierung (innen)",
       "Erhöht die Eigenkapitalquote und damit die Kreditwürdigkeit",
       "Externe Beteiligung kann Anteile der Eigentümer verwässern"
     ],
@@ -163,6 +164,7 @@ TERMS.push(...[
     },
     "r": [
       "Fremdfinanzierung",
+      "Innen- und Außenfinanzierung",
       "Rücklagen vs. Rückstellungen",
       "Leverage-Effekt",
       "Rechtsformen im Überblick"
@@ -173,8 +175,8 @@ TERMS.push(...[
     "id": "factoring",
     "t": "Factoring",
     "c": "finanzierung",
-    "r": ["Forderungsausfall & Mahnwesen", "Working Capital", "Fremdfinanzierung", "Liquiditätsgrade (Liquiditätsrechnung)"],
-    "d": "Der Verkauf von Forderungen aus Lieferungen und Leistungen an ein Factoring-Unternehmen gegen sofortige Liquidität. Beim echten Factoring übernimmt der Factor auch das Ausfallrisiko, beim unechten Factoring verbleibt es beim Verkäufer. Factoring verbessert die Liquidität und kann die Bilanz verkürzen, wenn mit dem Erlös Verbindlichkeiten getilgt werden.",
+    "r": ["Forderungsausfall & Mahnwesen", "Working Capital", "Fremdfinanzierung", "Liquiditätsgrade (Liquiditätsrechnung)", "Innen- und Außenfinanzierung"],
+    "d": "Der Verkauf von Forderungen aus Lieferungen und Leistungen an ein Factoring-Unternehmen gegen sofortige Liquidität. Beim echten Factoring übernimmt der Factor auch das Ausfallrisiko, beim unechten Factoring verbleibt es beim Verkäufer. Factoring verbessert die Liquidität; beim echten Factoring scheiden die Forderungen aus der Bilanz aus, sodass sich die Bilanz verkürzt, wenn mit dem Erlös Verbindlichkeiten getilgt werden. Unechtes Factoring ist dagegen wirtschaftlich ein Kredit: Die Forderungen bleiben in der Bilanz. Kosten: Zinsen für die Vorfinanzierung, Factoringgebühr und beim echten Factoring eine Delkrederegebühr.",
     "x": "Ein Unternehmen verkauft offene Kundenrechnungen über 200.000 € an eine Factoring-Gesellschaft und erhält sofort liquide Mittel, statt 60 Tage auf die Zahlung der Kunden zu warten.",
     "n": [
       [
@@ -199,7 +201,7 @@ TERMS.push(...[
         ],
         [
           "Wie kann Factoring die Bilanz verkürzen?",
-          "Forderungen verschwinden von der Aktivseite; wird der Erlös zur Tilgung von Verbindlichkeiten genutzt, sinkt die Bilanzsumme.",
+          "Beim echten Factoring verschwinden die Forderungen von der Aktivseite; wird der Erlös zur Tilgung von Verbindlichkeiten genutzt, sinkt die Bilanzsumme.",
           [
             [
               "Welchen Kennzahleneffekt hat die Bilanzverkürzung durch Factoring?",
@@ -214,7 +216,7 @@ TERMS.push(...[
     "id": "fremdfinanzierung",
     "t": "Fremdfinanzierung",
     "c": "finanzierung",
-    "r": ["Eigenfinanzierung", "Leverage-Effekt", "Bonität", "Annuitätendarlehen", "Leitzins"],
+    "r": ["Eigenfinanzierung", "Innen- und Außenfinanzierung", "Leverage-Effekt", "Bonität", "Annuitätendarlehen", "Leitzins"],
     "d": "Die Kapitalbeschaffung durch außenstehende Kapitalgeber wie Banken oder Anleihegläubiger, die dem Unternehmen Fremdkapital mit Rückzahlungs- und Zinsverpflichtung zur Verfügung stellen. Sie erhöht die finanzielle Hebelwirkung (Leverage-Effekt) und ist meist günstiger als Eigenkapital, erhöht aber Risiko und Abhängigkeit von Gläubigern.",
     "x": "Typische Formen sind der klassische Bankkredit, ein flexibler Kontokorrentkredit für kurzfristige Liquiditätsspitzen, der Lieferantenkredit durch verlängerte Zahlungsziele sowie die Ausgabe von Anleihen zur Finanzierung am Kapitalmarkt.",
     "n": [
@@ -367,7 +369,7 @@ TERMS.push(...[
     "t": "Rentabilitätsvergleichsrechnung",
     "c": "finanzierung",
     "r": ["Amortisationsrechnung (statisch und dynamisch)", "Return on Investment (ROI / DuPont-Schema)", "Kalkulatorische Zinsen"],
-    "d": "Ein statisches Investitionsrechenverfahren: Rentabilität = durchschnittlicher Gewinn / durchschnittlich eingesetztes Kapital. Es vergleicht verschiedene Investitionsalternativen, vernachlässigt aber den zeitlichen Anfall der Zahlungen und eignet sich vor allem für einen schnellen, groben Vergleich.",
+    "d": "Ein statisches Investitionsrechenverfahren: Rentabilität = durchschnittlicher Gewinn / durchschnittlich eingesetztes Kapital, mit Ø-Kapital = (Anschaffungskosten + Restwert) / 2. Der Gewinn wird dabei vor Abzug kalkulatorischer Zinsen angesetzt, damit die Rendite mit dem geforderten Mindestzinssatz verglichen werden kann. Es vergleicht verschiedene Investitionsalternativen, vernachlässigt aber den zeitlichen Anfall der Zahlungen und eignet sich vor allem für einen schnellen, groben Vergleich.",
     "x": "Anlage A kostet 200.000 € (ohne Restwert) und erzielt durchschnittlich 12.000 € Gewinn pro Jahr: Rentabilität = 12.000 / (200.000 / 2) = 12 %. Anlage B kostet 300.000 € und erzielt 15.000 €: 15.000 / 150.000 = 10 %, daher ist A vorzuziehen.",
     "n": [
       [
@@ -443,7 +445,7 @@ TERMS.push(...[
     "n": [
       [
         "Unter welchen Voraussetzungen kann das Bezugsrecht ausgeschlossen werden?",
-        "Durch Beschluss der Hauptversammlung mit mindestens Dreiviertelmehrheit des vertretenen Grundkapitals und sachlicher Rechtfertigung (§ 186 AktG). Vereinfacht möglich ist dies bei Barkapitalerhöhungen bis 20 % des Grundkapitals, wenn der Ausgabepreis den Börsenkurs nicht wesentlich unterschreitet."
+        "Per Beschluss der Hauptversammlung mit mindestens Dreiviertelmehrheit des vertretenen Grundkapitals (§ 186 Abs. 3 AktG), laut Rechtsprechung zudem sachlich gerechtfertigt. Vereinfacht bei Barkapitalerhöhungen bis 20 % des Grundkapitals, wenn der Ausgabepreis den Börsenkurs nicht wesentlich unterschreitet."
       ],
       [
         "Was kann ein Aktionär tun, der keine neuen Aktien zeichnen will?",
@@ -465,7 +467,7 @@ TERMS.push(...[
         ],
         [
           "Unter welchen Voraussetzungen kann das Bezugsrecht ausgeschlossen werden?",
-          "Hauptversammlungsbeschluss mit mind. Dreiviertelmehrheit des vertretenen Grundkapitals und sachlicher Rechtfertigung (§ 186 AktG)."
+          "HV-Beschluss mit mind. Dreiviertelmehrheit des vertretenen Grundkapitals (§ 186 Abs. 3 AktG) plus sachliche Rechtfertigung; vereinfacht bei Barkapitalerhöhung bis 20 %."
         ],
         [
           "Was tut ein Aktionär, der keine neuen Aktien zeichnen will, mit seinem Bezugsrecht?",
@@ -479,7 +481,7 @@ TERMS.push(...[
     "t": "Leasing vs. Kreditkauf",
     "c": "finanzierung",
     "f": 2,
-    "d": "Beim Kreditkauf wird das Unternehmen Eigentümer, bilanziert das Gut, schreibt es ab und zahlt Zinsen; die Bilanz verlängert sich, die EK-Quote sinkt. Beim Leasing bleibt das Gut meist Eigentum des Leasinggebers (nach den steuerlichen Leasingerlassen, wenn die Grundmietzeit 40–90 % der Nutzungsdauer beträgt), die Raten sind sofort Betriebsausgabe. Vorteile Leasing: liquiditäts- und bilanzschonend, planbare Raten, aktuelle Technik, Service möglich. Nachteile: insgesamt meist teurer, kein Eigentum, vertragliche Bindung. Operating-Leasing ist kurzfristig und kündbar, Finanzierungsleasing langfristig, das Investitionsrisiko trägt der Leasingnehmer.",
+    "d": "Beim Kreditkauf wird das Unternehmen Eigentümer, bilanziert das Gut, schreibt es ab und zahlt Zinsen; die Bilanz verlängert sich, die EK-Quote sinkt. Beim Leasing bleibt das Gut meist Eigentum des Leasinggebers (nach den steuerlichen Leasingerlassen, wenn die Grundmietzeit 40–90 % der Nutzungsdauer beträgt), die Raten sind sofort Betriebsausgabe. Vorteile Leasing: liquiditäts- und bilanzschonend, planbare Raten, aktuelle Technik, Service möglich. Nachteile: insgesamt meist teurer, kein Eigentum, vertragliche Bindung. Operating-Leasing ist kurzfristig und kündbar, Finanzierungsleasing langfristig, das Investitionsrisiko trägt der Leasingnehmer. Achtung: Der Bilanzvorteil gilt nach HGB und Steuerrecht; nach IFRS 16 bilanziert der Leasingnehmer grundsätzlich ein Nutzungsrecht und eine Leasingverbindlichkeit.",
     "x": "Ein Start-up least seine Laptops: Es braucht kein Kapital vorab, hält die Bilanz schlank und tauscht die Geräte nach drei Jahren. Ein Mittelständler mit hoher Liquidität kauft eine langlebige Produktionsanlage per Kredit, weil das über die Nutzungsdauer günstiger ist.",
     "n": [
       [
@@ -489,6 +491,10 @@ TERMS.push(...[
       [
         "Warum leasen Unternehmen trotz höherer Gesamtkosten?",
         "Liquidität bleibt erhalten, Bilanz bleibt schlank (EK-Quote), Kosten sind planbar, Technik bleibt aktuell."
+      ],
+      [
+        "Gilt der Bilanzvorteil des Leasings auch nach IFRS?",
+        "Nein. Nach IFRS 16 aktiviert der Leasingnehmer grundsätzlich ein Nutzungsrecht und passiviert die Leasingverbindlichkeit; ausgenommen sind nur kurzfristige Verträge und geringwertige Güter. Der Bilanzvorteil besteht also vor allem im HGB-Abschluss."
       ]
     ],
     "kp": [
@@ -525,8 +531,8 @@ TERMS.push(...[
     "id": "insolvenzgruende",
     "t": "Insolvenzgründe (Zahlungsunfähigkeit, Überschuldung)",
     "c": "finanzierung",
-    "d": "Die Insolvenzordnung kennt drei Eröffnungsgründe. Zahlungsunfähigkeit (§ 17 InsO): Fällige Zahlungspflichten können nicht erfüllt werden; eine Liquiditätslücke von 10 % oder mehr, die nicht innerhalb von drei Wochen geschlossen werden kann, gilt nach der Rechtsprechung in der Regel als Zahlungsunfähigkeit. Drohende Zahlungsunfähigkeit (§ 18 InsO): Deswegen kann nur der Schuldner selbst einen Antrag stellen. Überschuldung (§ 19 InsO, nur bei juristischen Personen und haftungsbeschränkten Gesellschaften): Das Vermögen deckt die Verbindlichkeiten nicht mehr, und die Fortführung ist in den nächsten 12 Monaten nicht überwiegend wahrscheinlich. Bei Zahlungsunfähigkeit oder Überschuldung muss die Geschäftsführung einer GmbH oder AG ohne schuldhaftes Zögern, spätestens nach drei bzw. sechs Wochen, Insolvenz beantragen (§ 15a InsO); sonst drohen persönliche Haftung und Strafbarkeit.",
-    "k": "Insolvenzgründe sind Zahlungsunfähigkeit, drohende Zahlungsunfähigkeit (nur Eigenantrag) und – bei Kapitalgesellschaften – Überschuldung; bei Zahlungsunfähigkeit und Überschuldung besteht eine Antragspflicht.",
+    "d": "Die Insolvenzordnung kennt drei Eröffnungsgründe. Zahlungsunfähigkeit (§ 17 InsO): Fällige Zahlungspflichten können nicht erfüllt werden; eine Liquiditätslücke von 10 % oder mehr, die nicht innerhalb von drei Wochen geschlossen werden kann, gilt nach der Rechtsprechung in der Regel als Zahlungsunfähigkeit. Drohende Zahlungsunfähigkeit (§ 18 InsO): Der Schuldner wird voraussichtlich nicht in der Lage sein, bestehende Zahlungspflichten bei Fälligkeit zu erfüllen (Prognosezeitraum in der Regel 24 Monate); deswegen kann nur der Schuldner selbst einen Antrag stellen. Überschuldung (§ 19 InsO, nur bei juristischen Personen und haftungsbeschränkten Gesellschaften): Das Vermögen deckt die Verbindlichkeiten nicht mehr, und die Fortführung ist in den nächsten 12 Monaten nicht überwiegend wahrscheinlich. Bei Zahlungsunfähigkeit oder Überschuldung muss die Geschäftsführung einer GmbH oder AG ohne schuldhaftes Zögern, spätestens nach drei bzw. sechs Wochen, Insolvenz beantragen (§ 15a InsO); sonst drohen persönliche Haftung und Strafbarkeit.",
+    "k": "Insolvenzgründe sind Zahlungsunfähigkeit, drohende Zahlungsunfähigkeit (nur Eigenantrag) und – bei juristischen Personen und haftungsbeschränkten Gesellschaften – Überschuldung; bei Zahlungsunfähigkeit und Überschuldung besteht für deren Geschäftsleitung eine Antragspflicht.",
     "x": "Ein Onlinehändler hat 400.000 € fällige Rechnungen, aber nur 300.000 € verfügbar und kann die Lücke von 25 % auch nicht innerhalb von drei Wochen schließen. Er ist zahlungsunfähig; die Geschäftsführung der GmbH muss unverzüglich, spätestens nach drei Wochen, Insolvenz anmelden.",
     "n": [
       [
@@ -611,6 +617,68 @@ TERMS.push(...[
       "Kapitalwertrechnung",
       "Cashflow",
       "Leverage-Effekt"
+    ]
+  },
+  {
+    "id": "innen-und-aussenfinanzierung",
+    "t": "Innen- und Außenfinanzierung",
+    "c": "finanzierung",
+    "f": 1,
+    "d": "Die Einteilung der Finanzierung nach der Herkunft des Kapitals. Außenfinanzierung: Kapital fließt von außen zu – als Beteiligungsfinanzierung (Einlagen der Eigentümer), Kreditfinanzierung (Fremdkapital von Gläubigern) oder Subventionen. Innenfinanzierung: Die Mittel stammen aus dem Umsatzprozess – Selbstfinanzierung aus einbehaltenen Gewinnen, Finanzierung aus Abschreibungsgegenwerten und aus Rückstellungen (z. B. Pensionsrückstellungen) sowie durch Vermögensumschichtung (z. B. Verkauf nicht betriebsnotwendiger Anlagen, Factoring). Quer dazu steht die Einteilung nach der Rechtsstellung der Kapitalgeber: Eigen- oder Fremdfinanzierung.",
+    "k": "Außenfinanzierung holt Kapital von Eigentümern, Gläubigern oder dem Staat; Innenfinanzierung schöpft es aus den Umsatzerlösen (einbehaltene Gewinne, Abschreibungs- und Rückstellungsgegenwerte).",
+    "x": "Ein Onlinehändler behält von 400.000 € Jahresgewinn 150.000 € ein (Selbstfinanzierung) und reinvestiert die über die Preise verdienten Abschreibungen auf seine Lagertechnik (Finanzierung aus Abschreibungen). Für ein neues Lager nimmt er zusätzlich einen Bankkredit auf (Außen- und Fremdfinanzierung).",
+    "tip": "Mit der Vier-Felder-Matrix antworten: Herkunft (innen/außen) × Rechtsstellung (Eigen-/Fremdkapital). Selbstfinanzierung = innen und eigen, Bankkredit = außen und fremd, Rückstellungen = innen und fremd.",
+    "n": [
+      [
+        "Was ist der Lohmann-Ruchti-Effekt (Kapazitätserweiterungseffekt)?",
+        "Werden die über die Preise verdienten Abschreibungen sofort in gleichartige Anlagen reinvestiert, wächst die Zahl der Anlagen und damit die Periodenkapazität, ohne dass neues Kapital zugeführt wird. Voraussetzung ist, dass die Abschreibungen tatsächlich über die Umsatzerlöse verdient werden."
+      ],
+      [
+        "Warum zählt die Finanzierung aus Rückstellungen zur Innenfinanzierung?",
+        "Rückstellungen mindern als Aufwand den ausgewiesenen Gewinn und damit Steuern und Ausschüttungen, führen aber erst später zu Auszahlungen. Bis dahin bleiben die Mittel im Unternehmen – besonders lange bei Pensionsrückstellungen. Bilanziell sind sie Fremdkapital, also Innen- und Fremdfinanzierung zugleich."
+      ],
+      [
+        "Was unterscheidet offene und stille Selbstfinanzierung?",
+        "Bei der offenen Selbstfinanzierung wird der Gewinn ausgewiesen und in die Gewinnrücklagen eingestellt. Bei der stillen Selbstfinanzierung entstehen durch Bewertungsspielräume (z. B. Unterbewertung von Aktiva) stille Reserven; der ausgewiesene Gewinn sinkt, Steuern werden aufgeschoben."
+      ]
+    ],
+    "kp": [
+      "Einteilung nach der Herkunft des Kapitals",
+      "Außen: Beteiligung, Kredit, Subventionen",
+      "Innen: Selbstfinanzierung aus einbehaltenen Gewinnen",
+      "Innen: Gegenwerte aus Abschreibungen und Rückstellungen",
+      "Quer dazu: Eigen- vs. Fremdfinanzierung nach Rechtsstellung"
+    ],
+    "p": {
+      "a": "Einteilung nach Herkunft: Außenfinanzierung über Eigentümer, Gläubiger oder Staat; Innenfinanzierung aus dem Umsatzprozess – einbehaltene Gewinne, Abschreibungs- und Rückstellungsgegenwerte.",
+      "n": [
+        [
+          "Was ist der Lohmann-Ruchti-Effekt bei der Innenfinanzierung?",
+          "Reinvestierte Abschreibungsgegenwerte erhöhen die Zahl der Anlagen und damit die Kapazität, ohne dass neues Kapital zugeführt wird.",
+          [
+            [
+              "Welche Voraussetzung hat der Lohmann-Ruchti-Effekt?",
+              "Die Abschreibungen müssen über die Umsatzerlöse tatsächlich verdient und sofort in gleichartige Anlagen reinvestiert werden."
+            ]
+          ]
+        ],
+        [
+          "Warum ist Finanzierung aus Rückstellungen Innen- und Fremdfinanzierung zugleich?",
+          "Rückstellungen mindern als Aufwand den Gewinn, führen aber erst später zu Auszahlungen; bilanziell sind sie Fremdkapital."
+        ],
+        [
+          "Wie ordnet man Selbstfinanzierung und Bankkredit in die Finanzierungsmatrix ein?",
+          "Selbstfinanzierung: innen und eigen. Bankkredit: außen und fremd. Rückstellungen: innen und fremd."
+        ]
+      ]
+    },
+    "r": [
+      "Eigenfinanzierung",
+      "Fremdfinanzierung",
+      "Abschreibung",
+      "Rücklagen vs. Rückstellungen",
+      "Factoring",
+      "Cashflow"
     ]
   }
 ]);

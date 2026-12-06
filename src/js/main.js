@@ -3,9 +3,11 @@
 document.addEventListener('keydown',e=>{
   const r=e.target.closest && e.target.closest('[role="radio"]'); if(!r) return;
   if(!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key)) return;
-  const list=[...r.closest('[role="radiogroup"]').querySelectorAll('[role="radio"]')];
+  const g=r.closest('[role="radiogroup"]'); if(!g) return;
+  /* Gesperrte Optionen (z. B. „Schwachstellen“ ohne Schwachstellen) überspringen – sonst bleibt die Pfeiltaste daran hängen */
+  const list=[...g.querySelectorAll('[role="radio"]')].filter(x=>x===r || !x.disabled);
   const i=list.indexOf(r)+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:-1);
-  const n=list[(i+list.length)%list.length]; e.preventDefault(); n.click();
+  const n=list[(i+list.length)%list.length]; e.preventDefault(); if(n===r) return; n.click();
   const root=r.closest('.view')||document; const again=root.querySelector(`[role="radio"][data-src="${n.dataset.src}"]`); if(again) again.focus();
 });
 
@@ -18,10 +20,23 @@ window.addEventListener('error',()=>{
 
 /* ================= ÄNDERUNGEN AUS ANDEREM TAB ================= */
 function onExternalChange(){
-  if(!current || document.body.classList.contains('in-session') || $('#overlayRoot .sheet-backdrop:not(.closing)')) return;
+  if(!current || document.body.classList.contains('in-session') || $('#overlayRoot .sheet-backdrop:not(.closing)')) return false;
   if(current.id==='lernen') Learn.refreshAll();
   else if(current.id==='start' || current.id==='fortschritt') current.render({keepScroll:true, focus:false});
+  return true;
 }
+/* ================= NEUER TAG BEI OFFENER APP =================
+   Auf dem iPad bleibt die installierte App oft tagelang geöffnet. Kommt sie nach Mitternacht wieder nach vorn,
+   zeigen Start, Fortschritt und Lernen sonst noch „Heute dran“, Fälligkeiten und Lerntage von gestern. */
+let shownDay=null;
+function refreshIfNewDay(){
+  const d=today(); if(shownDay===null){ shownDay=d; return; }
+  if(d===shownDay) return;
+  if(onExternalChange()) shownDay=d; // sonst beim nächsten Fokus/Zurückholen erneut versuchen
+}
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') refreshIfNewDay(); });
+window.addEventListener('pageshow',e=>{ if(e.persisted) refreshIfNewDay(); });
+window.addEventListener('focus',refreshIfNewDay);
 /* ================= START DER APP ================= */
 (function init(){
   document.documentElement.lang='de';
@@ -49,6 +64,7 @@ function onExternalChange(){
   else if(!S.settings.onboarded && !Object.keys(S.cards).length) setTimeout(()=>openOnboarding(0),250);
   registerOffline();
   requestPersistence();
+  shownDay=today();
 })();
 
 /* ================= OFFLINE & DAUERHAFTER SPEICHER ================= */

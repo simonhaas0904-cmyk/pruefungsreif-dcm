@@ -7,7 +7,7 @@
             560–1023 px schmale Leiste: Symbol über Beschriftung (iPad hochkant, Split View)
             < 560 px   Hinweis statt App (Handy wird nicht unterstützt)
    Bausteine für die Bereiche (siehe docs/WEB-LAYOUT.md):
-     .page-head   Titel links, Aktionen rechts
+     .view-head   Titel links, Aktionen rechts (.page-actions)
      .wgrid       12-Spalten-Raster; Kinder mit .c-3/.c-4/.c-5/.c-6/.c-7/.c-8/.c-12
      .wcard       Inhaltsfläche mit Kopf (.wcard-head: h2 + optionale Aktion)
      .focus-col   ruhige, mittige Spalte für Lern-/Prüfungssitzungen
@@ -66,7 +66,7 @@ body::before{content:"";position:fixed;z-index:-1;top:0;bottom:0;left:0;width:ma
 #main:focus-visible{outline:none}
 
 /* Seitenkopf: Titel links, Aktionen rechts */
-.view-head,.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s5);margin:0 0 var(--s6);flex-wrap:wrap}
+.view-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s5);margin:0 0 var(--s6);flex-wrap:wrap}
 .view-title{font-size:var(--fs-large)}
 .view-lead{max-width:72ch}
 .page-actions{display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap}
@@ -104,9 +104,10 @@ body::before{content:"";position:fixed;z-index:-1;top:0;bottom:0;left:0;width:ma
 .toast{left:calc(50% + var(--side-w) / 2);top:var(--s5);bottom:auto}
 .toast.out{transform:translate(-50%,-8px)}
 
-/* ---------- Kein Handy: Hinweis unter 560 px ---------- */
+/* ---------- Kein Handy: Hinweis unter 560 px auf Touch-Geräten ----------
+   Nur bei grobem Zeiger (Handy): Wer am Laptop auf 200 % vergrößert, landet auch unter 560 px und soll die App behalten. */
 .device-hint{display:none}
-@media (max-width:559px){
+@media (max-width:559px) and (pointer:coarse){
   .app,#overlayRoot,.skip{display:none!important}
   .device-hint{display:flex;flex-direction:column;justify-content:center;gap:var(--s3);min-height:100vh;min-height:100dvh;padding:var(--s6);max-width:30rem;margin:0 auto}
   .device-hint svg{width:56px;height:56px;margin-bottom:var(--s3)}

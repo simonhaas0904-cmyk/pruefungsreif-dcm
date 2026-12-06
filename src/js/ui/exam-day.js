@@ -121,7 +121,8 @@ function openStudyPlan(){
     const t=$('#spH',body).value+':'+$('#spM',body).value; S.settings.planTime=t; save();
     const ics=buildStudyPlanICS(t), st=$('#spStatus',body);
     if(!ics){ st.textContent='Wähle zuerst einen Prüfungstermin in der Zukunft.'; return; }
-    st.textContent = (await offerFile('pruefungsreif-lernplan.ics', ics, 'text/calendar'))===true ? 'Datei erstellt – öffne sie, um die Termine in deinen Kalender zu übernehmen.' : 'Hier lässt sich keine Datei speichern. Öffne die App direkt im Browser.';
+    const res=await offerFile('pruefungsreif-lernplan.ics', ics, 'text/calendar');
+    st.textContent = res===true ? 'Datei erstellt – öffne sie, um die Termine in deinen Kalender zu übernehmen.' : res==='declined' ? 'Speichern abgebrochen.' : 'Hier lässt sich keine Datei speichern. Öffne die App direkt im Browser.';
   });
   openSheet('Lernplan in den Kalender', body);
 }

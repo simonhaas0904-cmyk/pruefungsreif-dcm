@@ -93,7 +93,7 @@ TERMS.push(...[
     "t": "BCG-Matrix",
     "c": "strategie",
     "f": 2,
-    "d": "Eine Portfolio-Analyse der Boston Consulting Group, die Geschäftseinheiten nach Marktwachstum und relativem Marktanteil einteilt: Stars (hohes Wachstum, hoher Marktanteil) benötigen Investitionen, Cash Cows (geringes Wachstum, hoher Marktanteil) erwirtschaften stabile Erträge, Question Marks sind unsicher, und Poor Dogs werden meist eliminiert. Das Modell dient der Portfoliosteuerung eines diversifizierten Unternehmens.",
+    "d": "Eine Portfolio-Analyse der Boston Consulting Group, die Geschäftseinheiten nach Marktwachstum und relativem Marktanteil einteilt: Question Marks (hohes Wachstum, niedriger Marktanteil) sind unsicher und brauchen eine Entscheidung zwischen Investition und Rückzug, Stars (hohes Wachstum, hoher Marktanteil) benötigen Investitionen, Cash Cows (geringes Wachstum, hoher Marktanteil) erwirtschaften Mittelüberschüsse, mit denen Stars und Question Marks finanziert werden, und Poor Dogs (geringes Wachstum, niedriger Marktanteil) werden meist desinvestiert. Das Modell dient der Portfoliosteuerung eines diversifizierten Unternehmens.",
     "x": "Bei einem Konsumgüterkonzern wäre eine etablierte, margenstarke Waschmittelmarke mit stagnierendem Markt eine Cash Cow, deren Erträge in ein wachstumsstarkes, aber noch defizitäres neues Reinigungsmittel (Question Mark) reinvestiert werden.",
     "n": [
       [
@@ -190,6 +190,7 @@ TERMS.push(...[
   },
   {
     "id": "circular-economy",
+    "chk": "2026-12",
     "t": "Circular Economy",
     "c": "strategie",
     "r": ["ESG / Sustainable Commerce", "Retourenmanagement", "Allmende / Tragödie der Allmende"],
@@ -203,6 +204,10 @@ TERMS.push(...[
       [
         "Welche Geschäftsmodelle unterstützen die Circular Economy?",
         "Beispiele sind Product-as-a-Service (Nutzen statt Besitzen, z. B. Leasing von Geräten), Second-Hand- und Refurbishment-Plattformen sowie Rücknahme- und Reparaturservices. Grenzen sind höhere Logistik- und Prüfkosten sowie mögliche Rebound-Effekte, wenn Einsparungen zu Mehrkonsum führen."
+      ],
+      [
+        "Welche Rechtsvorgaben fördern die Kreislaufwirtschaft in der EU?",
+        "Ökodesign-VO (EU) 2024/1781: Haltbarkeit, Reparierbarkeit, Produktpass; seit 19.07.2026 Vernichtungsverbot für unverkaufte Kleidung und Schuhe großer Unternehmen. Recht auf Reparatur (RL (EU) 2024/1799, seit 31.07.2026): Hersteller reparieren auch nach der Gewährleistung; Reparatur statt Ersatz verlängert sie um 12 Monate."
       ]
     ],
     "p": {
@@ -221,6 +226,10 @@ TERMS.push(...[
               "Höhere Logistik- und Prüfkosten sowie Rebound-Effekte, wenn Einsparungen zu Mehrkonsum führen."
             ]
           ]
+        ],
+        [
+          "Welche EU-Vorgaben fördern die Circular Economy?",
+          "Ökodesign-Verordnung (Reparierbarkeit, Produktpass, Vernichtungsverbot für Textilien seit 19.07.2026) und Recht auf Reparatur seit 31.07.2026."
         ]
       ]
     },
@@ -263,6 +272,8 @@ TERMS.push(...[
   },
   {
     "id": "esg-sustainable-commerce",
+    "chk": "2026-12",
+    "w": "CSRD: Die EU-Änderung (Richtlinie (EU) 2026/470) ist beschlossen, die deutsche Umsetzung ins HGB stand Ende 2026 noch aus. Vor der Prüfung den Stand des CSRD-Umsetzungsgesetzes prüfen.",
     "t": "ESG / Sustainable Commerce",
     "c": "strategie",
     "f": 1,
@@ -270,11 +281,11 @@ TERMS.push(...[
     "n": [
       [
         "Was ist die CSRD?",
-        "Die EU-Richtlinie zur Nachhaltigkeitsberichterstattung, die Unternehmen zu standardisierten ESG-Berichten verpflichtet (Umfang und Zeitplan wurden zuletzt politisch überarbeitet)."
+        "Die Corporate Sustainability Reporting Directive verlangt Nachhaltigkeitsberichte nach den ESRS – seit dem Omnibus-Paket (RL (EU) 2026/470) nur noch bei über 1.000 Beschäftigten und 450 Mio. € Umsatz. Bis zur HGB-Umsetzung berichten nur bisher erfasste große kapitalmarktorientierte Unternehmen (altes Recht)."
       ],
       [
         "Was ist Greenwashing?",
-        "Ein Unternehmen stellt sich nachhaltiger dar, als es ist; neue EU-Regeln verbieten pauschale, unbelegte Umweltaussagen."
+        "Ein Unternehmen stellt sich nachhaltiger dar, als es ist. Seit 27.09.2026 verbietet das UWG (Umsetzung der EU-Richtlinie Empowering Consumers) pauschale, unbelegte Umweltaussagen wie „umweltfreundlich“ und Klimaneutralitätswerbung, die nur auf Kompensation beruht."
       ]
     ],
     "kp": [
@@ -288,11 +299,11 @@ TERMS.push(...[
       "n": [
         [
           "Was ist die CSRD im Zusammenhang mit ESG?",
-          "EU-Richtlinie zur Nachhaltigkeitsberichterstattung, die standardisierte ESG-Berichte verlangt; Umfang und Zeitplan wurden zuletzt politisch überarbeitet."
+          "EU-Pflicht zum Nachhaltigkeitsbericht nach ESRS; seit dem Omnibus 2026 nur für Unternehmen mit über 1.000 Beschäftigten und 450 Mio. € Umsatz."
         ],
         [
           "Was ist Greenwashing im Sustainable Commerce?",
-          "Sich nachhaltiger darstellen, als man ist; neue EU-Regeln verbieten pauschale, unbelegte Umweltaussagen."
+          "Sich nachhaltiger darstellen, als man ist; seit 27.09.2026 verbietet das UWG pauschale, unbelegte Umweltaussagen und „klimaneutral“ allein durch Kompensation."
         ],
         [
           "Wie sieht Sustainable Commerce bei einem Modehändler konkret aus?",
@@ -302,7 +313,10 @@ TERMS.push(...[
     },
     "r": [
       "Circular Economy",
-      "Megatrends"
+      "Megatrends",
+      "Corporate Social Responsibility (CSR)",
+      "Greenwashing-Verbot (EU-Richtlinie Empowering Consumers)",
+      "Lieferkettengesetz (LkSG) und EU-Lieferkettenrichtlinie (CSDDD)"
     ],
     "x": "Ein Modehändler bietet einen Second-Hand-Bereich an, versendet in Mehrwegverpackungen und berichtet über die CO2-Emissionen seiner Lieferkette – und muss darauf achten, dass Aussagen wie „klimaneutral“ belegbar sind."
   },
@@ -387,8 +401,8 @@ TERMS.push(...[
     "t": "Five Forces (Porter)",
     "c": "strategie",
     "r": ["Wettbewerbsstrategie nach Porter", "Marktformen", "PESTEL-Analyse", "Digitale Plattformen"],
-    "d": "Ein Analysemodell zur Beurteilung der Branchenattraktivität anhand fünf Wettbewerbskräften: Rivalität unter bestehenden Anbietern, Bedrohung durch neue Anbieter, Bedrohung durch Substitute, Verhandlungsmacht der Lieferanten und der Abnehmer. Je stärker diese Kräfte ausgeprägt sind, desto geringer ist tendenziell die durchschnittliche Branchenrentabilität.",
-    "x": "Im deutschen Lebensmitteleinzelhandel ist die Rivalität unter Anbietern hoch, die Verhandlungsmacht großer Markenhersteller ebenfalls, während die Bedrohung durch neue Anbieter wegen hoher Kapital- und Logistikanforderungen eher gering ist – zusammen erklärt das die niedrigen Handelsmargen der Branche.",
+    "d": "Ein Analysemodell von Michael Porter zur Beurteilung der Branchenattraktivität anhand von fünf Wettbewerbskräften: Rivalität unter bestehenden Anbietern, Bedrohung durch neue Anbieter, Bedrohung durch Substitute, Verhandlungsmacht der Lieferanten und der Abnehmer. Je stärker diese Kräfte ausgeprägt sind, desto geringer ist tendenziell die durchschnittliche Branchenrentabilität.",
+    "x": "Im deutschen Lebensmitteleinzelhandel ist die Rivalität zwischen den wenigen großen Gruppen (Edeka, Rewe, Schwarz-Gruppe, Aldi) sehr hoch, und preissensible Kunden wechseln leicht den Laden. Lieferanten haben nur mit starken Marken Verhandlungsmacht, neue Anbieter scheitern meist an Kapital- und Logistikanforderungen – die harte Rivalität und die Preissensibilität erklären die niedrigen Handelsmargen.",
     "n": [
       [
         "Wie grenzt sich das Five-Forces-Modell von der PESTEL-Analyse ab?",
@@ -418,7 +432,7 @@ TERMS.push(...[
         ],
         [
           "Wie würden Sie die Five Forces für den Lebensmitteleinzelhandel einschätzen?",
-          "Hohe Rivalität und Macht großer Markenhersteller, geringe Bedrohung durch Neue wegen Kapital- und Logistikhürden – erklärt niedrige Margen."
+          "Sehr hohe Rivalität weniger großer Gruppen, preissensible Kunden, Lieferantenmacht nur bei starken Marken, kaum Neueintritte – erklärt niedrige Margen."
         ]
       ]
     },
@@ -461,7 +475,7 @@ TERMS.push(...[
     "t": "Long Tail",
     "c": "strategie",
     "r": ["Sortimentspolitik (Breite & Tiefe)", "Plattformökonomie", "SEO / SEA"],
-    "d": "Ein Phänomen, bei dem im Onlinehandel durch geringe Lagerkosten viele Nischenprodukte mit geringem Einzelabsatz in Summe einen erheblichen Umsatzanteil erzielen. Während stationäre Geschäfte meist nur Bestseller führen können, ermöglicht der Onlinehandel auch den profitablen Verkauf vieler Nischenartikel, z. B. bei Streaming-Diensten.",
+    "d": "Ein von Chris Anderson (2004) beschriebenes Phänomen, bei dem im Onlinehandel durch geringe Lager- und Regalkosten viele Nischenprodukte mit geringem Einzelabsatz in Summe einen erheblichen Umsatzanteil erzielen. Während stationäre Geschäfte meist nur Bestseller führen können, ermöglicht der Onlinehandel auch den profitablen Verkauf vieler Nischenartikel, z. B. bei Streaming-Diensten.",
     "x": "Ein Streaming-Anbieter verdient nicht nur an den paar Blockbustern, sondern in Summe erheblich auch an tausenden Nischenfilmen, die jeweils nur selten, aber durchgängig abgerufen werden – ein stationärer Kiosk könnte all diese Titel gar nicht auf Lager halten.",
     "n": [
       [
@@ -581,7 +595,7 @@ TERMS.push(...[
     "c": "strategie",
     "f": 1,
     "d": "Ein Analyseinstrument zur Untersuchung des Makroumfelds eines Unternehmens: Political (Gesetzgebung), Economic (Konjunktur), Social (demografischer Wandel), Technological (Digitalisierung), Environmental (Klimawandel) und Legal (Regulierung). Sie identifiziert externe Chancen und Risiken außerhalb der direkten Kontrolle des Unternehmens.",
-    "x": "Für ein E-Auto-Unternehmen wären steigende CO2-Regularien (Political/Legal), Kaufprämien (Economic), wachsendes Umweltbewusstsein (Social), Fortschritte bei Batterietechnik (Technological) und der Klimawandel selbst (Environmental) relevante Faktoren.",
+    "x": "Für ein E-Auto-Unternehmen wären CO2-Flottengrenzwerte der EU (Political/Legal), Kaufprämien und Förderprogramme (Political), Strompreise und Zinsen für Autokredite (Economic), wachsendes Umweltbewusstsein (Social), Fortschritte bei Batterietechnik (Technological) und der Klimawandel selbst (Environmental) relevante Faktoren.",
     "n": [
       [
         "Wie hängt PESTEL mit SWOT zusammen?",
@@ -921,6 +935,7 @@ TERMS.push(...[
   },
   {
     "id": "corporate-social-responsibility",
+    "chk": "2026-12",
     "t": "Corporate Social Responsibility (CSR)",
     "c": "strategie",
     "d": "CSR bezeichnet die freiwillige Verantwortung von Unternehmen für die Auswirkungen ihres Handelns auf Gesellschaft und Umwelt – über gesetzliche Pflichten hinaus. Sie umfasst drei Dimensionen (ökonomisch, ökologisch, sozial, „Triple Bottom Line“) und reicht vom Kerngeschäft (faire Lieferketten, Klimaziele, gute Arbeitsbedingungen) bis zu Engagement außerhalb des Kerngeschäfts (Spenden, Corporate Volunteering). Abgrenzung: ESG ist der Blick von Investoren auf messbare Kriterien (Environmental, Social, Governance), die Nachhaltigkeitsberichterstattung (CSRD) ist die gesetzliche Berichtspflicht. Glaubwürdig ist CSR, wenn sie im Kerngeschäft verankert ist; reine Imagemaßnahmen gelten als Greenwashing.",
@@ -934,6 +949,10 @@ TERMS.push(...[
       [
         "Wie hängen CSR und ESG zusammen?",
         "CSR beschreibt die Verantwortung aus Sicht des Unternehmens, ESG die Bewertung dieser Leistung durch Investoren anhand messbarer Kriterien."
+      ],
+      [
+        "Ist CSR wirklich rein freiwillig?",
+        "Klassisch ja, doch die EU-Kommission definiert CSR seit 2011 schlicht als Verantwortung von Unternehmen für ihre Auswirkungen auf die Gesellschaft – ohne das Wort „freiwillig“. Teile sind inzwischen Pflicht geworden, etwa Sorgfaltspflichten nach dem LkSG oder die Nachhaltigkeitsberichterstattung nach der CSRD."
       ]
     ],
     "p": {
@@ -961,7 +980,8 @@ TERMS.push(...[
     },
     "r": [
       "ESG / Sustainable Commerce",
-      "Lieferkettengesetz (LkSG) und EU-Lieferkettenrichtlinie (CSDDD)"
+      "Lieferkettengesetz (LkSG) und EU-Lieferkettenrichtlinie (CSDDD)",
+      "Greenwashing-Verbot (EU-Richtlinie Empowering Consumers)"
     ],
     "en": 1
   }

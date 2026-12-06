@@ -44,6 +44,8 @@ function showAbbrPop(el){
   const had=document.querySelector('.abbr-pop'), same=had && had.dataset.for===el.dataset.abbr; closeAbbrPop(); if(same) return;
   const k=el.dataset.abbr, p=h(`<div class="abbr-pop" role="note" data-for="${esc(k)}"><b>${esc(k)}</b>${esc(ABBR[k]||APP_HELP[k]||'')}</div>`);
   document.body.appendChild(p);
+  /* Der ?-Knopf trägt nur die Frage als Namen: Erklärung für Screenreader ansagen (Abkürzungen haben sie schon im aria-label) */
+  if(el.classList.contains('help-tip') && APP_HELP[k]){ const lr=document.getElementById('toastRegion'); if(lr) lr.textContent=k+': '+APP_HELP[k]; }
   const r=el.getBoundingClientRect(), w=p.offsetWidth, x=Math.max(16, Math.min(window.innerWidth-w-16, r.left+r.width/2-w/2));
   p.style.left=(x+window.scrollX)+'px'; p.style.top=(r.bottom+window.scrollY+6)+'px';
 }
@@ -55,7 +57,7 @@ document.addEventListener('keydown',e=>{
 },true);
 window.addEventListener('scroll',()=>closeAbbrPop(),{passive:true});
 function openGlossary(){
-  const keys=Object.keys(ABBR).sort((a,b)=>a.localeCompare(b,'de',{sensitivity:'base'}));
+  const keys=Object.keys(ABBR).sort((a,b)=>deCompare(a,b));
   const body=h(`<div class="gl">
     <div class="gl-tools"><p class="fine">Die wichtigsten Abkürzungen aus den Antworten. In den Antworten sind sie beim ersten Vorkommen gepunktet unterstrichen.</p>
       <div class="gl-search"><label class="sr-only" for="glQ">Abkürzungen durchsuchen</label>${ico('search')}<input type="search" id="glQ" placeholder="Abkürzung oder Begriff suchen" autocomplete="off" spellcheck="false"></div>

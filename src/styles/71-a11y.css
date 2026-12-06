@@ -1,0 +1,30 @@
+/* ==========================================================================
+   BARRIEREFREIHEIT (G7) – letzte Schicht der Kaskade, bewusst schmal.
+   1. Weniger Bewegung: die Systemeinstellung gilt für alle Animationen und Übergänge, nicht nur für einzelne.
+   2. Zielgrößen: auf Touch-Geräten (iPad) mindestens 44 × 44 px; mit Maus bleibt die dichte Darstellung.
+   Kontrast-Korrekturen stehen direkt an den jeweiligen Regeln (gemessen nach WCAG 2.2 AA, hell und dunkel).
+   ========================================================================== */
+
+/* ---------- 1. Weniger Bewegung ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;animation-delay:0s!important;
+    transition-duration:1ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+}
+
+/* ---------- 2. Zielgrößen ---------- */
+.sheet-head .icon-btn{width:var(--tap);height:var(--tap)}
+.imp-code summary{display:flex;align-items:center;gap:var(--s2);min-height:var(--tap);list-style:none}
+.imp-code summary::-webkit-details-marker{display:none}
+.imp-code summary::before{content:"";flex:none;width:0;height:0;border-style:solid;border-width:4.5px 0 4.5px 7px;border-color:transparent transparent transparent currentColor;transition:transform var(--t-fast) var(--ease)}
+.imp-code[open] > summary::before{transform:rotate(90deg)}
+.help-tip::after{inset:-13px}   /* sichtbar 18 px, tippbar 44 px */
+@media (pointer:coarse){
+  #view-lernen .lrow{min-height:var(--tap)}
+  #view-lernen .filter-row .chip,#view-lernen #learnChips .chip{min-height:var(--tap)}
+  #view-start .sd-card .btn.sd-mini,#view-ueben #pQuit,#view-fortschritt #prWeak,.cx-card-entry .btn.small{min-height:var(--tap)}
+  .nb-node{min-height:var(--tap)}
+  .mini-list .link{display:inline-flex;align-items:center;min-height:var(--tap)}
+}
+
+/* Überschriften bekommen beim Bereichswechsel per Skript den Fokus (Screenreader-Ansage) – kein Rahmen, sie sind nicht bedienbar */
+[id^="title-"][tabindex="-1"]:focus{outline:none}

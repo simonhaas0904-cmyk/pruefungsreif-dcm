@@ -1,5 +1,4 @@
 /* ---------- Tags ---------- */
-.freq{font-size:var(--fs-caption);font-weight:var(--fw-semi);flex:none;color:var(--label);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lvl{font-size:var(--fs-caption);font-weight:var(--fw-semi);flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;color:var(--label-2)}
 /* Lernstand nie nur über Farbe: lernend = Ring, sicher = gefüllter Punkt (WCAG 1.4.1) */
 .lvl::before{content:"";width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:2px solid var(--label-3);background:transparent}

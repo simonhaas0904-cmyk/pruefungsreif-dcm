@@ -129,7 +129,7 @@ TERMS.push(...[
     "t": "Kanban",
     "c": "projekt",
     "r": ["Scrum", "Agilität", "Push- und Pull-Prinzip (Logistik)"],
-    "d": "Ein visuelles Steuerungssystem für Arbeitsabläufe mit Karten und Spalten (z. B. To-do, In Arbeit, Fertig), das den Workflow sichtbar macht. Das Prinzip stammt aus der Lean-Produktion; Work-in-Progress-Limits pro Spalte verhindern zu viele parallele Aufgaben, machen Engpässe sichtbar und erhöhen den Durchsatz.",
+    "d": "Ein visuelles Steuerungssystem für Arbeitsabläufe mit Karten und Spalten (z. B. To-do, In Arbeit, Fertig), das den Workflow sichtbar macht. Das Prinzip stammt aus dem Toyota-Produktionssystem (Taiichi Ohno), David J. Anderson übertrug es als Kanban-Methode auf Wissensarbeit; Work-in-Progress-Limits pro Spalte verhindern zu viele parallele Aufgaben, machen Engpässe sichtbar und erhöhen den Durchsatz.",
     "x": "Ein Content-Team eines Onlineshops visualisiert Produkttexte auf einem Board mit den Spalten „To-do“, „In Arbeit“, „Review“ und „Online“ und begrenzt „Review“ auf fünf Karten. Staut sich dort die Arbeit, wird sichtbar, dass die Freigabe der Engpass ist, und das Team hilft dort aus, statt neue Texte zu beginnen.",
     "n": [
       [
@@ -300,7 +300,7 @@ TERMS.push(...[
     "t": "Scrum",
     "c": "projekt",
     "r": ["Agilität", "Kanban", "Klassisches vs. Agiles Projektvorgehen", "Magisches Dreieck des Projektmanagements"],
-    "d": "Ein agiles Rahmenwerk (Scrum Guide 2020) mit drei Verantwortlichkeiten – Product Owner, Scrum Master und Developers –, festen Zeitboxen (Sprints von höchstens einem Monat) und fünf Events: Sprint, Sprint Planning, Daily Scrum, Sprint Review und Sprint Retrospective. Artefakte sind Product Backlog, Sprint Backlog und Inkrement. Aus dem priorisierten Product Backlog wählt das Scrum Team im Sprint Planning die Arbeit für den Sprint und legt ein Sprint-Ziel fest.",
+    "d": "Ein agiles Rahmenwerk (Scrum Guide 2020) mit drei Verantwortlichkeiten – Product Owner, Scrum Master und Developers –, festen Zeitboxen (Sprints von höchstens einem Monat) und fünf Events: Sprint, Sprint Planning, Daily Scrum, Sprint Review und Sprint Retrospective. Artefakte sind Product Backlog, Sprint Backlog und Inkrement, jeweils mit einem Commitment: Produktziel, Sprint-Ziel und Definition of Done. Aus dem priorisierten Product Backlog wählt das Scrum Team im Sprint Planning die Arbeit für den Sprint und legt ein Sprint-Ziel fest.",
     "x": "Ein Entwicklungsteam arbeitet in zweiwöchigen Sprints, trifft sich jeden Morgen zum 15-minütigen Daily Scrum und präsentiert am Ende jedes Sprints der Product Ownerin und den Stakeholdern ein nutzbares Inkrement im Sprint Review.",
     "n": [
       [

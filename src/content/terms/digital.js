@@ -52,7 +52,7 @@ TERMS.push(...[
     "t": "Big Data / 4Vs",
     "c": "digital",
     "r": ["Strukturierte und unstrukturierte Daten", "Predictive Analytics", "CRISP DM", "Datenschutz-Grundverordnung (DSGVO)"],
-    "d": "Große, komplexe Datenmengen, charakterisiert durch Volume (Menge), Velocity (Geschwindigkeit von Entstehung und Verarbeitung), Variety (Vielfalt der Formate) und Veracity (Verlässlichkeit/Qualität der Daten). Teils wird noch „Value“ als fünftes V ergänzt, das den wirtschaftlichen Nutzen der Daten betont.",
+    "d": "Große, komplexe Datenmengen, ursprünglich mit drei V (Doug Laney, 2001) und heute meist mit vier V beschrieben: Volume (Menge), Velocity (Geschwindigkeit von Entstehung und Verarbeitung), Variety (Vielfalt der Formate) und Veracity (Verlässlichkeit/Qualität der Daten). Teils wird noch „Value“ als fünftes V ergänzt, das den wirtschaftlichen Nutzen der Daten betont.",
     "x": "Die Kassendaten aller Filialen einer Handelskette in Echtzeit (Velocity), aus Text-, Bild- und Transaktionsdaten (Variety), im Terabyte-Bereich (Volume) mit teils fehlerhaften Einträgen (Veracity) sind ein typisches Beispiel für Big Data im Handel.",
     "n": [
       [
@@ -141,7 +141,7 @@ TERMS.push(...[
     "n": [
       [
         "Wie grenzt sich ein Digital Twin von einer klassischen Simulation ab?",
-        "Eine Simulation arbeitet mit einmalig gesetzten Annahmen, ein Digital Twin ist über einen laufenden Datenaustausch mit dem realen Objekt verbunden. In der Literatur wird teils zwischen Digital Model (kein automatischer Datenfluss), Digital Shadow (automatischer Fluss nur vom realen zum digitalen Objekt) und Digital Twin (beidseitig) unterschieden."
+        "Eine Simulation arbeitet mit einmalig gesetzten Annahmen, ein Digital Twin ist laufend mit dem realen Objekt verbunden. Teils unterscheidet man Digital Model (kein automatischer Datenfluss), Digital Shadow (automatisch nur real → digital) und Digital Twin (beidseitig)."
       ],
       [
         "Welche Voraussetzungen und Grenzen gibt es?",
@@ -273,13 +273,16 @@ TERMS.push(...[
   },
   {
     "id": "plattform-konomie",
+    "chk": "2026-12",
+    "w": "Plattformarbeitsrichtlinie (EU) 2024/2831: Umsetzungsfrist 02.12.2026 – vor der Prüfung prüfen, ob das deutsche Umsetzungsgesetz inzwischen beschlossen ist.",
     "t": "Plattformökonomie",
     "c": "digital",
     "d": "Die Plattformökonomie beschreibt die gesamtwirtschaftliche Seite: Wertschöpfung verlagert sich von linearen „Pipeline“-Modellen (herstellen und verkaufen) zu Plattformen, die den Austausch zwischen Dritten orchestrieren und dafür kaum eigene Vermögenswerte brauchen. Durch Netzwerkeffekte und geringe Grenzkosten entstehen oft „Winner takes all“-Märkte mit wenigen sehr großen Anbietern (Gatekeeper); deshalb reguliert die EU sie mit dem Digital Markets Act. Auch die Arbeitswelt verändert sich (Gig Economy, Plattformarbeit). Abgrenzung: „Digitale Plattformen“ beschreibt das einzelne Geschäftsmodell.",
     "x": "Ein Fahrdienst-Vermittler besitzt selbst keine Fahrzeuge, sondern verbindet Fahrer und Fahrgäste über eine digitale Plattform und verdient an jeder vermittelten Fahrt – der Wert entsteht im Netzwerk, nicht im Eigentum an Fahrzeugen.",
     "r": [
       "Digitale Plattformen",
-      "Digital Markets Act (DMA)"
+      "Digital Markets Act (DMA)",
+      "Netzwerkeffekt"
     ],
     "n": [
       [
@@ -288,7 +291,7 @@ TERMS.push(...[
       ],
       [
         "Welche Kritik gibt es an der Plattformarbeit?",
-        "Plattformbeschäftigte sind oft formal selbstständig, haben aber wenig Verhandlungsmacht und keine soziale Absicherung wie Arbeitnehmer (Risiko der Scheinselbstständigkeit). Die EU hat darauf mit der Plattformarbeitsrichtlinie reagiert, die unter bestimmten Voraussetzungen ein Arbeitsverhältnis vermuten lässt."
+        "Plattformbeschäftigte sind oft formal selbstständig, ohne Verhandlungsmacht und Absicherung (Scheinselbstständigkeit). Die RL (EU) 2024/2831 vermutet bei Steuerung und Kontrolle ein Arbeitsverhältnis, das die Plattform widerlegen muss, und regelt algorithmisches Management. Frist 02.12.2026, deutsches Gesetz offen."
       ]
     ],
     "p": {
@@ -304,7 +307,7 @@ TERMS.push(...[
           [
             [
               "Wie hat die EU auf die Probleme der Plattformarbeit reagiert?",
-              "Mit der Plattformarbeitsrichtlinie, die unter bestimmten Voraussetzungen ein Arbeitsverhältnis vermuten lässt."
+              "Plattformarbeitsrichtlinie (EU) 2024/2831: widerlegbare Vermutung eines Arbeitsverhältnisses, Regeln zum algorithmischen Management; Umsetzung bis 02.12.2026."
             ]
           ]
         ],
@@ -440,10 +443,11 @@ TERMS.push(...[
   },
   {
     "id": "cloud-computing-iaas-paas-saas-",
+    "chk": "2026-12",
     "t": "Cloud Computing (IaaS, PaaS, SaaS)",
     "c": "digital",
     "f": 2,
-    "d": "Die Bereitstellung von IT-Ressourcen (Rechenleistung, Speicher, Software) über das Internet nach Bedarf. Servicemodelle: IaaS (Infrastruktur, z. B. virtuelle Server), PaaS (Plattform zum Entwickeln und Betreiben eigener Anwendungen), SaaS (fertige Software, z. B. CRM oder Office 365). Bereitstellungsmodelle: Public, Private, Hybrid und Multi-Cloud. Vorteile: Skalierbarkeit, Pay-per-Use (OPEX statt CAPEX), schnelle Innovation, kein eigener Betrieb. Risiken: Vendor Lock-in, Abhängigkeit von US-Hyperscalern (Datensouveränität, CLOUD Act), DSGVO-Konformität, laufende Kosten bei schlechter Steuerung.",
+    "d": "Die Bereitstellung von IT-Ressourcen (Rechenleistung, Speicher, Software) über das Internet nach Bedarf. Servicemodelle: IaaS (Infrastruktur, z. B. virtuelle Server), PaaS (Plattform zum Entwickeln und Betreiben eigener Anwendungen), SaaS (fertige Software, z. B. CRM oder Microsoft 365). Bereitstellungsmodelle: Public, Private, Hybrid und Multi-Cloud. Vorteile: Skalierbarkeit, Pay-per-Use (OPEX statt CAPEX), schnelle Innovation, kein eigener Betrieb. Risiken: Vendor Lock-in, Abhängigkeit von US-Hyperscalern (Datensouveränität, CLOUD Act), DSGVO-Konformität, laufende Kosten bei schlechter Steuerung.",
     "x": "Ein Onlinehändler bucht für die Black-Week-Woche automatisch zusätzliche Server in der Cloud und gibt sie danach wieder ab – im eigenen Rechenzentrum müsste er diese Kapazität das ganze Jahr vorhalten.",
     "n": [
       [
@@ -453,6 +457,10 @@ TERMS.push(...[
       [
         "Was ist das Problem mit dem US CLOUD Act?",
         "US-Behörden können unter Umständen Zugriff auf Daten verlangen, die US-Anbieter auch in Europa speichern – ein Thema für Datensouveränität und DSGVO."
+      ],
+      [
+        "Wie geht die EU gegen den Vendor Lock-in in der Cloud vor?",
+        "Mit dem Data Act, der seit 12.09.2025 gilt: Cloud-Anbieter müssen den Wechsel zu einem anderen Anbieter ermöglichen, Kündigungs- und Übertragungsfristen einhalten und Wechselentgelte schrittweise abschaffen – ab 12.01.2027 dürfen sie dafür gar nichts mehr berechnen."
       ]
     ],
     "kp": [
@@ -494,6 +502,7 @@ TERMS.push(...[
   },
   {
     "id": "ki-und-der-arbeitsplatz-der-zukunft",
+    "chk": "2026-12",
     "t": "KI und der Arbeitsplatz der Zukunft",
     "c": "digital",
     "f": 1,
@@ -507,6 +516,10 @@ TERMS.push(...[
       [
         "Was sollten Unternehmen jetzt tun?",
         "Use Cases identifizieren, Mitarbeitende weiterbilden, Governance aufsetzen, Betriebsrat einbinden."
+      ],
+      [
+        "Welche Regeln gelten für KI am Arbeitsplatz?",
+        "Der AI Act verbietet Emotionserkennung am Arbeitsplatz seit 02.02.2025; KI für Recruiting oder Leistungsbewertung ist Hochrisiko-KI (Pflichten ab 02.12.2027). Der Betriebsrat bestimmt mit, wenn KI Verhalten oder Leistung überwachen kann (§ 87 Abs. 1 Nr. 6 BetrVG), und ist bei der Planung zu unterrichten (§ 90 BetrVG)."
       ]
     ],
     "kp": [
@@ -537,7 +550,8 @@ TERMS.push(...[
       "Generative AI / Large Language Models",
       "AI Agents / Agentic AI",
       "EU AI Act",
-      "Change Management"
+      "Change Management",
+      "Betriebsrat und Mitbestimmung (BetrVG)"
     ],
     "tip": "Gute Struktur für die offene Frage „Was macht KI mit dem Arbeitsplatz in 10 Jahren?“: 1) was automatisiert wird, 2) was neu entsteht, 3) was das für Unternehmen bedeutet (Weiterbildung, Governance), 4) ein konkretes Beispiel aus dem eigenen Unternehmen."
   },

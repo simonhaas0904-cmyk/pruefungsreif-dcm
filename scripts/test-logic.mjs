@@ -286,5 +286,51 @@ ok(!coreNoKp.length, `alle Kernthemen haben Kernpunkte (fehlen: ${coreNoKp.map(t
   ok(!C('caseWeakIds')().includes(id), 'Fall: in Üben gewusst → nicht mehr „im Fall unsicher“');
   A.S.settings.caseWeak = { [id]: d - 30 }; ok(!C('caseWeakIds')().includes(id), 'Fall: Vormerkung läuft nach drei Wochen ab'); }
 
+/* ---- Robustheit (Optimierungsrunde 12/2026) ---- */
+{ const C = n => vm.runInContext(n, ctx); const Store = C('Store'), KEY = C('STORE_KEY');
+  /* Unlesbarer Speicherstand: kein falscher „Speichern geht nicht“-Hinweis, Rohtext bleibt als Kopie erhalten */
+  mem.clear(); mem.set(KEY, '{"cards":{"x":'); Store.ok = true; fresh(); C('loadState')();
+  ok(Store.ok === true && mem.get(KEY + '_defekt') === '{"cards":{"x":' && Object.keys(A.S.cards).length === 0, 'kaputter Speicherstand: kein Speicher-Hinweis, Rohtext als Kopie gesichert');
+  mem.set(KEY, 'auch kaputt'); C('loadState')(); ok(mem.get(KEY + '_defekt') === '{"cards":{"x":', 'vorhandene Kopie wird nicht überschrieben');
+  mem.clear(); mem.set(KEY, JSON.stringify({ cards: { [core.id]: { b: 3, due: d, u: 1 } }, settings: { examDate: '2026-13-45x' } })); C('loadState')();
+  ok(A.S.cards[core.id].b === 3 && !mem.has(KEY + '_defekt'), 'gültiger Stand wird normal geladen');
+  /* Kaputter Prüfungstermin: kein „Noch NaN Tage“, Tagesziel wie ohne Termin */
+  for (const bad of ['2026-13-45x', 'abc', '2026-', '--', 42]) { A.S.settings.examDate = bad; const x = C('daysUntilExam')(); ok(x === null || Number.isFinite(x), `unlesbarer Prüfungstermin ${JSON.stringify(bad)} → ${x}`); }
+  A.S.settings.examDate = 'abc'; ok(C('daysUntilExam')() === null && A.dailyPlan().left === null, 'unlesbarer Termin zählt als kein Termin');
+  mem.clear(); fresh();
+  /* Store.set: klappt Schreiben wieder, verschwindet der Hinweis */
+  Store.ok = false; Store.set('__t', 1); ok(Store.ok === true, 'erfolgreiches Speichern hebt den Speicher-Hinweis auf'); mem.delete('__t'); }
+
+/* Sofortiges Abschließen einer fliegenden Karte (Beenden/Bereichswechsel während der Animation) folgt denselben Regeln */
+{ vm.runInContext('toast = () => {}', ctx);
+  const P = A.Practice, dc = P.drawCard, fin = P.finish; P.drawCard = () => {}; P.finish = () => {};
+  const setup = (g, help, kpOn) => { fresh(); P.cfg.noRate = false; P.queue = [rest.id, core.id]; P.idx = 0; P.results = []; P.retried = new Set(); P.revealed = true; P.busy = true; P.swipeT = 1; P.pendingG = g; P.help = help; P.kpOn = kpOn; P.deep = null; };
+  setup(3, 1, null); P.flushSwipe();
+  ok(P.results[0].g === 2 && P.results[0].help === 1 && A.S.cards[rest.id].b === 1 && P.idx === 1 && !P.busy, 'Abschließen während der Animation: nach „Ich hänge“ höchstens „Unsicher“');
+  setup(4, 0, [true, false, true]); P.flushSwipe(); ok(P.results[0].g === 3 && P.results[0].miss.join() === '1', 'Abschließen: „Sofort sicher“ mit fehlenden Kernpunkten zählt als „Gewusst“, fehlende Punkte gemerkt');
+  setup(1, 0, null); P.flushSwipe(); ok(P.queue.length === 3 && P.queue[2] === rest.id, 'Abschließen: „Nicht gewusst“ kommt am Rundenende wieder');
+  setup(3, 0, null); P.revealed = false; P.flushSwipe(); ok(P.results.length === 0 && !A.S.cards[rest.id], 'Abschließen ohne aufgedeckte Karte bewertet nichts');
+  P.drawCard = dc; P.finish = fin; P.queue = []; P.idx = 0; P.results = []; P.help = 0; P.kpOn = null; P.busy = false; P.swipeT = null; P.revealed = false; }
+
+/* Deutsche Sortierung: gemeinsamer Collator sortiert wie localeCompare(…, 'de', {sensitivity:'base'}) */
+{ const cmp = vm.runInContext('deCompare', ctx), titles = A.TERMS.map(t => t.t);
+  ok(JSON.stringify(titles.slice().sort(cmp)) === JSON.stringify(titles.slice().sort((a, b) => a.localeCompare(b, 'de', { sensitivity: 'base' }))), 'Lernen-Liste: Sortierung unverändert'); }
+
+/* Zeitumstellung und Mitternacht (Europe/Berlin): Tageszählung, Prüfungs-Countdown und Fälligkeit bleiben stimmig */
+{ const tz0 = process.env.TZ; process.env.TZ = 'Europe/Berlin';
+  vm.runInContext('globalThis.__RealDate = Date; globalThis.__fakeNow = (now) => { Date = class extends __RealDate { constructor(...a) { if (a.length) super(...a); else super(now); } static now() { return now; } }; };', ctx);
+  const at = s => vm.runInContext(`__fakeNow(${new Date(s).getTime()})`, ctx);
+  const T = () => vm.runInContext('today()', ctx), L = () => vm.runInContext('daysUntilExam()', ctx);
+  const cases = [['2026-03-28T23:59:00+01:00', '2026-03-29T00:01:00+01:00'], ['2026-03-29T00:30:00+01:00', '2026-03-29T23:30:00+02:00'],
+    ['2026-10-24T23:59:00+02:00', '2026-10-25T00:01:00+02:00'], ['2026-10-25T00:30:00+02:00', '2026-10-25T23:30:00+01:00'], ['2026-12-31T23:59:59+01:00', '2027-01-01T00:00:01+01:00']];
+  const same = [false, true, false, true, false];
+  cases.forEach(([a, b], i) => { at(a); const ta = T(); at(b); const tb = T(); ok(tb - ta === (same[i] ? 0 : 1), `Tageszählung ${a} → ${b}: ${tb - ta}`); });
+  fresh(); A.S.settings.examDate = '2026-03-30'; at('2026-03-29T23:30:00+02:00'); ok(L() === 1, 'Sommerzeit-Nacht: Prüfung morgen = 1 Tag');
+  at('2026-03-28T00:30:00+01:00'); ok(L() === 2, 'vor der Umstellung: 2 Tage');
+  A.S.settings.examDate = '2026-10-26'; at('2026-10-25T23:59:00+01:00'); ok(L() === 1 && T() + L() === vm.runInContext('today()', ctx) + 1, 'Winterzeit-Nacht: 1 Tag');
+  at('2026-10-26T00:00:30+01:00'); ok(L() === 0, 'nach Mitternacht am Prüfungstag: 0');
+  A.S.settings.examDate = '2026-10-20'; ok(L() === -6 && A.dailyPlan().newCards === 15, 'Prüfungstag in der Vergangenheit: Tagesziel wie ohne Termin');
+  vm.runInContext('Date = __RealDate', ctx); if (tz0 === undefined) delete process.env.TZ; else process.env.TZ = tz0; fresh(); }
+
 console.log(`${passes} Tests bestanden${fails ? ` · ${fails} fehlgeschlagen` : ''}`);
 process.exit(fails ? 1 : 0);

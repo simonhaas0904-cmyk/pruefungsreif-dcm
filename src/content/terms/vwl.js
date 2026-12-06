@@ -1,11 +1,12 @@
-/* Kategorie „vwl“ – 29 Karten. Format: siehe _init.js und docs/INHALTE.md */
+/* Kategorie „vwl“ – 31 Karten. Format: siehe _init.js und docs/INHALTE.md */
 TERMS.push(...[
   {
     "id": "gender-pay-gap",
+    "chk": "2026-12",
     "t": "Gender Pay Gap",
     "c": "vwl",
     "r": ["Diversity", "Mindestlohn", "Gehaltsverhandlung aus Arbeitgebersicht"],
-    "d": "Der statistische Unterschied im durchschnittlichen Bruttoverdienst zwischen Frauen und Männern. Der unbereinigte Gap vergleicht Durchschnittsverdienste ohne Berücksichtigung struktureller Unterschiede (z. B. Branche, Teilzeit), der bereinigte Gap kontrolliert dafür und zeigt näherungsweise die Lohnlücke bei vergleichbarer Tätigkeit.",
+    "d": "Der statistische Unterschied im durchschnittlichen Bruttoverdienst zwischen Frauen und Männern. Der unbereinigte Gap vergleicht Durchschnittsverdienste ohne Berücksichtigung struktureller Unterschiede (z. B. Branche, Teilzeit), der bereinigte Gap kontrolliert dafür und zeigt näherungsweise die Lohnlücke bei vergleichbarer Tätigkeit. Deutschland 2025 (Destatis, Bruttostundenverdienste): unbereinigt 16 %, bereinigt 6 %.",
     "x": "Angenommen, Frauen verdienen im Durchschnitt 20 € und Männer 25 € brutto pro Stunde: Der unbereinigte Gap beträgt (25 − 20) / 25 = 20 %. Arbeiten Frauen häufiger in Teilzeit und in niedriger entlohnten Branchen, fällt der bereinigte Gap nach Herausrechnen dieser Faktoren deutlich kleiner aus.",
     "n": [
       [
@@ -50,7 +51,8 @@ TERMS.push(...[
     "x": "Die Mietpreisbremse deckelt Neuvertragsmieten: Wohnungen werden günstiger, aber das Angebot wächst kaum, die Nachfrage übersteigt das Angebot – lange Schlangen bei Besichtigungen sind die Folge.",
     "r": [
       "Preisuntergrenze",
-      "Mindestlohn"
+      "Mindestlohn",
+      "Marktgleichgewicht (Angebot und Nachfrage)"
     ],
     "n": [
       [
@@ -141,8 +143,8 @@ TERMS.push(...[
     "id": "konjunktur-zyklus-",
     "t": "Konjunktur(-zyklus)",
     "c": "vwl",
-    "r": ["Konjunkturindikatoren", "Fiskalpolitik vs. Geldpolitik", "Konjunktur (Lage Ende 2026)"],
-    "d": "Die wellenförmige Schwankung der gesamtwirtschaftlichen Aktivität mit den Phasen Aufschwung, Boom, Abschwung und Rezession. Im Aufschwung steigen Produktion, Beschäftigung und Preise, in der Rezession sind sie am niedrigsten; Staat und Zentralbank versuchen über Fiskal- und Geldpolitik, diese Schwankungen zu glätten.",
+    "r": ["Konjunkturindikatoren", "Fiskalpolitik vs. Geldpolitik", "Konjunktur (Lage Ende 2026)", "Bruttoinlandsprodukt (BIP)"],
+    "d": "Die wellenförmige Schwankung der gesamtwirtschaftlichen Aktivität mit den Phasen Aufschwung, Boom, Abschwung und Rezession. Im Aufschwung steigen Produktion, Beschäftigung und Preise, im Boom sind die Kapazitäten ausgelastet, im Abschwung und in der Rezession schrumpft die Wirtschaftsleistung bis zum Tiefpunkt (Depression). Als „technische Rezession“ gelten zwei Quartale in Folge mit sinkendem realem BIP gegenüber dem Vorquartal. Staat und Zentralbank versuchen über Fiskal- und Geldpolitik, diese Schwankungen zu glätten.",
     "x": "Nach der Finanzkrise 2008/09 durchlief die deutsche Wirtschaft eine tiefe Rezession, gefolgt von einem kräftigen Aufschwung ab 2010 – ein klassisches Beispiel für die Phasen eines Konjunkturzyklus.",
     "n": [
       [
@@ -173,7 +175,7 @@ TERMS.push(...[
         ],
         [
           "Was kennzeichnet Aufschwung und Rezession im Konjunkturzyklus?",
-          "Aufschwung: Produktion, Beschäftigung und Preise steigen. Rezession: Wirtschaftsaktivität schrumpft, Beschäftigung sinkt."
+          "Aufschwung: Produktion, Beschäftigung und Preise steigen. Rezession: Wirtschaftsaktivität schrumpft, technisch zwei Quartale in Folge mit sinkendem realem BIP."
         ]
       ]
     }
@@ -232,7 +234,7 @@ TERMS.push(...[
     "t": "Marktformen",
     "c": "vwl",
     "r": ["Five Forces (Porter)", "Kartellrecht (GWB) und Abgrenzung zum UWG", "Marktversagen"],
-    "d": "Klassifikation von Märkten nach Anzahl und Marktmacht von Anbietern und Nachfragern: Polypol (viele kleine Anbieter ohne Marktmacht), Oligopol (wenige große Anbieter mit gegenseitiger Beeinflussung) und Monopol (ein Anbieter mit entsprechender Preissetzungsmacht). Die Marktform beeinflusst maßgeblich Preisbildung und Wettbewerbsintensität.",
+    "d": "Klassifikation von Märkten nach Anzahl und Marktmacht von Anbietern und Nachfragern: Polypol (viele kleine Anbieter ohne Marktmacht), Oligopol (wenige große Anbieter mit gegenseitiger Beeinflussung) und Monopol (ein Anbieter mit entsprechender Preissetzungsmacht). Im vollständigen Marktformenschema wird auch die Nachfrageseite betrachtet, z. B. Nachfragemonopol (Monopson) oder Nachfrageoligopol wie wenige große Lebensmittelhändler gegenüber vielen Herstellern. Die Marktform beeinflusst maßgeblich Preisbildung und Wettbewerbsintensität.",
     "x": "Der deutsche Mobilfunkmarkt mit wenigen großen Netzbetreibern ist ein typisches Oligopol, während der Markt für Frisörleistungen in einer Großstadt mit vielen kleinen Anbietern eher einem Polypol ähnelt.",
     "n": [
       [
@@ -311,11 +313,11 @@ TERMS.push(...[
   },
   {
     "id": "mindestlohn",
-    "chk": "2026-11",
+    "chk": "2026-12",
     "t": "Mindestlohn",
     "c": "vwl",
     "r": ["Höchst- und Mindestpreis", "Deckungsbeitragsrechnung", "Arten und Gründe von Arbeitslosigkeit", "Inflation"],
-    "d": "Der gesetzliche Mindestlohn ist die Lohnuntergrenze pro Arbeitsstunde, die Arbeitgeber nicht unterschreiten dürfen (Mindestlohngesetz). Er soll ein Existenzminimum sichern und Lohndumping verhindern, kann aber Beschäftigung kosten, wenn er über dem markträumenden Lohn liegt (Mindestpreis am Arbeitsmarkt). Die Höhe schlägt die Mindestlohnkommission (Arbeitgeber, Gewerkschaften, Wissenschaft) vor, die Bundesregierung setzt sie per Verordnung um: seit 01.01.2026 13,90 €, ab 01.01.2027 14,60 € pro Stunde.",
+    "d": "Der gesetzliche Mindestlohn ist die Lohnuntergrenze pro Arbeitsstunde, die Arbeitgeber nicht unterschreiten dürfen (Mindestlohngesetz). Er soll ein Existenzminimum sichern und Lohndumping verhindern, kann aber Beschäftigung kosten, wenn er über dem markträumenden Lohn liegt (Mindestpreis am Arbeitsmarkt). Die Höhe schlägt die Mindestlohnkommission vor (je drei stimmberechtigte Vertreter von Arbeitgebern und Gewerkschaften, Vorsitz, zwei Wissenschaftler ohne Stimmrecht), die Bundesregierung setzt sie per Verordnung um: seit 01.01.2026 13,90 €, ab 01.01.2027 14,60 € pro Stunde.",
     "x": "Eine Bäckerei beschäftigt Aushilfen mit insgesamt 800 Arbeitsstunden pro Monat zum Mindestlohn. Durch die Erhöhung von 13,90 € auf 14,60 € (+0,70 € bzw. rund 5 %) steigen die Bruttolohnkosten um 800 × 0,70 € = 560 € pro Monat zuzüglich Lohnnebenkosten – die Bäckerei muss Preise anheben, produktiver werden oder Stunden reduzieren.",
     "n": [
       [
@@ -346,19 +348,19 @@ TERMS.push(...[
         ],
         [
           "Wer legt die Höhe des Mindestlohns fest?",
-          "Die Mindestlohnkommission (Arbeitgeber, Gewerkschaften, Wissenschaft) schlägt vor, die Bundesregierung setzt per Verordnung um."
+          "Die Mindestlohnkommission (Arbeitgeber und Gewerkschaften, Wissenschaft beratend) schlägt vor, die Bundesregierung setzt per Verordnung um."
         ]
       ]
     }
   },
   {
     "id": "sozialversicherung",
-    "chk": "2026-11",
+    "chk": "2026-12",
     "t": "Sozialversicherung",
     "c": "vwl",
     "f": 1,
-    "d": "Ein System gesetzlicher Pflichtversicherungen in Deutschland – Kranken-, Pflege-, Renten-, Arbeitslosen- und Unfallversicherung –, das Arbeitnehmer gegen zentrale Lebensrisiken absichert. Die fünf Zweige werden überwiegend paritätisch von Arbeitgeber und Arbeitnehmer finanziert (Ausnahme: Unfallversicherung, allein vom Arbeitgeber getragen) und beruhen auf dem Solidarprinzip. Beitragssätze 2026/27 (gesamt): Rente 18,6 %, Arbeitslosen 2,6 %, Kranken 14,6 % + Zusatzbeitrag der Kasse (Durchschnitt 2,9 %), Pflege 3,6 % (+0,6 % für Kinderlose; eine Erhöhung auf 0,9 % ab 2027 ist geplant, Ende 2026 aber noch nicht beschlossen). Details zur Abrechnung: siehe „Brutto zu Netto“.",
-    "w": "Beitragssätze Stand Ende November 2026; sie ändern sich meist zum 1. Januar. Vor der Prüfung prüfen (Deutsche Rentenversicherung, Bundesgesundheitsministerium).",
+    "d": "Ein System gesetzlicher Pflichtversicherungen in Deutschland – Kranken-, Pflege-, Renten-, Arbeitslosen- und Unfallversicherung –, das Arbeitnehmer gegen zentrale Lebensrisiken absichert. Die fünf Zweige werden überwiegend paritätisch von Arbeitgeber und Arbeitnehmer finanziert (Ausnahme: Unfallversicherung, allein vom Arbeitgeber getragen) und beruhen auf dem Solidarprinzip. Beitragssätze 2026/27 (gesamt): Rente 18,6 %, Arbeitslosen 2,6 %, Kranken 14,6 % + Zusatzbeitrag der Kasse (Durchschnitt 2026 und 2027: 2,9 %), Pflege 3,6 % (+0,6 % für Kinderlose; eine Erhöhung auf 0,9 % ab 2027 ist geplant, Anfang Dezember 2026 aber noch nicht beschlossen). Beitragsbemessungsgrenzen 2026/2027 je Monat: Rente und Arbeitslosen 8.450 €/8.850 €, Kranken und Pflege 5.812,50 €/6.375 €. Details zur Abrechnung: siehe „Brutto zu Netto“.",
+    "w": "Beitragssätze und Grenzen Stand Anfang Dezember 2026 (Rechengrößen 2027 vom Bundesrat am 20.11.2026 gebilligt, Ø-Zusatzbeitrag 2027 festgelegt; Kinderlosenzuschlag 0,9 % nur im Gesetzentwurf); sie ändern sich meist zum 1. Januar. Vor der Prüfung prüfen (Deutsche Rentenversicherung, Bundesgesundheitsministerium).",
     "x": "Vom Bruttogehalt werden automatisch Beiträge zur Kranken-, Pflege-, Renten- und Arbeitslosenversicherung einbehalten, wobei Arbeitgeber und Arbeitnehmer die Beiträge bei den meisten Zweigen je zur Hälfte tragen.",
     "n": [
       [
@@ -367,7 +369,7 @@ TERMS.push(...[
       ],
       [
         "Was ist die Beitragsbemessungsgrenze?",
-        "Das Einkommen, bis zu dem Beiträge erhoben werden; darüber steigt der Beitrag nicht weiter."
+        "Das Einkommen, bis zu dem Beiträge erhoben werden; darüber steigt der Beitrag nicht weiter. 2026 liegt sie bei 8.450 € im Monat (Rente, Arbeitslosen) bzw. 5.812,50 € (Kranken, Pflege), 2027 bei 8.850 € bzw. 6.375 €."
       ]
     ],
     "kp": [
@@ -385,7 +387,7 @@ TERMS.push(...[
         ],
         [
           "Was ist die Beitragsbemessungsgrenze in der Sozialversicherung?",
-          "Das Einkommen, bis zu dem Beiträge erhoben werden; darüber steigt der Beitrag nicht weiter."
+          "Einkommen, bis zu dem Beiträge anfallen; darüber steigt der Beitrag nicht. 2026: 8.450 € (Rente/ALV), 5.812,50 € (KV/PV) im Monat; 2027: 8.850 € bzw. 6.375 €."
         ],
         [
           "Wie hoch sind die Gesamtbeitragssätze der Sozialversicherung 2026/27?",
@@ -401,7 +403,7 @@ TERMS.push(...[
   },
   {
     "id": "steuerprogression",
-    "chk": "2026-11",
+    "chk": "2026-12",
     "t": "Steuerprogression",
     "c": "vwl",
     "f": 1,
@@ -821,7 +823,7 @@ TERMS.push(...[
       ],
       [
         "Warum senken Werbungskosten bei vielen Arbeitnehmern die Steuer nicht?",
-        "Das Finanzamt berücksichtigt automatisch den Arbeitnehmer-Pauschbetrag. Nur Werbungskosten, die diesen Pauschbetrag übersteigen, mindern das zvE zusätzlich."
+        "Das Finanzamt berücksichtigt automatisch den Arbeitnehmer-Pauschbetrag (2026: 1.230 € im Jahr). Nur Werbungskosten, die diesen Pauschbetrag übersteigen, mindern das zvE zusätzlich."
       ]
     ],
     "p": {
@@ -833,7 +835,7 @@ TERMS.push(...[
         ],
         [
           "Warum senken Werbungskosten bei vielen Arbeitnehmern die Steuer nicht?",
-          "Automatisch gilt der Arbeitnehmer-Pauschbetrag; nur Werbungskosten darüber mindern das zvE zusätzlich."
+          "Automatisch gilt der Arbeitnehmer-Pauschbetrag (2026: 1.230 €); nur Werbungskosten darüber mindern das zvE zusätzlich."
         ],
         [
           "Welche Einkunftsarten fließen ins zu versteuernde Einkommen ein?",
@@ -844,7 +846,7 @@ TERMS.push(...[
   },
   {
     "id": "brutto-zu-netto-abz-ge-",
-    "chk": "2026-11",
+    "chk": "2026-12",
     "t": "Brutto zu Netto (Abzüge)",
     "c": "vwl",
     "f": 1,
@@ -894,7 +896,7 @@ TERMS.push(...[
   },
   {
     "id": "grenz-vs-durchschnittssteuersatz",
-    "chk": "2026-11",
+    "chk": "2026-12",
     "t": "Grenz- vs. Durchschnittssteuersatz",
     "c": "vwl",
     "f": 1,
@@ -1095,15 +1097,17 @@ TERMS.push(...[
     "r": [
       "Konjunktur (Lage Ende 2026)",
       "Konjunktur(-zyklus)",
+      "Bruttoinlandsprodukt (BIP)",
       "Arbeitsmarkt (Lage Ende 2026)"
     ]
   },
   {
     "id": "ezb-mandat-instrumente",
+    "chk": "2026-12",
     "t": "EZB: Mandat & Instrumente",
     "c": "vwl",
     "f": 1,
-    "d": "Die Europäische Zentralbank ist unabhängig und hat als vorrangiges Ziel Preisstabilität: eine Inflation von 2 % auf mittlere Sicht (symmetrisch). Der EZB-Rat besteht aus dem 6-köpfigen Direktorium und den Präsidenten der nationalen Zentralbanken der Euro-Länder. Instrumente: Leitzinsen (Einlagefazilität, Hauptrefinanzierungssatz, Spitzenrefinanzierungssatz), Offenmarktgeschäfte, Anleihekäufe (Quantitative Easing) bzw. deren Abbau (Quantitative Tightening), Mindestreserve. Wirkung: Höhere Zinsen verteuern Kredite, dämpfen Nachfrage und Inflation, bremsen aber auch das Wachstum.",
+    "d": "Die Europäische Zentralbank ist unabhängig und hat als vorrangiges Ziel Preisstabilität (Art. 127 AEUV): eine Inflation von 2 % auf mittlere Sicht (symmetrisch); nur ohne Gefährdung dieses Ziels unterstützt sie die allgemeine Wirtschaftspolitik der EU. Der EZB-Rat besteht aus dem 6-köpfigen Direktorium und den Präsidenten der nationalen Zentralbanken der Euro-Länder (seit dem Beitritt Bulgariens 2026: 21 Länder). Instrumente: Leitzinsen (Einlagefazilität, Hauptrefinanzierungssatz, Spitzenrefinanzierungssatz), Offenmarktgeschäfte, Anleihekäufe (Quantitative Easing) bzw. deren Abbau (Quantitative Tightening), Mindestreserve. Wirkung: Höhere Zinsen verteuern Kredite, dämpfen Nachfrage und Inflation, bremsen aber auch das Wachstum.",
     "x": "Als die Inflation im Euroraum 2022 auf über 10 % stieg, erhöhte die EZB den Einlagesatz ab Juli 2022 in mehreren Schritten bis auf 4 % (2023), um die Nachfrage zu dämpfen. Ab Juni 2024 senkte sie die Zinsen wieder; seit Juni 2026 erhöht sie sie wegen des Energiepreisschocks erneut.",
     "n": [
       [
@@ -1147,10 +1151,11 @@ TERMS.push(...[
   },
   {
     "id": "z-lle-protektionismus",
+    "chk": "2026-12",
     "t": "Zölle & Protektionismus",
     "c": "vwl",
     "f": 1,
-    "d": "Zölle sind Abgaben auf importierte Waren. Ziele: Schutz heimischer Industrie, Staatseinnahmen, Druckmittel in Verhandlungen. Folgen: höhere Preise für Verbraucher und Unternehmen (Inflation), sinkende Handelsvolumina, Gegenzölle (Handelskonflikte), Verlagerung von Lieferketten, insgesamt meist Wohlstandsverluste (vgl. komparativer Vorteil). Für das exportstarke Deutschland besonders relevant: USA als wichtigster Exportmarkt, Branchen wie Autos, Maschinenbau, Pharma. Weitere Formen von Protektionismus: Subventionen, Quoten, Local-Content-Vorschriften.",
+    "d": "Zölle sind Abgaben auf importierte Waren. Ziele: Schutz heimischer Industrie, Staatseinnahmen, Druckmittel in Verhandlungen. Folgen: höhere Preise für Verbraucher und Unternehmen (Inflation), sinkende Handelsvolumina, Gegenzölle (Handelskonflikte), Verlagerung von Lieferketten, insgesamt meist Wohlstandsverluste (vgl. komparativer Vorteil). Für das exportstarke Deutschland besonders relevant: die USA als größtes Abnehmerland deutscher Waren (2025: 146 Mrd. €, auch im 1. Halbjahr 2026 Rang 1; größter Handelspartner insgesamt ist China), Branchen wie Autos, Maschinenbau, Pharma. Weitere Formen von Protektionismus: Subventionen, Quoten, Local-Content-Vorschriften.",
     "x": "Erhöhen die USA ihre Zölle auf EU-Autos, werden deutsche Fahrzeuge dort teurer – Hersteller verlieren Absatz, verlagern Produktion in die USA oder senken ihre Margen.",
     "n": [
       [
@@ -1181,7 +1186,7 @@ TERMS.push(...[
         ],
         [
           "Warum sind Zölle für Deutschland besonders relevant?",
-          "Als exportstarkes Land mit den USA als wichtigstem Exportmarkt; betroffen v. a. Autos, Maschinenbau, Pharma."
+          "Als exportstarkes Land mit den USA als größtem Abnehmerland (2025 und 1. Halbjahr 2026); betroffen v. a. Autos, Maschinenbau, Pharma."
         ]
       ]
     },
@@ -1288,5 +1293,127 @@ TERMS.push(...[
       "Handelspolitik EU–USA (Lage Ende 2026)"
     ],
     "tip": "Als Transferfrage vorbereiten: „Welche Rolle spielen Handelsabkommen für Ihr Unternehmen?“ – z. B. Diversifizierung der Absatzmärkte weg von der Abhängigkeit von den USA und China."
+  },
+  {
+    "id": "bruttoinlandsprodukt-bip",
+    "t": "Bruttoinlandsprodukt (BIP)",
+    "c": "vwl",
+    "f": 1,
+    "d": "Das BIP misst den Wert aller in einem Zeitraum (Jahr oder Quartal) im Inland erstellten Waren und Dienstleistungen, abzüglich der Vorleistungen – also die gesamte Wertschöpfung einer Volkswirtschaft (Inlandskonzept). Drei Rechenwege: Entstehungsrechnung (Bruttowertschöpfung aller Wirtschaftsbereiche plus Gütersteuern minus Gütersubventionen), Verwendungsrechnung (privater Konsum + Investitionen + Staatskonsum + Exporte − Importe, kurz C + I + G + X − M) und Verteilungsrechnung (Arbeitnehmerentgelte + Unternehmens- und Vermögenseinkommen = Volkseinkommen, das über das Nationaleinkommen zum BIP übergeleitet wird). Das nominale BIP rechnet in jeweiligen Preisen, das reale (preisbereinigte) BIP zeigt die Mengenentwicklung; dessen Veränderungsrate ist das Wirtschaftswachstum. Deutschland 2025: rund 4,5 Billionen €, real +0,2 % nach zwei Rezessionsjahren (erste Berechnung von Destatis).",
+    "k": "Das BIP ist der Wert aller im Inland in einem Zeitraum erstellten Waren und Dienstleistungen abzüglich Vorleistungen; preisbereinigt gemessen ergibt seine Veränderung das Wirtschaftswachstum.",
+    "x": "Ein Onlinehändler kauft Waren für 60 Mio. € ein und verkauft sie für 100 Mio. €: Zum BIP trägt er nur seine Wertschöpfung bei (100 − 60 = 40 Mio. €, vor weiteren Vorleistungen wie Logistik), sonst würden die Waren doppelt gezählt. Verkauft er an Kunden in Frankreich, erscheint der Umsatz in der Verwendungsrechnung als Export.",
+    "tip": "Die Formel C + I + G + (X − M) parat haben, das reale Wachstum der letzten Jahre kennen und die Grenzen als Wohlstandsmaß nennen können – danach wird gern gefragt.",
+    "n": [
+      [
+        "Was unterscheidet BIP und Bruttonationaleinkommen?",
+        "Das BIP folgt dem Inlandskonzept: Es erfasst alles, was innerhalb der Landesgrenzen erwirtschaftet wird, auch von Ausländern. Das Bruttonationaleinkommen folgt dem Inländerkonzept: BIP plus Primäreinkommen, die Inländer aus dem Ausland beziehen, minus Primäreinkommen, die an das Ausland fließen."
+      ],
+      [
+        "Warum ist das BIP nur begrenzt ein Wohlstandsmaß?",
+        "Es erfasst keine unbezahlte Arbeit (Haushalt, Pflege, Ehrenamt) und keine Schattenwirtschaft, sagt nichts über die Verteilung und blendet Umweltschäden und Lebensqualität aus; Aufräumarbeiten nach einer Flut erhöhen es sogar. Ergänzend nutzt man z. B. das BIP pro Kopf, den Human Development Index oder den Nationalen Wohlfahrtsindex."
+      ],
+      [
+        "Warum unterscheidet man nominales und reales BIP?",
+        "Das nominale BIP steigt auch dann, wenn nur die Preise steigen. Erst das reale, preisbereinigte BIP zeigt, ob tatsächlich mehr produziert wurde; Wachstumsraten werden deshalb real angegeben."
+      ]
+    ],
+    "kp": [
+      "Wert aller im Inland erstellten Güter abzüglich Vorleistungen",
+      "Inlandskonzept – anders als das Bruttonationaleinkommen",
+      "Drei Rechenwege: Entstehung, Verwendung, Verteilung",
+      "Verwendung: Konsum + Investitionen + Staat + Exporte − Importe",
+      "Reales BIP ist preisbereinigt und misst das Wachstum"
+    ],
+    "p": {
+      "a": "Wert aller im Inland in einem Zeitraum erstellten Waren und Dienstleistungen abzüglich Vorleistungen; real (preisbereinigt) gemessen ergibt seine Veränderung das Wirtschaftswachstum.",
+      "n": [
+        [
+          "Was unterscheidet BIP und Bruttonationaleinkommen?",
+          "BIP: Inlandskonzept, alles im Inland Erwirtschaftete. BNE: Inländerkonzept, Einkommen der Inländer – auch aus dem Ausland."
+        ],
+        [
+          "Wie berechnet man das BIP über die Verwendungsseite?",
+          "Privater Konsum + Investitionen + Staatskonsum + Exporte − Importe (C + I + G + X − M).",
+          [
+            [
+              "Welche zwei weiteren Rechenwege für das BIP gibt es?",
+              "Entstehungsrechnung über die Bruttowertschöpfung der Wirtschaftsbereiche und Verteilungsrechnung über die Einkommen."
+            ]
+          ]
+        ],
+        [
+          "Warum ist das BIP nur begrenzt ein Wohlstandsmaß?",
+          "Es ignoriert unbezahlte Arbeit, Schattenwirtschaft, Verteilung, Umweltschäden und Lebensqualität; Aufräumarbeiten nach Katastrophen erhöhen es sogar."
+        ]
+      ]
+    },
+    "r": [
+      "Konjunktur(-zyklus)",
+      "Konjunkturindikatoren",
+      "Magisches Viereck",
+      "Haushaltsdefizit und Staatsschuldenquote",
+      "Konjunktur (Lage Ende 2026)"
+    ],
+    "chk": "2026-12"
+  },
+  {
+    "id": "marktgleichgewicht-angebot-und-nachfrage",
+    "t": "Marktgleichgewicht (Angebot und Nachfrage)",
+    "c": "vwl",
+    "f": 1,
+    "d": "Auf einem Markt treffen Angebot und Nachfrage zusammen. Die Nachfragekurve fällt (je niedriger der Preis, desto mehr wird nachgefragt), die Angebotskurve steigt (je höher der Preis, desto mehr wird angeboten). Im Schnittpunkt liegen Gleichgewichtspreis und Gleichgewichtsmenge: Der Markt wird geräumt, es gibt weder Angebots- noch Nachfrageüberhang. Liegt der Preis darüber, entsteht ein Angebotsüberhang und der Preis sinkt; liegt er darunter, entsteht ein Nachfrageüberhang und der Preis steigt. Ändern sich andere Einflüsse als der Preis (Einkommen, Vorlieben, Preise anderer Güter, Kosten, Technologie), verschiebt sich die ganze Kurve, und es bildet sich ein neues Gleichgewicht. Konsumenten- und Produzentenrente zeigen, welchen Vorteil Käufer und Anbieter aus dem Handel ziehen.",
+    "k": "Im Schnittpunkt von fallender Nachfrage- und steigender Angebotskurve liegen Gleichgewichtspreis und -menge; dort wird der Markt geräumt.",
+    "x": "Steigen die Energiepreise, wird Backen teurer: Die Angebotskurve für Brot verschiebt sich nach links, der Gleichgewichtspreis steigt, die gehandelte Menge sinkt. Wird ein Produkt dagegen durch Social Media zum Trend, verschiebt sich die Nachfragekurve nach rechts – Preis und Menge steigen.",
+    "tip": "Immer zwischen Bewegung auf der Kurve (nur der Preis ändert sich) und Verschiebung der Kurve (andere Einflüsse) unterscheiden und eine Skizze anbieten: Menge auf der x-Achse, Preis auf der y-Achse.",
+    "n": [
+      [
+        "Was ist der Unterschied zwischen einer Bewegung auf der Kurve und einer Verschiebung der Kurve?",
+        "Ändert sich nur der Preis des Gutes selbst, bewegt man sich entlang der Kurve. Ändern sich andere Einflussgrößen wie Einkommen, Vorlieben, Preise von Ersatzgütern oder Produktionskosten, verschiebt sich die gesamte Kurve."
+      ],
+      [
+        "Was sind Konsumenten- und Produzentenrente?",
+        "Konsumentenrente: Differenz zwischen Zahlungsbereitschaft und gezahltem Preis, summiert über alle Käufer. Produzentenrente: Marktpreis minus dem Preis, zu dem Anbieter gerade noch verkauft hätten (Grenzkosten). Zusammen ergeben sie die Gesamtwohlfahrt, die im Gleichgewicht eines vollkommenen Marktes maximal ist."
+      ],
+      [
+        "Welche Funktionen erfüllt der Preis am Markt?",
+        "Er zeigt Knappheit an (Signal- bzw. Informationsfunktion), lenkt Produktionsfaktoren dorthin, wo sie am dringendsten gebraucht werden (Lenkungsfunktion), gleicht Angebot und Nachfrage aus (Ausgleichs- bzw. Markträumungsfunktion) und drängt zu teuer produzierende Anbieter aus dem Markt (Auslesefunktion)."
+      ]
+    ],
+    "kp": [
+      "Nachfragekurve fällt, Angebotskurve steigt mit dem Preis",
+      "Im Schnittpunkt: Gleichgewichtspreis und -menge, Markt geräumt",
+      "Preis darüber: Angebotsüberhang, darunter: Nachfrageüberhang",
+      "Preisänderung = Bewegung, andere Einflüsse = Kurvenverschiebung"
+    ],
+    "p": {
+      "a": "Im Schnittpunkt von fallender Nachfrage- und steigender Angebotskurve liegen Gleichgewichtspreis und -menge; der Markt ist geräumt, es gibt weder Angebots- noch Nachfrageüberhang.",
+      "n": [
+        [
+          "Was passiert, wenn der Preis über dem Marktgleichgewicht liegt?",
+          "Es entsteht ein Angebotsüberhang; die Anbieter senken die Preise, bis das Gleichgewicht wieder erreicht ist."
+        ],
+        [
+          "Wie wirkt ein Kostenanstieg auf das Marktgleichgewicht?",
+          "Die Angebotskurve verschiebt sich nach links: Der Gleichgewichtspreis steigt, die gehandelte Menge sinkt.",
+          [
+            [
+              "Was unterscheidet Bewegung auf der Kurve und Kurvenverschiebung im Marktmodell?",
+              "Bewegung: Nur der Preis des Gutes ändert sich. Verschiebung: Andere Einflüsse wie Einkommen, Vorlieben oder Kosten ändern sich."
+            ]
+          ]
+        ],
+        [
+          "Was sind Konsumenten- und Produzentenrente im Marktgleichgewicht?",
+          "Konsumentenrente: Zahlungsbereitschaft minus Preis. Produzentenrente: Preis minus Grenzkosten. Zusammen die Gesamtwohlfahrt, im Gleichgewicht maximal."
+        ]
+      ]
+    },
+    "r": [
+      "Höchst- und Mindestpreis",
+      "Preiselastizität",
+      "Marktformen",
+      "Marktversagen",
+      "Angebotsinflation"
+    ]
   }
 ]);

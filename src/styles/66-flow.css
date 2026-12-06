@@ -28,12 +28,12 @@
   min-height:var(--tap);display:inline-flex;align-items:center;margin-left:auto}
 #view-start .sd-today .sd-goal-link:hover{text-decoration-color:var(--on-hero)}
 #view-start .sd-today .sd-comeback{color:var(--on-hero)}
-#view-start .sd-more-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s3);margin:0;padding:0 var(--s1);
+#view-start .sd-more-line{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s5);margin:0;padding:0 var(--s1);
   color:var(--label-2);font-size:var(--fs-foot)}
 #view-start .sd-more-lbl{font-size:var(--fs-caption);font-weight:var(--fw-semi);letter-spacing:.06em;text-transform:uppercase;color:var(--label-2)}
 #view-start .sd-more-item{display:inline-flex;align-items:center;min-height:var(--tap)}
 #view-start .sd-more-item .link{font-size:var(--fs-foot);min-height:var(--tap)}
-#view-start .sd-more-item + .sd-more-item::before{content:"·";margin-right:var(--s3);color:var(--label-3)}
+/* Kein Trennpunkt: beim Umbruch (iPad hochkant) stand er sonst verwaist am Zeilenanfang – der Abstand trennt */
 
 /* ---------- Rundenende: Kennzahl-Kacheln ohne Silbentrennung („ge-wusst“), auch in der schmalen Spalte bei 1024 px ---------- */
 #view-ueben .p-score .stat span{hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;line-height:1.25}

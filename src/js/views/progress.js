@@ -8,10 +8,11 @@ function streak(){
   return n;
 }
 function daysUntilExam(){
-  if(!S.settings.examDate) return null;
-  const [y,m,dd]=S.settings.examDate.split('-').map(Number); if(!y) return null;
+  const iso=S.settings.examDate; if(!iso || typeof iso!=='string') return null;
+  const [y,m,dd]=iso.split('-').map(Number); if(!y || !m || !dd) return null;
   const ex=new Date(y,m-1,dd); const d=new Date(); d.setHours(0,0,0,0);
-  return Math.round((ex-d)/864e5);
+  const n=Math.round((ex-d)/864e5);
+  return Number.isFinite(n) ? n : null;   /* unlesbarer Termin (z. B. alter/kaputter Speicherstand) = kein Termin, nie „Noch NaN Tage“ */
 }
 /* Tagesziel: fällige Karten + gleichmäßig verteilte, noch nicht sichere Kernthemen (3 Puffertage vor der Prüfung) */
 /* Tagesziel nach Abstand zur Prüfung (80/20: Kernthemen und aktuelle Lage zuerst).

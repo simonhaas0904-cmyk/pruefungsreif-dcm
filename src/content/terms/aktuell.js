@@ -1,4 +1,4 @@
-/* Kategorie „aktuell“ – 6 Karten, Stand Ende November 2026. Format: siehe _init.js und docs/INHALTE.md */
+/* Kategorie „aktuell“ – 6 Karten, Stand Anfang Dezember 2026. Format: siehe _init.js und docs/INHALTE.md */
 TERMS.push(...[
   {
     "id": "inflation-aktuell",
@@ -42,14 +42,14 @@ TERMS.push(...[
         ]
       ]
     },
-    "chk": "2026-11"
+    "chk": "2026-12"
   },
   {
     "id": "ezb-leitzins-aktuell",
     "t": "EZB-Leitzins (Lage Ende 2026)",
     "c": "aktuell",
     "r": ["Leitzins", "EZB: Mandat & Instrumente", "Inflation (Lage Ende 2026)", "Kapitalwertrechnung"],
-    "d": "Stand Ende November 2026: Die EZB hat am 10.09.2026 die Leitzinsen um 0,25 Prozentpunkte erhöht – die zweite Erhöhung in Folge nach Juni 2026; wirksam seit 16.09.2026. Am 29.10.2026 ließ sie die Sätze unverändert: Einlagefazilität 2,50 %, Hauptrefinanzierungssatz 2,65 %, Spitzenrefinanzierungssatz 2,90 %. Begründung der Erhöhungen: Der Nahost-Konflikt erzeugt anhaltenden Inflationsdruck, die Inflation im Euroraum lag im August 2026 bei 3,3 %. Dilemma: Zinserhöhungen gegen einen Angebotsschock bremsen auch das ohnehin schwache Wachstum.",
+    "d": "Stand Ende November 2026: Die EZB hat am 10.09.2026 die Leitzinsen um 0,25 Prozentpunkte erhöht – die zweite Erhöhung in Folge nach Juni 2026; wirksam seit 16.09.2026. Am 29.10.2026 ließ sie die Sätze unverändert: Einlagefazilität 2,50 %, Hauptrefinanzierungssatz 2,65 %, Spitzenrefinanzierungssatz 2,90 %. Begründung der Erhöhungen: Der Nahost-Konflikt erzeugt anhaltenden Inflationsdruck, die Inflation im Euroraum lag im August 2026 bei 3,3 % und stieg bis Oktober auf 4,0 % (November laut Schnellschätzung 3,7 %). Nächste Zinsentscheidung: 17.12.2026. Dilemma: Zinserhöhungen gegen einen Angebotsschock bremsen auch das ohnehin schwache Wachstum.",
     "x": "Gibt eine Bank die Erhöhung um 0,25 Prozentpunkte voll weiter, kostet eine Baufinanzierung über 300.000 € im ersten Jahr rund 750 € mehr Zinsen. Bauvorhaben werden teurer, die Kreditnachfrage sinkt.",
     "w": "Zahlen Stand Ende November 2026. Vor der Prüfung bei der Primärquelle aktualisieren: EZB, Seite „Leitzinsen der EZB“.",
     "tip": "Den aktuellen Einlagesatz kennen und das Dilemma erklären können: Geldpolitik wirkt auf die Nachfrage, kann aber den Energiepreis selbst nicht senken.",
@@ -86,16 +86,16 @@ TERMS.push(...[
         ]
       ]
     },
-    "chk": "2026-11"
+    "chk": "2026-12"
   },
   {
     "id": "arbeitsmarkt-aktuell",
     "t": "Arbeitsmarkt (Lage Ende 2026)",
     "c": "aktuell",
     "r": ["Arten und Gründe von Arbeitslosigkeit", "Arbeitgeber- vs. Arbeitnehmermarkt", "Konjunktur (Lage Ende 2026)", "War for Talent"],
-    "d": "Stand Ende November 2026: Im Oktober 2026 gab es 2,955 Mio. Arbeitslose (Quote 6,3 %), also knapp unter der 3-Millionen-Marke, aber 44.000 mehr als im Vorjahr. Die Herbstbelebung fiel schwach aus; die konjunkturelle Erholung kommt noch kaum am Arbeitsmarkt an. Gleichzeitig sind rund 654.000 offene Stellen gemeldet, Fachkräfte fehlen weiter. Regional große Unterschiede (Stand September 2026): Bayern 4,2 %, Baden-Württemberg 4,7 %, Bremen 11,2 %, Berlin 10,4 %.",
+    "d": "Stand Anfang Dezember 2026: Im November 2026 gab es 2,936 Mio. Arbeitslose (Quote 6,2 %), knapp unter der 3-Millionen-Marke, aber 51.000 mehr als im Vorjahr; saisonbereinigt stieg die Zahl zum Vormonat um 9.000. Die Herbstbelebung fiel schwach aus, die leichte konjunkturelle Erholung kommt kaum am Arbeitsmarkt an. Gleichzeitig sind rund 646.000 offene Stellen gemeldet, Fachkräfte fehlen weiter. Regional große Unterschiede (Stand September 2026): Bayern 4,2 %, Baden-Württemberg 4,7 %, Bremen 11,2 %, Berlin 10,4 %.",
     "x": "In Bremen (Quote 11,2 %) findet ein Logistiker leicht Personal für einfache Lagertätigkeiten, während Unternehmen in Bayern (4,2 %) für IT- und Pflegestellen kaum Bewerbungen bekommen.",
-    "w": "Zahlen Stand Ende November 2026. Vor der Prüfung bei der Primärquelle aktualisieren: Monatsbericht der Bundesagentur für Arbeit.",
+    "w": "Zahlen Stand Anfang Dezember 2026 (Berichtsmonat November). Vor der Prüfung bei der Primärquelle aktualisieren: Monatsbericht der Bundesagentur für Arbeit.",
     "tip": "Auf „Arbeitgeber- oder Arbeitnehmermarkt?“ differenziert antworten: steigende Arbeitslosigkeit insgesamt, aber Fachkräftemangel in Engpassberufen.",
     "n": [
       [
@@ -108,7 +108,7 @@ TERMS.push(...[
       ]
     ],
     "p": {
-      "a": "Stand Ende Nov. 2026: Im Oktober 2026 2,955 Mio. Arbeitslose (Quote 6,3 %), 44.000 mehr als im Vorjahr; zugleich rund 654.000 offene Stellen, Fachkräfte fehlen weiter.",
+      "a": "Stand Dez. 2026: Im November 2026 2,936 Mio. Arbeitslose (Quote 6,2 %), 51.000 mehr als im Vorjahr; zugleich rund 646.000 offene Stellen, Fachkräfte fehlen weiter.",
       "n": [
         [
           "Wie passen steigende Arbeitslosigkeit und Fachkräftemangel zusammen?",
@@ -130,7 +130,7 @@ TERMS.push(...[
         ]
       ]
     },
-    "chk": "2026-11"
+    "chk": "2026-12"
   },
   {
     "id": "konjunktur-aktuell",
@@ -180,14 +180,14 @@ TERMS.push(...[
         ]
       ]
     },
-    "chk": "2026-11"
+    "chk": "2026-12"
   },
   {
     "id": "handelspolitik-aktuell-eu-usa-zolldeal-",
     "t": "Handelspolitik EU–USA (Lage Ende 2026)",
     "c": "aktuell",
     "r": ["Zölle & Protektionismus", "Geopolitische Krisen & Auswirkungen auf die Wirtschaft", "Supply Chain Management (Just-in-time, Cross-Docking)", "Wechselkurs"],
-    "d": "Stand Ende November 2026: Grundlage ist die Einigung zwischen von der Leyen und Trump vom 27.07.2025. Die USA begrenzen die Zölle auf die meisten EU-Waren auf maximal 15 %, die EU baut im Gegenzug Zölle auf die meisten US-Industriegüter ab. Die EU-Umsetzung gilt seit 01.07.2026, ist bis Ende 2029 befristet und enthält Schutzklauseln. 2026 kippte der US Supreme Court die bisherige Rechtsgrundlage der Zölle; derzeit gelten für die meisten EU-Waren 10 %. Am 25.11.2026 schlug die US-Regierung einen neuen Zoll von 15 % vor (frühestens ab Januar 2027); die EU besteht auf der vereinbarten Obergrenze. Für einzelne Branchen (z. B. Stahl und Aluminium) gelten gesonderte, teils höhere Regelungen. Bewertung: Das Zollniveau liegt deutlich über dem früheren, und die US-Zollpolitik bleibt unberechenbar – Belastung für deutsche Exporteure (Auto, Maschinenbau).",
+    "d": "Stand Ende November 2026: Grundlage ist die Einigung zwischen von der Leyen und Trump vom 27.07.2025. Die USA begrenzen die Zölle auf die meisten EU-Waren auf maximal 15 %, die EU baut im Gegenzug Zölle auf die meisten US-Industriegüter ab. Die EU-Umsetzung gilt seit 01.07.2026, ist bis Ende 2029 befristet und enthält Schutzklauseln. 2026 kippte der US Supreme Court die bisherige Rechtsgrundlage der Zölle; derzeit gelten für die meisten EU-Waren 10 %. Am 25.11.2026 schlug die US-Regierung (USTR) einen neuen Zoll von 15 % auf EU-Waren vor, gestützt auf Section 301 – noch nicht in Kraft, frühestens ab Januar 2027; die EU besteht darauf, dass die vereinbarte Obergrenze von 15 % eingehalten wird. Für einzelne Branchen (z. B. Stahl und Aluminium) gelten gesonderte, teils höhere Regelungen. Bewertung: Das Zollniveau liegt deutlich über dem früheren, und die US-Zollpolitik bleibt unberechenbar – Belastung für deutsche Exporteure (Auto, Maschinenbau).",
     "w": "Stand Ende November 2026 – die Lage ändert sich schnell. Vor der Prüfung aktualisieren: EU-Kommission (Handelspolitik), Germany Trade & Invest (GTAI), IHK.",
     "x": "Ein deutscher Maschinenbauer mit US-Exporten zahlt auf seine Maschinen jetzt 10 bis 15 % Zoll statt zuvor meist niedriger einstelliger Sätze. Er erhöht die Preise, verliert Marge und prüft, Teile der Endmontage in die USA zu verlagern.",
     "n": [
@@ -223,7 +223,7 @@ TERMS.push(...[
         ]
       ]
     },
-    "chk": "2026-11"
+    "chk": "2026-12"
   },
   {
     "id": "top-3-themen-der-wirtschaftspolitik-antwortger-st-",
@@ -261,6 +261,6 @@ TERMS.push(...[
         ]
       ]
     },
-    "chk": "2026-11"
+    "chk": "2026-12"
   }
 ]);

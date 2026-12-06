@@ -13,7 +13,7 @@
 .ex-trend circle.last{fill:var(--accent-neon);stroke:var(--neon-edge)}
 .ex-trend-vals{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--s1);font-size:var(--fs-caption);color:var(--label-2);font-variant-numeric:tabular-nums}
 .ex-trend-vals .last{font-weight:var(--fw-semi);color:var(--label)}
-.ex-trend-sep{color:var(--label-3)}
+.ex-trend-sep{color:var(--label-2)}
 .ex-res-note{color:var(--label-2)}
 
 /* ---------- Protokoll: Sprechdauer je Begriff ---------- */

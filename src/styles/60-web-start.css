@@ -30,16 +30,6 @@
 #view-start .sd-bar .lr-main{gap:2px}
 #view-start .sd-bar-go{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 var(--s4);border-radius:999px;
   background:var(--primary);color:var(--on-primary);font-size:var(--fs-foot);font-weight:var(--fw-semi)}
-#view-start .sd-bar-go.is-quiet{background:var(--surface-2);color:var(--label)}
-#view-start button.sd-bar:hover .sd-bar-go.is-quiet{background:var(--surface-press)}
-/* Mein Einstieg: Petrol-Nebel mit Petrol-Randstrich, Text links, Button rechts */
-#view-start .profile-cta.sd-bar{background:var(--petrol-50);box-shadow:inset 3px 0 0 var(--label),0 0 0 1px var(--line)}
-#view-start .profile-cta .lr-ico{background:var(--primary);color:var(--on-primary)}
-#view-start .sd-bar-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-#view-start .sd-bar-txt .eyebrow{color:var(--label-2)}
-#view-start .sd-bar-txt p{margin:0;font-size:var(--fs-body);line-height:1.45;max-width:80ch}
-#view-start .profile-cta .btn.primary{flex:none;min-height:40px;padding:0 var(--s4);background:var(--surface);color:var(--label);box-shadow:0 0 0 1px var(--sep);font-size:var(--fs-body)}
-#view-start .profile-cta .btn.primary:hover{background:var(--surface-2);opacity:1}
 
 /* Vorabend und Prüfungstag: Text | Aktionen bzw. Checkliste */
 #view-start .exam-day{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s4) var(--s6);align-items:center;
@@ -174,10 +164,8 @@
 /* ---------- Dunkel: Petrol ist hier Kartenfläche – Kacheln/Nebel eine Stufe heller ---------- */
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]) #view-start .sd-tile-ico{background:var(--petrol-600)}
-  :root:not([data-theme="light"]) #view-start .profile-cta.sd-bar{background:var(--surface)}
 }
 :root[data-theme="dark"] #view-start .sd-tile-ico{background:var(--petrol-600)}
-:root[data-theme="dark"] #view-start .profile-cta.sd-bar{background:var(--surface)}
 
 /* ---------- Kleinere Fenster ---------- */
 @media (max-width:1279px){

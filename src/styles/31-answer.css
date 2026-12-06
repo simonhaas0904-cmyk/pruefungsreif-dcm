@@ -20,6 +20,6 @@
 .fu summary::-webkit-details-marker{display:none}
 .fu p{padding:0 var(--s4) var(--s4) calc(var(--s4) + 21px);font-size:var(--fs-body);color:var(--label-2)}
 .place-row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
-.place-row .cat-tag,.place-row .freq,.place-row .lvl{display:inline-flex;align-items:center;min-height:32px}
+.place-row .cat-tag,.place-row .lvl{display:inline-flex;align-items:center;min-height:32px}
 .rel{border:none;background:var(--bg);border-radius:999px;min-height:var(--tap);padding:0 var(--s3);font-size:var(--fs-foot);font-weight:var(--fw-semi);color:var(--label);transition:background var(--t-fast) var(--ease)}
 .rel:hover{background:var(--surface-2)}

@@ -197,7 +197,7 @@ const Exam = {
   start(o={}){
     const fixed=Array.isArray(o.fixed) && o.fixed.length ? o.fixed.filter(id=>BY_ID[id]) : null;
     const timed=(o.mode||this.cfg.mode)==='time', min=o.min||this.cfg.min;
-    this.run = { mode:timed?'time':'exam', cap:timed?null:EXAM_CAP, start:Date.now(), limit:(timed?min:EXAM_MIN)*60, paused:0, pausedAt:null, pool:fixed?fixed.map(id=>[id,1]):this.pool(), used:new Set(), items:[], step:null, done:false, warned:{}, flow:fixed?false:this.cfg.flow, examiner:o.examiner!=null?!!o.examiner:this.cfg.examiner,
+    this.run = { mode:timed?'time':'exam', cap:timed?null:(fixed?Math.min(EXAM_CAP,fixed.length):EXAM_CAP), start:Date.now(), limit:(timed?min:EXAM_MIN)*60, paused:0, pausedAt:null, pool:fixed?fixed.map(id=>[id,1]):this.pool(), used:new Set(), items:[], step:null, done:false, warned:{}, flow:fixed?false:this.cfg.flow, examiner:o.examiner!=null?!!o.examiner:this.cfg.examiner,
       scaffold:this.cfg.scaffold, bizN:0, bait:this.cfg.intro && !fixed ? profileBait() : [], ...(fixed?{fixed, group:true}:{}) };
     this.run.step = this.cfg.intro ? {kind:'intro', i:0, t0:Date.now()} : this.nextQuestion();
     this.startTick(); this.lock(true);
@@ -233,17 +233,25 @@ const Exam = {
       if(rem<=0 && !this.run.warned.end){ this.run.warned.end=1; toast('Zeit ist um – beantworte noch diese Frage'); const b=document.getElementById('exClockWrap'); if(b) b.dataset.state='over'; }
     },250);
   },
+  /* Bildschirm wach halten, solange die Simulation läuft. Die Anfrage ist asynchron: Wurde inzwischen pausiert, beendet
+     oder der Bereich verlassen, wird die Sperre gleich wieder freigegeben; parallele Anfragen (Start + Tab-Rückkehr)
+     ergeben nur eine Sperre – sonst bliebe eine verwaiste Sperre aktiv und das iPad ginge nicht mehr aus. */
   async lock(on){
+    this.wantWake=!!on;
     try{
-      if(on && navigator.wakeLock && !this.wake){ this.wake = await navigator.wakeLock.request('screen'); }
-      if(on && this.wake && !this._wl){ this._wl=true; this.wake.addEventListener('release',()=>{ this.wake=null; this._wl=false; }); }
-      if(!on && this.wake){ await this.wake.release(); this.wake=null; }
+      if(on && navigator.wakeLock && !this.wake && !this.wakeReq){
+        this.wakeReq=true;
+        let w=null; try{ w=await navigator.wakeLock.request('screen'); } finally { this.wakeReq=false; }
+        if(!this.wantWake){ w.release().catch(()=>{}); return; }
+        this.wake=w; w.addEventListener('release',()=>{ if(this.wake===w) this.wake=null; });
+      }
+      if(!on && this.wake){ const w=this.wake; this.wake=null; await w.release(); }
     }catch(e){ this.wake=null; }
   },
   pause(){
     const r=this.run; if(!r || r.done) return;
     if(r.pausedAt){ const d=Date.now()-r.pausedAt; r.paused += d; if(r.step && r.step.t0) r.step.t0 += d; if(r.step && r.step.tiles) r.step.tiles.forEach(x=>{ if(x.t0) x.t0+=d; }); r.pausedAt=null; if(!this.tick) this.startTick(); this.lock(true); }
-    else r.pausedAt=Date.now();
+    else { r.pausedAt=Date.now(); this.lock(false); }   /* pausiert: Bildschirm darf wieder ausgehen */
     this.drawStep();
   },
   /* Anteil der Restzeit in Prozent – für den Timer-Ring */

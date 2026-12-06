@@ -64,10 +64,6 @@ body.in-session .flash-actions.dock .rate-grid{grid-template-columns:repeat(4,mi
 .time-pick select{width:auto;min-width:5.5rem;font-variant-numeric:tabular-nums;font-size:var(--fs-title3);font-weight:var(--fw-semi);text-align:center;cursor:pointer}
 .time-pick span{font-size:var(--fs-title3);font-weight:var(--fw-semi)}
 .time-pick .muted{font-size:var(--fs-body);font-weight:normal}
-/* Hinweis „Mein Einstieg“ auf Start, solange nichts eingetragen ist */
-.profile-cta{background:var(--pos-soft)}
-/* „Jetzt üben“ bleibt die eine laute Sache: der Einstieg-Button tritt zurück */
-.profile-cta .btn.primary{background:var(--surface);color:var(--pos-text);min-height:var(--tap);font-size:var(--fs-body)}
 .ob .profile-field textarea{min-height:4.5em}
 /* Prüfungstag: lange Button-Texte dürfen umbrechen (schmale Spalte, iPad hochkant) */
 .exam-day .row{flex-wrap:wrap}

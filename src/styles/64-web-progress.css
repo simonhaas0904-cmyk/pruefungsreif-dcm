@@ -36,20 +36,8 @@
 /* Neon-Leitsystem (02): „Schwachstellen üben“ ist das eine Signal (N1); ohne Schwachstellen die erste Simulation */
 #view-fortschritt #prWeak,#view-fortschritt:not(:has(#prWeak)) .pr-empty #prExam{background:var(--accent-neon);color:var(--on-neon);box-shadow:inset 0 0 0 1.5px var(--neon-edge),var(--neon-glow)}
 #view-fortschritt #prWeak:hover,#view-fortschritt:not(:has(#prWeak)) .pr-empty #prExam:hover{background:var(--accent-neon);opacity:1;filter:brightness(.96) saturate(1.05)}
-#view-fortschritt .pr-cats,#view-fortschritt .pr-weak,#view-fortschritt .pr-exams{display:flex;flex-direction:column}
+#view-fortschritt .pr-weak,#view-fortschritt .pr-exams{display:flex;flex-direction:column}
 
-/* Themengebiete: eine Zeile je Gebiet – Name | Balken | Wert | Üben */
-#view-fortschritt .cat-prog{margin:0 calc(-1 * var(--s3))}
-#view-fortschritt .cat-prog-btn{grid-template-columns:minmax(0,15rem) minmax(0,1fr) 3rem 1rem;row-gap:0;min-height:46px;padding:var(--s1) var(--s3);border-radius:var(--r-s);box-shadow:none;cursor:pointer;transition:background var(--t-fast) var(--ease)}
-#view-fortschritt .cat-prog li + li{border-top:1px solid var(--line)}
-#view-fortschritt .cat-prog-btn:hover{background:var(--surface-2)}
-#view-fortschritt .cat-prog-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
-#view-fortschritt .cp-name{font-size:var(--fs-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-#view-fortschritt .cp-bar{grid-column:auto;grid-row:auto}
-#view-fortschritt .cp-bar .sbar{height:8px;background:var(--track)}
-#view-fortschritt .cp-val{font-size:var(--fs-foot)}
-#view-fortschritt .cp-go{font-size:1.25rem;line-height:1;color:var(--label-3);text-align:right;transition:color var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
-#view-fortschritt .cat-prog-btn:hover .cp-go,#view-fortschritt .cat-prog-btn:focus-visible .cp-go{color:var(--label);transform:translateX(2px)}
 #view-fortschritt .pr-foot{margin-top:auto;padding-top:var(--s3)}
 
 /* Diagramme rechts übereinander, gemeinsam so hoch wie die Themengebiete */
@@ -103,7 +91,6 @@
   #view-fortschritt .pr-kpis{gap:var(--s4)}
   #view-fortschritt .pr-kpi b{font-size:2.125rem}
   #view-fortschritt .pr-kpi{padding:var(--s4) var(--s5) var(--s4) var(--s4)}
-  #view-fortschritt .cat-prog-btn{grid-template-columns:minmax(0,12.5rem) minmax(0,1fr) 3rem 1rem}
   #view-fortschritt .exam-hist li{grid-template-columns:3.25rem minmax(48px,1fr) 3.25rem minmax(0,auto)}
 }
 @media (max-width:1179px){
@@ -116,14 +103,12 @@
   #view-fortschritt .pr-chart{min-width:0}
   #view-fortschritt .pr-charts .pr-chart:first-child{flex:1.6}
   #view-fortschritt .bars{min-height:150px}
-  #view-fortschritt .cat-prog-btn{grid-template-columns:minmax(0,16rem) minmax(0,1fr) 3rem 1rem}
 }
 /* ---------- iPad hochkant: Spalten untereinander ---------- */
 @media (max-width:1023px){
   #view-fortschritt .wgrid > .c-7,#view-fortschritt .wgrid > .c-5,#view-fortschritt .wgrid > .c-6{grid-column:span 12}
   #view-fortschritt .pr-kpis{gap:var(--s3)}
   #view-fortschritt .pr-kpi{padding:var(--s4)}
-  #view-fortschritt .cat-prog-btn{grid-template-columns:minmax(0,16rem) minmax(0,1fr) 3rem 1rem}
   #view-fortschritt .pr-charts{flex-direction:column}
   #view-fortschritt .bars{min-height:140px}
   #view-fortschritt .pr-kpi b{font-size:2.25rem}

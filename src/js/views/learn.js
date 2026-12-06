@@ -189,7 +189,7 @@ const Learn = {
     const frag = document.createDocumentFragment();
     const shown = [];
     /* Bei aktiver Suche: eine flache Liste nach Rang (Titel beginnt mit › Titel enthält › Kernaussage/Kernpunkte › Rest) */
-    const byTitle = (a,b)=>TERMS[a].t.localeCompare(TERMS[b].t,'de',{sensitivity:'base'});
+    const byTitle = (a,b)=>deCompare(TERMS[a].t, TERMS[b].t);
     const groups = this._Q
       ? [['search', idxs.slice().sort((a,b)=>knHitCmp(this.hits[TERMS[a].id], this.hits[TERMS[b].id]) || (TERMS[b].f?1:0)-(TERMS[a].f?1:0) || byTitle(a,b))]]
       : CAT_ORDER.map(cat=>[cat, byCat[cat]]);

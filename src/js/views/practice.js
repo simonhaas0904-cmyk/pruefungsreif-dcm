@@ -72,9 +72,13 @@ const Practice = {
   queue:[], idx:0, revealed:false, busy:false, swipeT:null, results:[], retried:new Set(), kpOn:null, deep:null, chunk:false, chunkSkip:[], help:0, listenT:null,
   render(){
     if(this.queue.length && this.idx < this.queue.length){ this.drawCard(); return; }
+    /* Letzte Karte wurde beim Verlassen noch bewertet (laufende Wisch-Animation): Rundenende zeigen statt es zu verschlucken */
+    if(this.queue.length && this.results.length){ this.finish(); return; }
     this.drawSetup();
   },
-  leave(){ /* Sitzung bleibt erhalten, wenn man kurz wechselt; Vorlesen stoppt */ this.listenStop(); },
+  /* Sitzung bleibt erhalten, wenn man kurz wechselt; Vorlesen stoppt. Eine gerade fliegende Karte wird sofort
+     bewertet – sonst feuert ihr Timer später im verborgenen Bereich (Karte zeichnen, Sitzungsmodus an). */
+  leave(){ this.flushSwipe(); this.listenStop(); },
   drawSetup(){
     setSession(false); this.cfg.noRate=false; this.listenStop();
     if(this.cfg.listen && !speechOK()) this.cfg.listen=false;
@@ -438,14 +442,18 @@ const Practice = {
       return;
     }
     const id=this.queue[this.idx];
-    /* L3: nach „Ich hänge“ höchstens „Unsicher“ (auch per Taste oder Wischen) */
-    if(this.help && g>=3){ g=2; toast('Mit Hilfe als „Unsicher“ gewertet'); }
-    /* „Sofort sicher“ trotz fehlender Kernpunkte: als „Gewusst“ werten (Überstimmen bleibt möglich, aber nicht der Sprung) */
-    if(g===4 && this.kpOn && this.kpOn.some(Boolean) && !this.kpOn.every(Boolean)){ g=3; toast('Als „Gewusst“ gewertet – es fehlten Kernpunkte'); }
+    g=this.adjustGrade(g);
     if(this.needsDeep(id,g)){ this.showDeep(g); return; }
     this.commit(g, {miss:this.kpMiss()});
   },
-  /* Bewertung speichern und weiter (nach Karte oder nach Prüfer-Nachfrage) */
+  /* Regeln für die Note (gelten für Tippen, Tasten, Wischen und das sofortige Abschließen in flushSwipe; mehrfach anwendbar):
+     L3: nach „Ich hänge“ höchstens „Unsicher“ · „Sofort sicher“ trotz fehlender Kernpunkte zählt als „Gewusst“ */
+  adjustGrade(g){
+    if(this.help && g>=3){ g=2; toast('Mit Hilfe als „Unsicher“ gewertet'); }
+    if(g===4 && this.kpOn && this.kpOn.some(Boolean) && !this.kpOn.every(Boolean)){ g=3; toast('Als „Gewusst“ gewertet – es fehlten Kernpunkte'); }
+    return g;
+  },
+  /* Bewertung speichern und weiter (nach Karte oder nach Prüfer-Nachfrage). extra.noDraw: nur speichern und weiterzählen */
   commit(g, extra={}){
     const id=this.queue[this.idx]; if(!id) return;
     if(!this.cfg.noRate && g>=3 && extra.rateAs!=='hold' && typeof caseWeakClear==='function') caseWeakClear(id);   /* L2: in Üben gewusst → nicht mehr „im Fall unsicher“ */
@@ -455,6 +463,7 @@ const Practice = {
     /* Nicht gewusst: Karte kommt am Ende der Sitzung einmal wieder */
     if(g===1 && !this.retried.has(id)){ this.retried.add(id); this.queue.push(id); }
     this.idx++;
+    if(extra.noDraw) return;
     if(this.idx>=this.queue.length) this.finish(); else { this.drawCard(); window.scrollTo(0,0); }
   },
   /* L4: Weiter ohne Bewertung – keine Stufenänderung (wie eine offene Prüfer-Nachfrage), im Ergebnis g=0 */
@@ -463,9 +472,10 @@ const Practice = {
   flushSwipe(){
     if(!this.busy || !this.swipeT) return;
     clearTimeout(this.swipeT); this.swipeT=null; this.busy=false;
-    const id=this.queue[this.idx];
-    if(this.pendingG && id && this.revealed){ if(!this.cfg.noRate) rate(id,this.pendingG); this.results.push({id,g:this.pendingG}); this.idx++; }
-    this.pendingG=null;
+    const g=this.pendingG; this.pendingG=null;
+    /* Wie eine normale Bewertung: Hilfe-Deckel, Kernpunkte, Fall-Schwachstelle, „Nicht gewusst“ kommt am Ende wieder.
+       Die Prüfer-Nachfrage entfällt (die Runde wird ja gerade verlassen oder beendet). */
+    if(g && this.queue[this.idx] && this.revealed){ this.commit(this.adjustGrade(g), {miss:this.kpMiss(), noDraw:true}); this.revealed=false; }
   },
   finish(early){
     this.flushSwipe(); this.revealed=false; this.listenStop();
@@ -563,6 +573,9 @@ document.addEventListener('keydown',e=>{
   if($('#overlayRoot .sheet-backdrop:not(.closing)')) return;
   if(/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||''))) return;
   if(e.metaKey||e.ctrlKey||e.altKey) return;
+  /* Gedrückt gehaltene Taste wirkt nur einmal – sonst rauscht z. B. Enter beim Aufwärmen durch alle Karten
+     oder „1“ bewertet die nächste Karte gleich mit */
+  if(e.repeat){ if(/^[1-4hH ]$|^Enter$/.test(e.key)) e.preventDefault(); return; }
   if(Practice.deep){
     if(!Practice.deep.shown && (e.key===' ' || e.key==='Enter') && !(e.target.closest && e.target.closest('button:not(#pDeepReveal)'))){ e.preventDefault(); Practice.revealDeep(); }
     else if(Practice.deep.shown && /^[12]$/.test(e.key)){ e.preventDefault(); Practice.answerDeep(e.key==='2'); }

@@ -3,8 +3,10 @@
 const Store = {
   ok: true,
   probe(){ try{ const k='__pr_probe'; localStorage.setItem(k,'1'); localStorage.removeItem(k); return true; }catch(e){ this.ok=false; return false; } },
-  get(key, fallback){ try{ const v = localStorage.getItem(key); return v==null ? fallback : JSON.parse(v); }catch(e){ this.ok=false; return fallback; } },
-  set(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); return true; }catch(e){ this.ok=false; return false; } },
+  /* Nur ein fehlgeschlagener Zugriff zählt als „Speichern geht nicht“ – unlesbarer Inhalt ist kein Speicherproblem */
+  get(key, fallback){ let v; try{ v = localStorage.getItem(key); }catch(e){ this.ok=false; return fallback; } if(v==null) return fallback; try{ return JSON.parse(v); }catch(e){ return fallback; } },
+  /* Klappt Schreiben wieder (z. B. nach vollem Speicher), verschwindet der Hinweis */
+  set(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); this.ok=true; return true; }catch(e){ this.ok=false; return false; } },
   raw(key){ try{ return localStorage.getItem(key); }catch(e){ return null; } }
 };
 const STORE_KEY = 'pruefungsreif_v1';
@@ -18,7 +20,9 @@ let S = defaultState();
 function loadState(){
   Store.probe();
   const saved = Store.get(STORE_KEY, null);
-  if(saved && typeof saved==='object'){
+  /* Unlesbarer Lernstand: Rohtext einmalig beiseitelegen, bevor der nächste Speichervorgang ihn überschreibt */
+  if(saved===null){ const raw=Store.raw(STORE_KEY); if(raw && raw!=='null' && Store.raw(STORE_KEY+'_defekt')==null){ try{ localStorage.setItem(STORE_KEY+'_defekt', raw); }catch(e){} } }
+  if(saved && typeof saved==='object' && !Array.isArray(saved)){
     S = Object.assign(defaultState(), saved);
     S.settings = Object.assign(defaultState().settings, saved.settings||{});
     S.cards = saved.cards || {}; S.days = saved.days || {}; S.exams = Array.isArray(saved.exams) ? saved.exams : [];

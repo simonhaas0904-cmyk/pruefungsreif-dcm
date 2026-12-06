@@ -5,7 +5,7 @@ TERMS.push(...[
     "t": "4P des Marketings",
     "c": "marketing",
     "r": ["Marktsegmentierung, Targeting, Positionierung (STP)", "Preismanagement", "Sortimentspolitik (Breite & Tiefe)", "Omnichannel / Unified Commerce"],
-    "d": "Product (Leistungsangebot: Eigenschaften, Qualität, Sortiment), Price (Preispolitik: Preisniveau, Rabatte, Konditionen), Place (Distributionspolitik: Vertriebswege, Verfügbarkeit) und Promotion (Kommunikationspolitik: Werbung, PR, Verkaufsförderung) – die vier klassischen Stellhebel des Marketing-Mix nach McCarthy. Für Dienstleistungen wird das Modell oft um People, Process und Physical Evidence zu den „7Ps“ erweitert.",
+    "d": "Product (Leistungsangebot: Eigenschaften, Qualität, Sortiment), Price (Preispolitik: Preisniveau, Rabatte, Konditionen), Place (Distributionspolitik: Vertriebswege, Verfügbarkeit) und Promotion (Kommunikationspolitik: Werbung, PR, Verkaufsförderung) – die vier klassischen Stellhebel des Marketing-Mix nach McCarthy. Für Dienstleistungen wird das Modell nach Booms und Bitner um People, Process und Physical Evidence zu den „7P“ erweitert.",
     "x": "Ein Sportartikelhersteller entscheidet z. B. über Produktqualität (Product), Premium- vs. Einstiegspreis (Price), Verkauf im eigenen Onlineshop vs. über den Fachhandel (Place) und eine Kampagne mit Sportlern (Promotion) – erst im Zusammenspiel aller vier Hebel ergibt sich eine stimmige Marktbearbeitung.",
     "n": [
       [
@@ -88,7 +88,7 @@ TERMS.push(...[
     "t": "Betriebsformen des Handels",
     "c": "marketing",
     "r": ["Sortimentspolitik (Breite & Tiefe)", "EDLP", "Online- vs. stationärer Handel (rechtliche Unterschiede)", "Omnichannel / Unified Commerce"],
-    "d": "Unterschieden werden stationäre Formen wie Fachgeschäft (enges, tiefes Sortiment, hohe Beratung), Discounter (schmales, flaches Sortiment, Preisfokus) und Warenhaus (breites Vollsortiment) sowie nicht-stationäre Formen wie Versandhandel und E-Commerce, jeweils nach Sortiment, Service und Standortkonzept. Die Wahl der Betriebsform prägt Standort-, Sortiments- und Preisstrategie.",
+    "d": "Unterschieden werden stationäre Formen wie Fachgeschäft (schmales, tiefes Sortiment, hohe Beratung), Fachmarkt (tiefes Sortiment einer Branche in Selbstbedienung auf großer Fläche, z. B. Elektronik- oder Baumarkt), Discounter (schmales, flaches Sortiment, Preisfokus), Supermarkt bzw. SB-Warenhaus (breites Lebensmittel- und Non-Food-Sortiment in Selbstbedienung) und Warenhaus (breites Vollsortiment mit Bedienung in Innenstadtlage) sowie nicht-stationäre Formen wie Versandhandel, Onlineshop und Online-Marktplatz, jeweils nach Sortiment, Service, Preisniveau und Standortkonzept. Die Wahl der Betriebsform prägt Standort-, Sortiments- und Preisstrategie.",
     "x": "Ein Fahrradfachgeschäft führt wenige Warengruppen, darin aber viele Modelle samt Beratung und Werkstatt; ein Discounter bietet Fahrräder nur zeitweise als Aktionsartikel zum Niedrigpreis an. Ein reiner Onlinehändler verkauft dagegen ohne Ladenlokal bundesweit, muss aber Versand, Montagehinweise und Retouren selbst organisieren.",
     "n": [
       [
@@ -97,7 +97,7 @@ TERMS.push(...[
       ],
       [
         "Wie verändert der E-Commerce die stationären Betriebsformen?",
-        "Höhere Preistransparenz und Bequemlichkeit des Onlinehandels setzen vor allem Warenhäuser und Fachhandel unter Druck. Stationäre Händler reagieren mit Omnichannel-Konzepten wie Click & Collect sowie mit stärkerem Fokus auf Beratung, Service und Einkaufserlebnis."
+        "Preistransparenz und Bequemlichkeit des Onlinehandels setzen vor allem Warenhäuser und Fachhandel unter Druck, sichtbar etwa an den wiederholten Insolvenzen und Filialschließungen von Galeria. Stationäre Händler reagieren mit Omnichannel wie Click & Collect und mehr Beratung, Service und Einkaufserlebnis."
       ]
     ],
     "p": {
@@ -328,6 +328,7 @@ TERMS.push(...[
   },
   {
     "id": "customer-relationship-management",
+    "chk": "2026-12",
     "t": "Customer Relationship Management",
     "c": "marketing",
     "r": ["Customer Lifetime Value", "Datenschutz-Grundverordnung (DSGVO)", "Churn Rate", "Big Data / 4Vs"],
@@ -340,7 +341,7 @@ TERMS.push(...[
       ],
       [
         "Woran scheitern CRM-Projekte häufig?",
-        "Oft nicht an der Software, sondern an schlechter Datenqualität, fehlender Akzeptanz bei Mitarbeitenden und unveränderten Prozessen. Hinzu kommen Datenschutzanforderungen der DSGVO, etwa eine Einwilligung für Werbe-E-Mails."
+        "Meist nicht an der Software, sondern an schlechter Datenqualität, fehlender Akzeptanz und unveränderten Prozessen. Zudem braucht jede Verarbeitung eine Rechtsgrundlage (DSGVO), Werbe-E-Mails grundsätzlich eine Einwilligung (§ 7 UWG) – außer für ähnliche Waren an Bestandskunden mit Widerspruchsrecht (§ 7 Abs. 3 UWG)."
       ]
     ],
     "p": {
@@ -356,7 +357,7 @@ TERMS.push(...[
           [
             [
               "Welche rechtliche Hürde betrifft CRM-Systeme besonders?",
-              "Datenschutz nach DSGVO – z. B. ist für Werbe-E-Mails eine Einwilligung nötig."
+              "DSGVO (Rechtsgrundlage je Verarbeitung) und § 7 UWG: Werbe-E-Mails nur mit Einwilligung, Ausnahme ähnliche Waren an Bestandskunden (§ 7 Abs. 3 UWG)."
             ]
           ]
         ]
@@ -512,6 +513,7 @@ TERMS.push(...[
   },
   {
     "id": "influencer-marketing",
+    "chk": "2026-12",
     "t": "Influencer Marketing",
     "c": "marketing",
     "r": ["Social Commerce", "Marketing für junge Zielgruppen & neue Produkte", "Wettbewerbsrecht (UWG)"],
@@ -520,7 +522,7 @@ TERMS.push(...[
     "n": [
       [
         "Welche rechtlichen Pflichten gelten in Deutschland?",
-        "Kommerzielle Beiträge müssen klar als Werbung erkennbar sein, z. B. durch „Werbung“ oder „Anzeige“; fehlt die Kennzeichnung, droht ein Verstoß gegen das Wettbewerbsrecht (UWG) wegen Schleichwerbung. Dies gilt auch bei Gegenleistungen ohne Geldzahlung, etwa kostenlosen Produkten."
+        "Kommerzielle Beiträge müssen klar als Werbung erkennbar sein, etwa mit „Werbung“ oder „Anzeige“, sonst ist es unlautere Schleichwerbung (§ 5a Abs. 4 UWG). Das gilt auch bei Gegenleistungen ohne Geld, z. B. Gratisprodukten; nur wer ohne Gegenleistung über selbst gekaufte Produkte berichtet, muss nicht kennzeichnen."
       ],
       [
         "Wie misst man den Erfolg von Influencer-Kampagnen?",
@@ -582,7 +584,7 @@ TERMS.push(...[
           [
             [
               "Welche Kategorien gibt es im Kano-Modell neben Basis-, Leistungs-, Begeisterungsfaktoren?",
-              "Indifferente Merkmale (egal für den Kunden) und Rückweisungsmerkmale (lösen Unzufriedenheit aus)."
+              "Indifferente Merkmale (egal für den Kunden) und Rückweisungsmerkmale (ihr Vorhandensein löst Unzufriedenheit aus)."
             ]
           ]
         ]
@@ -594,7 +596,7 @@ TERMS.push(...[
     "t": "Kundenzufriedenheit",
     "c": "marketing",
     "r": ["Net Promoter Score (NPS)", "Kano-Modell", "Customer Lifetime Value", "Servicegrad"],
-    "d": "Der Grad, in dem die wahrgenommene Leistung eines Produkts die Erwartungen eines Kunden erfüllt oder übertrifft. Nach dem C/D-Paradigma entsteht Zufriedenheit, wenn die Leistung über der Erwartung liegt, und Unzufriedenheit, wenn sie darunter liegt; gemessen wird sie u. a. über Befragungen, den NPS oder Beschwerdequoten.",
+    "d": "Der Grad, in dem die wahrgenommene Leistung eines Produkts die Erwartungen eines Kunden erfüllt oder übertrifft. Nach dem Confirmation/Disconfirmation-Paradigma (C/D) vergleicht der Kunde Ist- und Soll-Leistung: Bestätigung (Ist = Soll) führt zu Zufriedenheit, positive Diskonfirmation (Ist > Soll) zu hoher Zufriedenheit bis Begeisterung, negative Diskonfirmation (Ist < Soll) zu Unzufriedenheit; gemessen wird sie u. a. über Befragungen, den NPS oder Beschwerdequoten.",
     "x": "Ein Onlineshop verspricht Lieferung in drei bis fünf Werktagen; kommt das Paket nach zwei Tagen, wird die Erwartung übertroffen und der Kunde ist zufrieden. Verspricht ein anderer Shop Lieferung am nächsten Tag und braucht ebenfalls zwei Tage, entsteht Unzufriedenheit, obwohl die tatsächliche Leistung identisch ist.",
     "n": [
       [
@@ -628,10 +630,11 @@ TERMS.push(...[
   },
   {
     "id": "marke",
+    "chk": "2026-12",
     "t": "Marke",
     "c": "marketing",
     "r": ["Eigenmarke", "Markenrecht", "Employer Branding", "Influencer Marketing"],
-    "d": "Name, Zeichen oder Symbol, das Produkte oder Leistungen eines Anbieters kennzeichnet und von der Konkurrenz unterscheidet. Eine starke Marke schafft Wiedererkennung, Vertrauen und Differenzierung und stellt oft einen erheblichen Unternehmenswert dar. Bilanziell gilt: Nach HGB dürfen nur erworbene Marken aktiviert werden; selbst geschaffene Marken unterliegen dem Aktivierungsverbot (§ 248 Abs. 2 Satz 2 HGB).",
+    "d": "Name, Zeichen oder Symbol, das Produkte oder Leistungen eines Anbieters kennzeichnet und von der Konkurrenz unterscheidet. Eine starke Marke schafft Wiedererkennung, Vertrauen und Differenzierung und stellt oft einen erheblichen Unternehmenswert dar. Bilanziell gilt: Erworbene Marken sind nach HGB als immaterielle Vermögensgegenstände zu aktivieren; selbst geschaffene Marken unterliegen dem Aktivierungsverbot (§ 248 Abs. 2 Satz 2 HGB).",
     "x": "Ein Onlinehändler für Laufbekleidung baut über Jahre eine eigene Marke auf; die Ausgaben für Werbung und Markenaufbau sind nach HGB Aufwand und erscheinen nicht als Vermögensgegenstand in der Bilanz. Kauft er dagegen eine bereits etablierte Sportmarke von einem anderen Unternehmen, wird diese als immaterieller Vermögensgegenstand aktiviert und planmäßig abgeschrieben.",
     "n": [
       [
@@ -652,7 +655,7 @@ TERMS.push(...[
         ],
         [
           "Wie werden Marken nach HGB bilanziert?",
-          "Nur erworbene Marken dürfen aktiviert werden; selbst geschaffene unterliegen dem Aktivierungsverbot (§ 248 Abs. 2 Satz 2 HGB).",
+          "Erworbene Marken werden aktiviert (Pflicht) und abgeschrieben; selbst geschaffene unterliegen dem Aktivierungsverbot (§ 248 Abs. 2 Satz 2 HGB).",
           [
             [
               "Warum dürfen selbst geschaffene Marken nicht aktiviert werden?",
@@ -855,6 +858,7 @@ TERMS.push(...[
   },
   {
     "id": "preismanagement",
+    "chk": "2026-12",
     "t": "Preismanagement",
     "c": "marketing",
     "r": ["Preiselastizität", "Preisdifferenzierung & Dynamic Pricing", "Preisuntergrenze", "Handelskalkulation (Bezugs- und Verkaufskalkulation)"],
@@ -1025,7 +1029,11 @@ TERMS.push(...[
       ],
       [
         "Wovon hängt der CPC bei SEA ab?",
-        "Die Anzeigenposition wird in einer Auktion bestimmt, in die neben dem Gebot die Anzeigenqualität einfließt, bei Google Ads etwa über den Qualitätsfaktor (u. a. erwartete Klickrate, Anzeigenrelevanz, Landingpage). Hohe Qualität kann daher bessere Positionen zu geringeren Klickpreisen ermöglichen, zudem steigt der CPC mit dem Wettbewerb um ein Keyword."
+        "Eine Auktion bestimmt die Position; neben dem Gebot zählt die Anzeigenqualität, bei Google Ads der Qualitätsfaktor (u. a. erwartete Klickrate, Anzeigenrelevanz, Landingpage). Hohe Qualität bringt bessere Positionen zu geringeren Klickpreisen; zudem steigt der CPC mit dem Wettbewerb ums Keyword."
+      ],
+      [
+        "Wie verändert generative KI die Suchmaschinenoptimierung?",
+        "KI-Antworten direkt in der Suche (z. B. Googles AI Overviews) und Chatbots beantworten viele Fragen ohne Klick auf eine Website (Zero-Click). SEO erweitert sich daher um Generative Engine Optimization (GEO): Inhalte so klar, belegt und strukturiert aufbereiten, dass KI-Systeme sie als Quelle nennen."
       ]
     ],
     "p": {
@@ -1044,16 +1052,21 @@ TERMS.push(...[
               "U. a. erwartete Klickrate, Anzeigenrelevanz, Landingpage – hohe Qualität ermöglicht bessere Positionen zu geringerem CPC."
             ]
           ]
+        ],
+        [
+          "Wie verändert generative KI die Suchmaschinenoptimierung (SEO)?",
+          "KI-Antworten in der Suche senken Klicks auf Websites (Zero-Click); SEO wird um GEO ergänzt: Inhalte so aufbereiten, dass KI-Systeme sie als Quelle nennen."
         ]
       ]
     }
   },
   {
     "id": "social-commerce",
+    "chk": "2026-12",
     "t": "Social Commerce",
     "c": "marketing",
     "r": ["Influencer Marketing", "Digitale Plattformen", "Marketing für junge Zielgruppen & neue Produkte", "Digital Services Act (DSA)"],
-    "d": "Der Verkauf von Produkten direkt über soziale Medien, die Einkaufsfunktionen in soziale Interaktionen integrieren, z. B. Shoppable Posts. Nutzer entdecken Produkte eher zufällig im Feed (Impulskauf), weshalb Social Commerce stark auf visuelle Inszenierung, Influencer und nahtlose In-App-Checkout-Prozesse setzt.",
+    "d": "Der Verkauf von Produkten direkt über soziale Medien, die Einkaufsfunktionen in soziale Interaktionen integrieren, z. B. Shoppable Posts oder TikTok Shop (in Deutschland seit 2025). Nutzer entdecken Produkte eher zufällig im Feed (Impulskauf), weshalb Social Commerce stark auf visuelle Inszenierung, Influencer und nahtlose In-App-Checkout-Prozesse setzt.",
     "x": "Ein kleines Label für handgemachten Schmuck markiert in Kurzvideos die gezeigten Ketten mit Produkt-Tags, sodass Nutzer direkt aus dem Feed kaufen können, ohne den Onlineshop separat aufzurufen. Ergänzend stellt es neue Kollektionen im Livestream vor und beantwortet Fragen in Echtzeit (Live Shopping).",
     "n": [
       [
@@ -1340,7 +1353,7 @@ TERMS.push(...[
     "c": "marketing",
     "d": "Die Sortimentspolitik legt fest, welche Waren ein Händler in welcher Auswahl anbietet – die Produktpolitik des Handels. Die Sortimentsbreite gibt an, wie viele Warengruppen oder Produktlinien geführt werden (breit vs. schmal), die Sortimentstiefe, wie viele Artikel, Marken und Varianten es innerhalb einer Warengruppe gibt (tief vs. flach). Das Kernsortiment bringt den Großteil von Umsatz und Profil, das Randsortiment ergänzt es (Zusatz- und Impulskäufe). Entscheidungen sind Sortimentserweiterung (neue Warengruppen, Eigenmarken), Sortimentsvertiefung und Sortimentsbereinigung (Auslistung schwacher Artikel, z. B. nach ABC-Analyse oder Deckungsbeitrag). Zu breite und tiefe Sortimente binden Kapital und Lagerfläche und können Kunden überfordern; zu schmale verlieren Kunden an Wettbewerber. Online ist dank virtueller Regalfläche ein viel tieferes Sortiment möglich (Long Tail), aber nicht jeder gelistete Artikel ist profitabel.",
     "k": "Sortimentsbreite = Zahl der Warengruppen, Sortimentstiefe = Auswahl innerhalb einer Warengruppe; dazu Kern- vs. Randsortiment und Erweiterung, Vertiefung oder Bereinigung.",
-    "x": "Ein Fachgeschäft für Laufbedarf führt wenige Warengruppen (schmal), darin aber viele Schuhmodelle in allen Größen und Weiten (tief). Ein Discounter bietet viele Warengruppen mit je wenigen Artikeln (breiter, flach). Der Onlineshop des Fachhändlers ergänzt Nischenmodelle, die im Laden keinen Platz hätten.",
+    "x": "Ein Fachgeschäft für Laufbedarf führt wenige Warengruppen (schmal), darin aber viele Schuhmodelle in allen Größen und Weiten (tief). Ein Discounter führt wenige Warengruppen mit je wenigen Artikeln (schmal und flach), ein Warenhaus dagegen sehr viele Warengruppen (breit). Der Onlineshop des Fachhändlers ergänzt Nischenmodelle, die im Laden keinen Platz hätten.",
     "tip": "Breite und Tiefe immer an einer konkreten Betriebsform zeigen (Fachgeschäft, Discounter, Warenhaus, eigener Betrieb) und die Kehrseite nennen: Kapitalbindung und Komplexität.",
     "n": [
       [
@@ -1421,6 +1434,7 @@ TERMS.push(...[
   },
   {
     "id": "preisdifferenzierung-dynamic-pricing",
+    "chk": "2026-12",
     "t": "Preisdifferenzierung & Dynamic Pricing",
     "c": "marketing",
     "d": "Bei der Preisdifferenzierung verkauft ein Anbieter gleiche oder sehr ähnliche Leistungen zu unterschiedlichen Preisen, um die unterschiedliche Zahlungsbereitschaft der Kunden abzuschöpfen. Formen sind zeitlich (Frühbucher, Happy Hour), räumlich (Länderpreise), personenbezogen (Studierendenrabatt), mengenbezogen (Staffelpreise) und leistungsbezogen (Versionen wie Standard- und Premiumversand). Voraussetzung ist, dass sich die Märkte trennen lassen und Kunden nicht einfach in die günstigere Gruppe wechseln. Dynamic Pricing passt Preise automatisiert und häufig an Nachfrage, Wettbewerbspreise, Lagerbestand oder Tageszeit an; personalisierte Preise gehen noch weiter und richten sich nach Daten über den einzelnen Kunden. Rechtlich muss ein Onlinehändler darauf hinweisen, wenn ein Preis auf Grundlage automatisierter Entscheidungsfindung personalisiert wurde; bei Preisermäßigungen ist der niedrigste Preis der letzten 30 Tage anzugeben (§ 11 PAngV). Risiken sind wahrgenommene Unfairness, Vertrauensverlust und Preiskämpfe zwischen Algorithmen.",
@@ -1434,6 +1448,10 @@ TERMS.push(...[
       [
         "Wo liegt die Grenze von Dynamic Pricing?",
         "Bei Fairness und Vertrauen: Kunden reagieren empfindlich, wenn sie für dasselbe Produkt mehr zahlen als andere. Rechtlich gelten Informationspflichten zu personalisierten Preisen und Preisermäßigungen, kartellrechtlich darf es keine Preisabsprache über Algorithmen geben."
+      ],
+      [
+        "Welche Grade der Preisdifferenzierung unterscheidet man?",
+        "1. Grades: Jeder zahlt seine maximale Zahlungsbereitschaft (theoretisches Ideal, am nächsten kommen personalisierte Preise). 2. Grades: Kunden wählen selbst (Selbstselektion), z. B. Mengenrabatte oder Versionen. 3. Grades: Der Anbieter trennt nach beobachtbaren Gruppenmerkmalen, z. B. Studierende, Regionen."
       ]
     ],
     "p": {

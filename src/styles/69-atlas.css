@@ -31,7 +31,7 @@
 .atl-head:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
 .atl-name{grid-area:name;font-size:var(--fs-body);font-weight:var(--fw-semi);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .atl-val{grid-area:val;font-size:var(--fs-caption);color:var(--label-2);font-variant-numeric:tabular-nums;margin-top:2px}
-.atl-go{grid-area:go;font-size:1.25rem;line-height:1;color:var(--label-3);transition:color var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
+.atl-go{grid-area:go;font-size:1.25rem;line-height:1;color:var(--label-2);transition:color var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
 .atl-head:hover .atl-go,.atl-head:focus-visible .atl-go{color:var(--label);transform:translateX(2px)}
 
 .atl-cells{display:flex;flex-wrap:wrap;gap:3px;padding-top:var(--s1)}

@@ -87,7 +87,7 @@ TERMS.push(...[
     "t": "Bedürfnis- und Motivationstheorien (McClelland/Herzberg/Wert-Erwartungsmodelle)",
     "c": "personal",
     "f": 1,
-    "d": "McClelland unterscheidet Leistungs-, Macht- und Anschlussmotiv als unterschiedlich stark ausgeprägte Antriebe. Herzbergs Zwei-Faktoren-Theorie trennt Motivatoren (z. B. Anerkennung, Verantwortung), die echte Zufriedenheit erzeugen, von Hygienefaktoren (z. B. Gehalt), deren Fehlen Unzufriedenheit auslöst. Erwartungs-Wert-Modelle erklären Motivation als Produkt aus Erfolgserwartung und dem Wert des erwarteten Ergebnisses.",
+    "d": "McClelland unterscheidet Leistungs-, Macht- und Anschlussmotiv als unterschiedlich stark ausgeprägte Antriebe. Herzbergs Zwei-Faktoren-Theorie trennt Motivatoren (z. B. Anerkennung, Verantwortung), die echte Zufriedenheit erzeugen, von Hygienefaktoren (z. B. Gehalt), deren Fehlen Unzufriedenheit auslöst. Erwartungs-Wert-Modelle wie Vrooms VIE-Theorie erklären Motivation als Produkt aus Erfolgserwartung und dem Wert (Valenz) des erwarteten Ergebnisses.",
     "n": [
       [
         "Ist Gehalt nach Herzberg ein Motivator?",
@@ -303,6 +303,10 @@ TERMS.push(...[
       [
         "Welche Risiken oder Herausforderungen bringt Diversity mit sich?",
         "Vielfältige Teams können anfangs mehr Abstimmungsaufwand und Konflikte haben, z. B. durch Untergruppenbildung entlang von Merkmalen. Wird Diversity nur symbolisch betrieben, etwa als Quote ohne echte Beteiligung, entstehen eher Frust und Glaubwürdigkeitsprobleme."
+      ],
+      [
+        "Welchen rechtlichen Rahmen hat Diversity in Deutschland?",
+        "Das Allgemeine Gleichbehandlungsgesetz (AGG) verbietet Benachteiligungen wegen ethnischer Herkunft, Geschlecht, Religion oder Weltanschauung, Behinderung, Alter und sexueller Identität – schon bei Stellenanzeige und Auswahl. Verstöße können Entschädigung auslösen; Diversity Management geht freiwillig darüber hinaus."
       ]
     ],
     "p": {
@@ -357,7 +361,7 @@ TERMS.push(...[
     "t": "Führungsstile: Aufgaben- und Beziehungsorientierung",
     "c": "personal",
     "r": ["Leadership vs. Management", "Delegation", "Bedürfnis- und Motivationstheorien (McClelland/Herzberg/Wert-Erwartungsmodelle)"],
-    "d": "Führungskräfte werden danach klassifiziert, wie stark sie Struktur, Ziele und Kontrolle betonen (aufgabenorientiert) versus Vertrauen, Wertschätzung und Beziehungspflege (beziehungsorientiert), z. B. in den Ohio-State-Studien. Erfolgreiche Führung kombiniert häufig beide Dimensionen situativ.",
+    "d": "Führungskräfte werden danach klassifiziert, wie stark sie Struktur, Ziele und Kontrolle betonen (aufgabenorientiert) versus Vertrauen, Wertschätzung und Beziehungspflege (beziehungsorientiert), z. B. in den Ohio-State-Studien als „Initiating Structure“ und „Consideration“. Erfolgreiche Führung kombiniert häufig beide Dimensionen situativ.",
     "x": "Eine Projektleiterin legt in der heißen Phase vor dem Go-live klare Aufgaben, Deadlines und tägliche Statusabfragen fest (aufgabenorientiert). Nach dem Go-live nimmt sie sich bewusst Zeit für Einzelgespräche, Anerkennung und die Entwicklungswünsche des Teams (beziehungsorientiert).",
     "n": [
       [
@@ -367,6 +371,10 @@ TERMS.push(...[
       [
         "Was ist die Kritik an rein verhaltensorientierten Führungsansätzen?",
         "Sie suchen oft einen universell besten Stil und berücksichtigen Situation, Aufgabe und Mitarbeitende zu wenig. Zudem sind die Zusammenhänge zwischen Führungsverhalten und Leistung empirisch nicht eindeutig, was zur Entwicklung situativer Führungstheorien führte."
+      ],
+      [
+        "Welche klassischen Führungsstile werden außerdem unterschieden?",
+        "Nach Lewin der autoritäre, der kooperative (demokratische) und der Laissez-faire-Stil. Tannenbaum und Schmidt ordnen Führungsstile auf einem Kontinuum nach dem Entscheidungsspielraum der Mitarbeitenden – von autoritär (Vorgesetzter entscheidet allein) bis autonom (die Gruppe entscheidet selbst)."
       ]
     ],
     "p": {
@@ -486,6 +494,10 @@ TERMS.push(...[
       [
         "Welche Instrumente der internen Beschaffung gibt es?",
         "Typisch sind innerbetriebliche Stellenausschreibung, Versetzung, Beförderung, Nachfolgeplanung sowie Personalentwicklung, z. B. über Trainee- oder Talentprogramme. Auch Mehrarbeit oder Arbeitszeitverlängerung können kurzfristig Bedarf ohne Neueinstellung decken."
+      ],
+      [
+        "Welche Rolle spielt der Betriebsrat bei der internen Stellenbesetzung?",
+        "Er kann verlangen, dass Stellen vor der Besetzung innerbetrieblich ausgeschrieben werden (§ 93 BetrVG). Bei Einstellungen und Versetzungen in Unternehmen mit mehr als 20 wahlberechtigten Beschäftigten muss er zudem beteiligt werden und kann aus bestimmten Gründen die Zustimmung verweigern (§ 99 BetrVG)."
       ]
     ],
     "p": {
@@ -581,7 +593,7 @@ TERMS.push(...[
     "t": "Lebensarbeitszeitmodell",
     "c": "personal",
     "r": ["Renteneintritt & gesetzliche Rente", "Gen Z: Anforderungen an den Arbeitsmarkt", "War for Talent"],
-    "d": "Ein Arbeitszeitmodell, bei dem Mitarbeitende über einen längeren Zeitraum Arbeitszeit oder Entgelt auf einem Wertguthabenkonto ansparen, z. B. für einen gleitenden Ruhestandsübergang, ein Sabbatical oder eine Pflegezeit. Das Guthaben muss meist gegen die Insolvenz des Arbeitgebers abgesichert werden.",
+    "d": "Ein Arbeitszeitmodell, bei dem Mitarbeitende über einen längeren Zeitraum Arbeitszeit oder Entgelt auf einem Wertguthabenkonto ansparen, z. B. für einen gleitenden Ruhestandsübergang, ein Sabbatical oder eine Pflegezeit. Rechtsgrundlage für solche Wertguthaben sind die §§ 7b ff. SGB IV; das Guthaben muss ab einer bestimmten Höhe gegen die Insolvenz des Arbeitgebers abgesichert werden (§ 7e SGB IV).",
     "x": "Ein Consultant lässt über mehrere Jahre einen Teil seines Bonus und einzelne Überstunden in ein Wertguthaben einfließen. Damit finanziert er später eine mehrmonatige bezahlte Auszeit für eine Weiterbildung, ohne in dieser Zeit auf Gehalt verzichten zu müssen.",
     "n": [
       [
@@ -867,7 +879,7 @@ TERMS.push(...[
     "n": [
       [
         "Ist das Klischee „Gen Z will nicht arbeiten“ haltbar?",
-        "Pauschal nicht: Studien zeigen eher andere Prioritäten (Balance, Sinn) und eine stärkere Verhandlungsposition durch den Fachkräftemangel."
+        "Pauschal nicht: Studien zeigen eher andere Prioritäten (Balance, Sinn) und eine stärkere Verhandlungsposition durch den Fachkräftemangel. Diese Position hängt aber von der Konjunktur ab: Bei steigender Arbeitslosigkeit wie 2025/26 haben es gerade Berufseinsteiger ohne gefragte Qualifikation schwerer."
       ],
       [
         "Wie bindet ein Unternehmen Gen-Z-Talente?",

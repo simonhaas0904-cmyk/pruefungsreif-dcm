@@ -49,10 +49,6 @@
 .sheet-backdrop.swap,.sheet-backdrop.swap .sheet{transition:none}
 .sheet-backdrop.swap .sheet-body{animation:fadeUp var(--t-slow) var(--ease)}
 .sheet-head{touch-action:pan-y}
-/* Frühere Vollbild-Variante wie ein normaler Dialog */
-.sheet-full{height:auto;max-height:min(88vh,920px)}
-.sheet-full .sheet-head{align-items:center;padding-top:var(--s4)}
-.sheet-full .sheet-head h2{font-size:var(--fs-title3);letter-spacing:-.02em;line-height:1.2}
 @media (prefers-reduced-motion: reduce){.sheet,.sheet-backdrop{transition:none}.sheet-backdrop.swap .sheet-body{animation:none}}
 
 /* ---------- Einstellungen: Abschnitte als Zeilen (Titel + Erklärung | Bedienung) ---------- */

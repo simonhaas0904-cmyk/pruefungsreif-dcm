@@ -4,7 +4,7 @@ Inoffizielle Lernhilfe für die mündliche Prüfung im Studiengang Digital Comme
 
 **App öffnen:** https://simonhaas0904-cmyk.github.io/pruefungsreif-dcm/
 
-272 Begriffe in 11 Themengebieten, Karteikasten (Leitner), Active-Recall-Üben, Prüfungssimulation mit Timer und Prüfer-Nachfragen. Inhalte Stand 30.11.2026; Werte, die sich jährlich ändern, stehen mit ihrem Stand in der Karte, Stellen mit „Bitte prüfen“ vor der Prüfung nachschlagen.
+275 Begriffe in 11 Themengebieten, Karteikasten (Leitner), Active-Recall-Üben, Prüfungssimulation mit Timer und Prüfer-Nachfragen. Inhalte Stand 06.12.2026; Werte, die sich jährlich ändern, stehen mit ihrem Stand in der Karte, Stellen mit „Bitte prüfen“ vor der Prüfung nachschlagen.
 
 ## Datenschutz in einem Satz
 

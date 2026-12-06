@@ -6,8 +6,14 @@ const SPEECH_RATES = [[.85,'Ruhig'],[1,'Normal'],[1.15,'Zügig']];
 const SPEECH_PAUSES = [10,20,30];
 function speechVoices(){ try{ return window.speechSynthesis ? speechSynthesis.getVoices().filter(v=>/^de([-_]|$)/i.test(v.lang)) : []; }catch(e){ return []; } }
 function speechOK(){ return speechVoices().length>0; }
-/* Stimmen laden manche Browser verzögert: einmal nachmelden, damit Üben den Schalter nachträglich zeigt */
-if(window.speechSynthesis && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged',()=>{ if(typeof current!=='undefined' && current && current.id==='ueben' && !Practice.queue.length) Practice.render(); });
+/* Stimmen laden manche Browser verzögert: einmal nachmelden, damit Üben den Schalter nachträglich zeigt.
+   Nur wenn gerade die Üben-Auswahl offen ist und der Schalter dort fehlt bzw. wegfallen muss – eine laufende
+   Abgrenzen- oder Fall-Runde (Practice.queue ist dabei leer) würde sonst zurück auf die Auswahl geworfen. */
+if(window.speechSynthesis && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged',()=>{
+  if(typeof current==='undefined' || !current || current.id!=='ueben' || Practice.queue.length) return;
+  const setup=document.querySelector('#view-ueben .p-setup'); if(!setup) return;
+  if(!!setup.querySelector('#pListen')!==speechOK()) Practice.render();
+});
 function speechPrefs(){
   const s=(S.settings.speech && typeof S.settings.speech==='object') ? S.settings.speech : {};
   return {voice: typeof s.voice==='string' ? s.voice : '', rate: SPEECH_RATES.some(r=>r[0]===s.rate) ? s.rate : 1, pause: SPEECH_PAUSES.includes(s.pause) ? s.pause : 20};

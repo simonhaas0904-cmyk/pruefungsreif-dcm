@@ -59,7 +59,7 @@ TERMS.forEach(t=>{
 function knNetIds(t){
   const max = typeof NB_MAX==='number' ? NB_MAX : 8;
   return [...(REL[t.id]||[])].map(id=>BY_ID[id]).filter(Boolean)
-    .sort((a,b)=>(b.f?1:0)-(a.f?1:0) || a.t.localeCompare(b.t,'de',{sensitivity:'base'})).slice(0,max).map(o=>o.id);
+    .sort((a,b)=>(b.f?1:0)-(a.f?1:0) || deCompare(a.t,b.t)).slice(0,max).map(o=>o.id);
 }
 /* „Wird erwähnt bei“ (eigene Klasse .kn-back statt .rel: 69-atlas.css blendet .rel aus, wenn das Netz alle REL-Nachbarn zeigt): eingehende r-Verweise zuerst, dann Textnennungen; ohne eigene r.
    opts.net (Lernen mit Begriffsnachbarschaft): ohne die Begriffe, die das Netz schon als Knoten zeigt – keine Doppelung */

@@ -13,7 +13,7 @@ const ATLAS_LV_ORDER = {sicher:0, lernend:1, neu:2};
 function atlasHTML(){
   const areas = CAT_ORDER.map(c=>{
     const list = TERMS.filter(t=>t.c===c).slice().sort((a,b)=>
-      ATLAS_LV_ORDER[level(a.id)]-ATLAS_LV_ORDER[level(b.id)] || a.t.localeCompare(b.t,'de',{sensitivity:'base'}));
+      ATLAS_LV_ORDER[level(a.id)]-ATLAS_LV_ORDER[level(b.id)] || deCompare(a.t,b.t));
     const sure = list.filter(t=>level(t.id)==='sicher').length;
     const cells = list.map(t=>{
       const lv = level(t.id);
@@ -88,7 +88,7 @@ function nbMapHTML(t){
   const all = [...(REL[t.id]||[])].map(id=>BY_ID[id]).filter(Boolean);
   if(!all.length) return '';
   /* Kernthemen zuerst, dann alphabetisch; höchstens 8 */
-  const list = all.slice().sort((a,b)=>(b.f?1:0)-(a.f?1:0) || a.t.localeCompare(b.t,'de',{sensitivity:'base'})).slice(0,NB_MAX);
+  const list = all.slice().sort((a,b)=>(b.f?1:0)-(a.f?1:0) || deCompare(a.t,b.t)).slice(0,NB_MAX);
   const L = list.filter((_,i)=>i%2===0), R = list.filter((_,i)=>i%2===1);
   const rows = Math.max(L.length, R.length), H = Math.max(2,rows)*NB_ROW, cy = H/2;
   /* Bogen: mittlere Knoten weiter außen, obere/untere näher an der Mitte */
