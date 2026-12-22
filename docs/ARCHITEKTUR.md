@@ -79,3 +79,11 @@ Sobald es Lernfortschritt gibt, bittet die App den Browser per `navigator.storag
 - `APP_URL` (config.js) ist die feste Adresse aus G1. QR-Code und Lerngruppen-Links zeigen immer dorthin, auch aus dem Artefakt oder der Einzeldatei.
 - **Lerngruppen-Runde** (`ui/group.js`): Der Link `APP_URL#runde=1.<u|p>.<Optionen>.<Codes>` enthält die ganze Runde, es gibt keinen Server. `cardCode(id)` = 5 Zeichen FNV-1a der Karten-ID, also unabhängig von der Version; unbekannte Codes werden übersprungen, höchstens `GROUP_MAX` Begriffe. Üben: `Practice.start(ids,{group:true})`. Prüfung: `Exam.startGroup(ids,{mode,min,examiner})` → `run.fixed` (feste Folge in `draw()`), ohne Gesprächsfluss und ohne Köder aus dem eigenen Einstieg. Am Ende `groupTalkHTML()`: die bis zu 3 eigenen unsichersten Begriffe, kein Vergleich. Der Hash wird beim Start (`takeGroupHash` in main.js) und bei `hashchange` gelesen und danach durch den Bereich ersetzt. Weil die installierte App auf dem iPad einen eigenen Speicher hat, gibt es zusätzlich „Runde einer Lerngruppe öffnen“ zum Einfügen des Links (`openGroupPaste`).
 - **App weitergeben** (`ui/share-app.js`, `ui/qr.js`): eigener QR-Encoder (Byte-Modus, Level M, Version 1–6, Maskenwahl nach Norm), getestet mit dem QR-Leser von macOS (CoreImage) für Version 1–6 und am Bildschirmfoto. Farben über `--qr-dark`/`--qr-light`, in beiden Themen schwarz auf weiß. Das Plakat ist ein eigenes Element `#printPoster`, das nur `@media print` zeigt; im Artefakt gibt es keinen Druckknopf.
+
+## Optimierungsrunde (2.9.0)
+
+- **Start:** `noticesHTML()` steht über der Tagesaufgabe (nur Fortsetzen-Leiste, Vorabend/Prüfungstag), `extrasHTML()` darunter (Installationskarte, „Außerdem“).
+- **Einrichtung unter 1024 px:** In Üben und Prüfung löst `display:contents` die Seitenspalte auf; die Startkarte klebt als einzeilige Leiste unten.
+- **Protokoll:** `Exam.finish()` wertet aus und speichert, `Exam.drawResult()` zeichnet nur. Begriffe öffnen die Karte im Sheet; `run.back` zeigt das Protokoll nach einem Sprung ins Lernen einmalig wieder.
+- **Suche:** Findet `knQueryPlain` nichts, versucht `knQuery` erst das Fachwort aus `KN_SYN`, dann den Vergleich ohne Leerzeichen (`knSqMatch`).
+- **Rauchtest:** `node scripts/smoke.mjs` prüft Bereiche, Hauptknöpfe und Abläufe in drei Fenstergrößen.

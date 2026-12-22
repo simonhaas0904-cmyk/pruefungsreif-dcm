@@ -54,6 +54,12 @@
 #view-pruefung .ex-facts dd{margin:0;font-size:var(--fs-body);font-weight:var(--fw-semi);text-align:right}
 #view-pruefung .ex-sum .btn.primary{min-height:56px;font-size:var(--fs-callout)}
 #view-pruefung .ex-sum .kbd-hint{margin:calc(-1 * var(--s1)) 0 0;line-height:1.7}
+/* Kurzfassung „Prüfung · bis 30 Min. · Alle Gebiete“: nur hochkant sichtbar (Leiste unten) */
+#view-pruefung .ex-short{display:none;margin:0;font-size:var(--fs-foot);color:var(--label-2);line-height:1.4}
+/* Lerngruppen-Links ab 1024 px: wie früher im Kasten „Deine Simulation“, nahtlos angesetzt (kein Gap, eine Linie, Trennlinie über den Links) */
+#view-pruefung .ex-aside > .ex-sum{border-bottom-left-radius:0;border-bottom-right-radius:0}
+#view-pruefung .ex-aside > .grp-actions{margin-top:calc(-1 * var(--s4));border-top:none;border-radius:0 0 var(--r-l) var(--r-l);padding:var(--s3) var(--s5) var(--s5);background:var(--surface);box-shadow:inset 1px 0 0 var(--pos-soft),inset -1px 0 0 var(--pos-soft),inset 0 -1px 0 var(--pos-soft),var(--shadow-card)}
+#view-pruefung .ex-aside > .grp-actions::before{content:"";display:block;height:1px;background:var(--sep);margin:0 0 var(--s3)}
 #view-pruefung .ex-guide{display:flex;align-items:flex-start;gap:var(--s3);width:100%;border:none;text-align:left;font:inherit;font-size:var(--fs-body);font-weight:var(--fw-semi);line-height:1.4;color:var(--label);padding:var(--s4) var(--s5);cursor:pointer;transition:background var(--t-fast) var(--ease)}
 #view-pruefung .ex-guide:hover{background:var(--surface-2)}
 #view-pruefung .ex-guide-ico{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pos-soft);color:var(--pos-text)}
@@ -140,18 +146,28 @@
 #view-pruefung .ex-log .wcard-head{margin-bottom:var(--s2);flex-wrap:wrap}
 #view-pruefung .ex-log .protocol{margin:0}
 #view-pruefung .ex-log .protocol > li{padding:var(--s3) 0}
+/* Begriffe im Protokoll als Knöpfe: Tippfläche mindestens 44 px, lesbar im dunklen Bereich */
+#view-pruefung .ex-log .ex-card-btn{display:inline-flex;align-items:center;min-height:var(--tap);max-width:100%;padding:0;text-align:left;font-size:inherit;font-weight:var(--fw-semi);color:var(--label);text-decoration-color:var(--label-2)}
+#view-pruefung .ex-log .ex-card-btn:hover{color:var(--label);text-decoration-color:var(--label)}
+#view-pruefung .ex-pq-fu{display:block;font-size:var(--fs-foot);color:var(--label-2)}
+#view-pruefung .ex-tap-note{margin:0 0 var(--s2)}
 
 /* ---------- iPad hochkant / Split View ---------- */
 @media (max-width:1023px){
-  /* Einrichtung: Zusammenfassung unter den Optionen, Kennzahlen zweispaltig, Start rechts */
-  #view-pruefung .ex-setup > .ex-aside{grid-column:1 / -1;position:static}
-  #view-pruefung .ex-sum{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);column-gap:var(--s5);row-gap:var(--s3);align-items:end}
-  #view-pruefung .ex-sum .wcard-head{grid-column:1 / -1}
-  #view-pruefung .ex-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s4);grid-row:2 / span 2}
-  #view-pruefung .ex-facts > div{flex-direction:column;align-items:flex-start;gap:0;box-shadow:inset 0 -.5px 0 var(--sep)}
-  #view-pruefung .ex-facts dd{text-align:left}
-  #view-pruefung .ex-sum .btn.primary{grid-column:2;grid-row:2}
-  #view-pruefung .ex-sum .kbd-hint{grid-column:2;grid-row:3}
+  /* Einrichtung hochkant: Optionen oben, Links und Hinweise als normale Blöcke, „Deine Simulation“ + Start als Leiste unten (klebt).
+     Der Aside-Kasten entfällt (display:contents), seine Kinder werden Zeilen des Einrichtungsrasters. */
+  #view-pruefung .ex-setup > .ex-aside{display:contents}
+  #view-pruefung .ex-aside > *{grid-column:1 / -1}
+  #view-pruefung .ex-aside > .grp-actions{order:1;margin-top:0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s5);background:none;border-radius:0;box-shadow:none;padding:var(--s4) var(--s5) 0;border-top:1px solid var(--sep)}
+  #view-pruefung .ex-aside > .grp-actions::before{display:none}
+  #view-pruefung .ex-aside > .ex-guide{order:2}
+  #view-pruefung .ex-aside > .ex-last{order:3}
+  #view-pruefung .ex-aside > .ex-sum{order:4;position:sticky;bottom:var(--s4);z-index:5;background:var(--surface);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s4);align-items:center;padding:var(--s4) var(--s5);border-radius:var(--r-l)}
+  #view-pruefung .ex-sum .wcard-head{grid-column:1;grid-row:1;margin:0;align-self:end}
+  #view-pruefung .ex-sum .wcard-head h2{font-size:var(--fs-callout)}
+  #view-pruefung .ex-short{display:block;grid-column:1;grid-row:2}
+  #view-pruefung .ex-sum .btn.primary{grid-column:2;grid-row:1 / span 2;width:auto;min-width:200px}
+  #view-pruefung .ex-facts,#view-pruefung .ex-sum .kbd-hint{display:none}
   #view-pruefung .mode-tiles .tile-desc{font-size:var(--fs-foot)}
 
   /* Sitzung: Seitenspalte → klebende Leiste oben (Ring klein, Zeit, Zähler, Pause/Beenden) */
@@ -174,6 +190,8 @@
   #view-pruefung .ex-main .exam-card .flash-q{font-size:1.75rem}
   #view-pruefung .ex-main .exam-tile{--ind:var(--s5)}
   #view-pruefung .ex-paused{min-height:300px}
+  /* Etikett „Prüfungsraum“ mit ?-Knopf nur in der laufenden Sitzung weg: sonst belegt es eine Spalte der Leiste (Pause/Beenden brechen um) */
+  #view-pruefung .ex-run .ex-room{display:none}
 
   /* Protokoll: Ergebnis-Karte volle Breite, links Zahl und Urteil, rechts Verteilung und Aktionen */
   #view-pruefung .ex-result > .ex-res-aside{grid-column:1 / -1;position:static}
@@ -196,3 +214,9 @@
   #view-pruefung .ex-clockcard .exam-bar .btn{flex:1}
   #view-pruefung .ex-clock-txt .eyebrow{display:none}
 }
+
+/* Sheet „Begriff aus dem Protokoll“ (liegt in #overlayRoot, daher ohne #view-pruefung): offene Nachfragen zuerst */
+.ex-open-fu{display:flex;flex-direction:column;gap:var(--s3);margin:0 0 var(--s5);padding:var(--s4) var(--s5);background:var(--surface-2);border-radius:var(--r-m);box-shadow:inset 3px 0 0 var(--petrol-300)}
+.ex-open-q p{margin:0}
+.ex-open-q + .ex-open-q{padding-top:var(--s3);box-shadow:inset 0 .5px 0 var(--sep)}
+.ex-open-ask{font-weight:var(--fw-semi)}

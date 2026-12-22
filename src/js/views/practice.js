@@ -121,11 +121,13 @@ const Practice = {
           ${typeof contrastSetupHTML==='function'?contrastSetupHTML():''}
           ${typeof casesSetupHTML==='function'?casesSetupHTML():''}
         </div>
-        <aside class="c-4 wcard p-sum" aria-labelledby="sumLbl">
-          <div class="wcard-head"><h2 id="sumLbl">Deine Runde</h2></div>
-          <div id="pSum" aria-live="polite">${this.summaryHTML()}</div>
-          <button class="btn primary cta block" type="button" id="pStart">Los geht’s</button>
-          <p class="muted kbd-hint">Tastatur: <kbd>Leertaste</kbd> aufdecken · <kbd>1</kbd>–<kbd>4</kbd> bewerten</p>
+        <aside class="c-4 p-aside" aria-labelledby="sumLbl">
+          <div class="wcard p-sum">
+            <div class="wcard-head"><h2 id="sumLbl">Deine Runde</h2></div>
+            <div id="pSum" aria-live="polite">${this.summaryHTML()}</div>
+            <button class="btn primary cta block" type="button" id="pStart">Los geht’s</button>
+            <p class="muted kbd-hint">Tastatur: <kbd>Leertaste</kbd> aufdecken · <kbd>1</kbd>–<kbd>4</kbd> bewerten</p>
+          </div>
           <div class="grp-actions"><button class="link" type="button" id="pGroup">${ico('share')}Mit Lerngruppe teilen</button>
             <button class="link" type="button" id="pGroupOpen">Runde einer Lerngruppe öffnen</button></div>
         </aside>

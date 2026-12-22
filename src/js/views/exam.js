@@ -8,6 +8,8 @@ const EXAM_MIN_VERDICT = 5;
 const EXAM_BIZ_MAX = 2, EXAM_BIZ_P = .3;
 /* Sprechdauer je Begriff: Hinweis „knapp“ unter 20 s (bei Gewusst), „lang“ über 3 Min. (#12) */
 const EXAM_PACE = [20, 180];
+/* Gebietsauswahl als Wort (Zusammenfassung und Kurzfassung der Einrichtung) */
+const EXAM_FOCUS_LBL = {real:'Alle Gebiete', classics:'Nur Kernthemen', weak:'Meine Schwachstellen'};
 function examPaceNote(sec, ok){ return sec>EXAM_PACE[1] ? 'lang' : ok && sec<EXAM_PACE[0] ? 'knapp' : ''; }
 /* Kleiner Verlauf „gewusst“ der letzten Simulationen als Inline-SVG (letzter Punkt als Akzent) */
 function examTrendHTML(list){
@@ -54,7 +56,12 @@ const fmt = s => { s=Math.max(0,Math.round(s)); return `${Math.floor(s/60)}:${St
 const Exam = {
   cfg:{mode:'exam', min:20, focus:'real', intro:true, flow:true, examiner:false, scaffold:true},
   run:null, tick:null, wake:null,
-  render(){ if(this.run && !this.run.done){ if(!this.run.pausedAt && !this.tick) this.startTick(); this.drawStep(); } else this.drawSetup(); },
+  render(){
+    if(this.run && !this.run.done){ if(!this.run.pausedAt && !this.tick) this.startTick(); this.drawStep(); }
+    /* Nach einem Sprung aus dem Protokoll (Verweis im Sheet → Lernen) zeigt der nächste Besuch einmalig wieder das Protokoll */
+    else if(this.run && this.run.back){ this.run.back=false; this.drawResult(); }
+    else this.drawSetup();
+  },
   /* Bereich verlassen: Simulation automatisch pausieren, Timer stoppen, Bildschirmsperre freigeben */
   leave(){
     const r=this.run; if(!r || r.done) return;
@@ -94,12 +101,13 @@ const Exam = {
         <aside class="c-4 ex-aside" aria-labelledby="exSumLbl">
           <div class="wcard ex-sum">
             <div class="wcard-head"><h2 id="exSumLbl">Deine Simulation</h2></div>
+            <p class="ex-short" id="exSumShort">${esc(this.sumShort())}</p>
             <dl class="ex-facts" id="exSum">${this.sumHTML()}</dl>
             <button class="btn primary cta block" type="button" id="exStart">${ico('exam')}Simulation starten</button>
             <p class="muted kbd-hint">Tastatur: <kbd>1</kbd> nicht gewusst · <kbd>2</kbd> gewusst · <kbd>Enter</kbd> nächster Begriff · <kbd>P</kbd> Pause</p>
-            <div class="grp-actions"><button class="link" type="button" id="exGroup">${ico('share')}Mit Lerngruppe teilen</button>
-              <button class="link" type="button" id="exGroupOpen">Runde einer Lerngruppe öffnen</button></div>
           </div>
+          <div class="wcard grp-actions"><button class="link" type="button" id="exGroup">${ico('share')}Mit Lerngruppe teilen</button>
+            <button class="link" type="button" id="exGroupOpen">Runde einer Lerngruppe öffnen</button></div>
           <button class="wcard ex-guide" type="button" id="exGuide"><span class="ex-guide-ico" aria-hidden="true">${ico('bulb')}</span><span>So läuft die Prüfung ab – und was du sagst, wenn du etwas nicht weißt</span></button>
           ${last?`<div class="wcard ex-last"><span class="eyebrow">Letzte Simulation</span>
             <div class="ex-last-row">${examTermCount(last)>=EXAM_MIN_VERDICT?`<span class="ex-last-n"><span>${Math.round(last.score*100)}<small>%</small></span><em>gewusst</em></span>`:''}
@@ -107,7 +115,7 @@ const Exam = {
             ${examTrendHTML(S.exams)}</div>`:''}
         </aside>
       </div>`;
-    const sum=()=>{ const el=$('#exSum',v); if(el) el.innerHTML=this.sumHTML(); };
+    const sum=()=>{ const el=$('#exSum',v); if(el) el.innerHTML=this.sumHTML(); const sh=$('#exSumShort',v); if(sh) sh.textContent=this.sumShort(); };
     v.querySelectorAll('[data-min]').forEach(b=>b.addEventListener('click',()=>{ this.cfg.min=+b.dataset.min; v.querySelectorAll('[data-min]').forEach(x=>x.setAttribute('aria-pressed',x===b)); sum(); }));
     v.querySelectorAll('[role="radio"]').forEach(b=>b.addEventListener('click',()=>{
       const g=b.closest('[data-group]'), key=g.dataset.group;
@@ -137,12 +145,17 @@ const Exam = {
     return row('Modus', timed?'Auf Zeit':'Prüfung')
       + row('Dauer', timed?`${c.min} Min.`:`bis ${EXAM_MIN} Min.`)
       + row('Umfang', timed?'So viele wie möglich':`bis ${EXAM_CAP} Begriffe`)
-      + row('Begriffe', {real:'Alle Gebiete',classics:'Nur Kernthemen',weak:'Meine Schwachstellen'}[c.focus])
+      + row('Begriffe', EXAM_FOCUS_LBL[c.focus])
       + row('Einstieg', c.intro?'Ja':'Nein')
       + row('Gesprächsfluss'+helpTip('Gesprächsfluss'), c.flow?'An':'Aus')
       + row('Bewertung', c.examiner?'Lernpartner':'Selbst')
       + row('Hilfen'+helpTip('Hilfen'), [c.scaffold&&'Antwortgerüst'].filter(Boolean).join(' · ')||'Keine')
       + (c.intro && profileBait().length ? row('Einstieg-Begriffe', String(profileBait().length)) : '');
+  },
+  /* Kurzfassung für die Leiste unten (iPad hochkant): „Prüfung · bis 30 Min. · Alle Gebiete“ bzw. „Auf Zeit · 20 Min. · Nur Kernthemen“ */
+  sumShort(){
+    const c=this.cfg, timed=c.mode==='time';
+    return `${timed?'Auf Zeit':'Prüfung'} · ${timed?`${c.min} Min.`:`bis ${EXAM_MIN} Min.`} · ${EXAM_FOCUS_LBL[c.focus]}`;
   },
   /* Modus als zwei Kacheln (andere Form und Akzentfarbe als die Begriffsauswahl darunter: zwei getrennte Entscheidungen) */
   tile(src,icon,title,desc,sel){ return `<button type="button" class="tile" role="radio" aria-checked="${sel===src}" data-src="${src}"><span class="tile-ico" aria-hidden="true">${ico(icon)}</span><b>${title}</b><span class="tile-desc">${esc(desc)}</span><span class="tile-check" aria-hidden="true">${ico('check')}</span></button>`; },
@@ -193,6 +206,12 @@ const Exam = {
     return out;
   },
   startGroup(ids, o){ this.start({fixed:ids, mode:o.mode, min:o.min, examiner:o.examiner}); },
+  /* Im Lauf nicht gewusste Nachfragen eines Protokoll-Eintrags (Frage und Antwort), für das Sheet zum Begriff */
+  openFuHTML(t, x){
+    const open=(x.tiles||[]).slice(1).filter(([,ok])=>!ok).map(([p])=>examTile(t,p)).filter(Boolean);
+    if(!open.length) return '';
+    return `<section class="ex-open-fu"><span class="eyebrow">Offene Nachfrage</span>${open.map(qa=>`<div class="ex-open-q"><p class="ex-open-ask"><b>${esc(qa.q)}</b></p><p>${escAbbr(qa.a,new Set())}</p></div>`).join('')}</section>`;
+  },
   /* o.fixed: feste Begriffsfolge (Lerngruppe, U4) – ohne Gesprächsfluss und ohne Köder aus dem eigenen Einstieg */
   start(o={}){
     const fixed=Array.isArray(o.fixed) && o.fixed.length ? o.fixed.filter(id=>BY_ID[id]) : null;
@@ -429,11 +448,19 @@ const Exam = {
     if(!r.done){ if(r.pausedAt && r.step && r.step.t0) r.step.t0 += Date.now()-r.pausedAt; this.commitTerm(); }
     setSession(false);
     clearInterval(this.tick); this.tick=null; this.lock(false);
-    r.done=true; saveSession();
+    /* Auswertung und Speichern nur hier; Dauer und Score werden am run festgehalten, damit das Protokoll später ohne neue Zeit gezeichnet werden kann */
+    r.done=true; r.dur=Math.round(this.elapsed()); saveSession();
+    const items=r.items, n=items.length;
+    r.score = n ? items.reduce((a,x)=>a+(x.g-1),0)/(2*n) : 0;
+    if(n){ S.exams.push(Object.assign({ts:Date.now(), n, score:r.score, dur:r.dur, m:r.mode==='time'?'time':'exam', items:items.map(x=>[x.id,x.g,0])}, r.examiner?{by:'partner'}:{})); if(S.exams.length>30) S.exams=S.exams.slice(-30); save(); }
+    this.drawResult();
+  },
+  /* Protokoll zeichnen (reine Anzeige): schreibt weder in S.exams noch speichert es etwas; Dauer und Score kommen aus dem run */
+  drawResult(){
+    const r=this.run; if(!r) return;
+    setSession(false);
     const items=r.items, n=items.length, nF=items.reduce((a,x)=>a+(x.tiles?x.tiles.length-1:0),0);
-    const score = n ? items.reduce((a,x)=>a+(x.g-1),0)/(2*n) : 0;
-    const dur = Math.round(this.elapsed());
-    if(n){ S.exams.push(Object.assign({ts:Date.now(), n, score, dur, m:r.mode==='time'?'time':'exam', items:items.map(x=>[x.id,x.g,0])}, r.examiner?{by:'partner'}:{})); if(S.exams.length>30) S.exams=S.exams.slice(-30); save(); }
+    const score=r.score, dur=r.dur;
     const short = n>0 && n<EXAM_MIN_VERDICT;
     const verdict = !n ? 'Nichts beantwortet' : short ? `Zu kurz für eine Einschätzung – ab ${EXAM_MIN_VERDICT} Begriffen gibt es ein Urteil` : score>=.8 ? 'Sehr gut vorbereitet' : score>=.6 ? 'Gut – schließe noch einzelne Lücken' : score>=.4 ? 'Solide Basis, aber noch Übungsbedarf' : 'Da geht noch was – übe gezielt die Lücken';
     const byCat={}; items.forEach(x=>{ const c=BY_ID[x.id].c; (byCat[c] ||= {s:0,n:0}); byCat[c].s+=x.g-1; byCat[c].n+=2; });
@@ -451,24 +478,36 @@ const Exam = {
         <p class="hero-n${short?' dim':''}"><span class="today-n">${Math.round(score*100)}</span><span class="hero-unit">%</span></p>
         <p class="fine ex-res-note">Anteil der Begriffe, die du wusstest – „Nachfrage offen“ zählt halb.</p>
         <p class="verdict-t">${verdict}</p>
-        ${weakCats.length?`<p class="fine">Schwächer in: ${weakCats.map(esc).join(', ')}</p>`:''}
+        ${weakCats.length?`<p class="fine">${weakCats.length>3?'Am schwächsten in: ':'Schwächer in: '}${weakCats.slice(0,3).map(esc).join(', ')}</p>`:''}
         <ul class="ex-grades">${EXAM_GRADES.slice().reverse().map(([g,l,c])=>{ const k=items.filter(x=>x.g===g).length; return `<li class="${c}"><span class="pg ${c}">${l}</span><span class="ex-gbar" aria-hidden="true"><span style="width:${k/n*100}%"></span></span><b>${k}</b></li>`; }).join('')}</ul>
         ${examTrendHTML(S.exams)}
         <div class="ex-res-actions">${actions}</div></section></aside>`:''}
       ${n?`<section class="c-8 wcard ex-log" aria-labelledby="exLogLbl"><div class="wcard-head"><h2 id="exLogLbl">Gesprächsverlauf</h2>${items.some(x=>x.via)?'<p class="fine">↳ = Anschlussfrage zum vorherigen Begriff oder an deinen Einstieg</p>':''}</div>
         <p class="fine ex-pace-note">Die Zeit je Zeile ist deine Antwort auf den Begriff, ohne Nachfragen. Gut sind etwa 30–90 Sekunden – danach darf der Prüfer nachfragen.</p>
-        <ol class="protocol">${items.map(x=>{ const t=BY_ID[x.id]; const g=EXAM_GRADES[x.g-1];
+        <p class="fine ex-tap-note">Tippe auf einen Begriff, um die Antwort zu lesen.</p>
+        <ol class="protocol">${items.map((x,i)=>{ const t=BY_ID[x.id]; const g=EXAM_GRADES[x.g-1];
         const t0=x.tiles&&x.tiles[0], s0=t0 && Number.isFinite(t0[2]) ? t0[2] : x.secs, pace=examPaceNote(s0, !!(t0 ? t0[1] : x.g>1));
         const fu=(x.tiles||[]).slice(1).map(([p,ok,s])=>{ const qa=examTile(t,p); return qa?`<li class="${ok?'ok':'no'}"><span class="sr-only">${ok?'Gewusst':'Nicht gewusst'}: </span>${esc(qa.q)}${Number.isFinite(s)?` <span class="pfu-t">${fmt(s)}</span>`:''}</li>`:''; }).join('')
           + (x.biz?'<li class="ex-p-extra">Praxisbezug: „Und wie ist das in Ihrem Unternehmen?“ – ohne Wertung</li>':'');
         const via = x.via==='intro' ? `<span class="via-mark" aria-hidden="true">↳ </span><span class="sr-only">Anknüpfend an deinen Einstieg: </span>`
           : x.via&&BY_ID[x.via] ? `<span class="via-mark" aria-hidden="true">↳ </span><span class="sr-only">Anschlussfrage an ${esc(BY_ID[x.via].t)}: </span>` : '';
         const ptTitle = `Antwort auf den Begriff: ${durLabel(s0)}${x.secs>s0+1?` · mit Nachfragen: ${durLabel(x.secs)}`:''}`;
-        return `<li><span class="pg ${g[2]}">${g[1]}</span><span class="pq">${via}${x.fu?`<em>Nachfrage:</em> ${esc(x.fu)}`:termHTML(t)}</span><span class="pt" title="${esc(ptTitle)}"><span class="sr-only">Sprechdauer </span>${fmt(s0)}${pace?`<span class="ex-pace" data-pace="${pace}">${pace}</span>`:''}</span>${fu?`<ul class="pfu">${fu}</ul>`:''}</li>`; }).join('')}</ol></section>`
+        /* Begriff als Knopf: öffnet die Karte als Sheet (Index i zeigt auf diesen Eintrag, damit gleiche Begriffe eigene Nachfragen haben) */
+        const term=`<button type="button" class="link ex-card-btn" data-ex-card="${x.id}" data-ex-i="${i}">${termHTML(t)}</button>`;
+        return `<li><span class="pg ${g[2]}">${g[1]}</span><span class="pq">${via}${term}${x.fu?`<span class="ex-pq-fu"><em>Nachfrage:</em> ${esc(x.fu)}</span>`:''}</span><span class="pt" title="${esc(ptTitle)}"><span class="sr-only">Sprechdauer </span>${fmt(s0)}${pace?`<span class="ex-pace" data-pace="${pace}">${pace}</span>`:''}</span>${fu?`<ul class="pfu">${fu}</ul>`:''}</li>`; }).join('')}</ol></section>`
         :`<div class="c-12 row">${actions}</div>`}
       ${r.group?`<div class="c-12">${groupTalkHTML([...new Set(items.filter(x=>x.g<3).sort((a,b)=>a.g-b.g).map(x=>x.id))])}</div>`:''}
       </div>`;
     v.querySelectorAll('.grp-talk .link[data-id]').forEach(b=>b.addEventListener('click',()=>go('lernen',{focusId:b.dataset.id, focus:false})));
+    /* Protokoll-Begriff antippen: Karte als Sheet, zuerst die im Lauf offenen Nachfragen. Fokus bleibt am Knopf (closeSheet stellt ihn wieder her). */
+    v.querySelectorAll('[data-ex-card]').forEach(b=>b.addEventListener('click',()=>{
+      const x=items[+b.dataset.exI], t=BY_ID[b.dataset.exCard]; if(!t) return;
+      b.focus({preventScroll:true});
+      const body=h(`<div class="case-sheet">${this.openFuHTML(t,x)}${answerHTML(t)}</div>`);
+      /* Verweis im Sheet (data-goto) springt ins Lernen: Protokoll merken; der Listener sitzt am Sheet-Inhalt und läuft vor dem document-Handler */
+      body.addEventListener('click',e=>{ if(e.target.closest('[data-goto]') && this.run) this.run.back=true; });
+      openSheet(t.t, body, {size:'m'});
+    }));
     if(toPractice.length) $('#exPractice',v).addEventListener('click',()=>{ go('ueben'); Practice.start(shuffle(toPractice)); });
     $('#exAgain',v).addEventListener('click',()=>{ this.run=null; this.drawSetup(); });
     $('#title-pruefung',v).focus();

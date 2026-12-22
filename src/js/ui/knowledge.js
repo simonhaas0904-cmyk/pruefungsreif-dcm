@@ -38,7 +38,7 @@ function knPattern(keys){
 }
 const KN_RE_TEXT = new RegExp(knPattern(Object.keys(KN_KEY)),'g');                 /* auf Rohtext */
 const KN_ESC_KEY = Object.fromEntries(Object.entries(KN_KEY).map(([k,id])=>[esc(k),id]));
-const KN_RE_HTML = new RegExp(knPattern(Object.keys(KN_ESC_KEY)),'g');             /* auf esc()-Text */
+const KN_RE_HTML = new RegExp('(„?)'+knPattern(Object.keys(KN_ESC_KEY)),'g');      /* auf esc()-Text; optionales öffnendes „ wird mit verlinkt */
 function knKeyId(match, table){
   if(table[match]) return table[match];
   for(const suf of ['es','en','n','s','e']) if(match.endsWith(suf) && table[match.slice(0,-suf.length)]) return table[match.slice(0,-suf.length)];
@@ -88,10 +88,11 @@ function knLinkify(html, ctx){
   if(!ctx) return html;
   return html.split(/(<abbr[\s\S]*?<\/abbr>|<button[\s\S]*?<\/button>|<[^>]+>)/).map((seg,i)=>{
     if(i%2) return seg;
-    return seg.replace(KN_RE_HTML, (m)=>{
-      const id = knKeyId(m, KN_ESC_KEY);
+    return seg.replace(KN_RE_HTML, (m, q, key)=>{
+      const id = knKeyId(key, KN_ESC_KEY);
       if(!id || id===ctx.self || ctx.seen.has(id)) return m;
       ctx.seen.add(id);
+      /* Ein öffnendes „ steht im Knopf: Zeilenumbruch fällt nie zwischen „ und Verweis (ein Knopf selbst ist atomar) */
       return `<button type="button" class="kn-link" data-goto="${id}" aria-label="${esc(BY_ID[id].t)} im Lernen öffnen">${m}</button>`;
     });
   }).join('');
@@ -143,13 +144,13 @@ const KN_FIELD_CACHE = {};
 function knFieldsCached(t){
   const c = KN_FIELD_CACHE[t.id];
   if(c && c.src===t) return c.f;
-  const f = knFields(t).map(([k,raw,rank])=>({k, raw, rank, n:knFold(raw)}));
+  const f = knFields(t).map(([k,raw,rank])=>{ const n=knFold(raw); return {k, raw, rank, n, sq:knSquashed(n)}; });
   KN_FIELD_CACHE[t.id] = {src:t, f}; return f;
 }
 /* Kürzel aus Kartentiteln („Betriebsabrechnungsbogen (BAB)“ → bab), gefaltet */
 const KN_ACRO_SET = new Set(TERMS.flatMap(t=>knKeysOf(t)).filter(k=>KN_ACRO.test(k)).map(k=>knNorm(k)));
-/* Suchanfrage vorbereiten: Wörter + Alternativen (Kürzel ↔ Langform) */
-function knQuery(q){
+/* Suchanfrage vorbereiten (ohne Schreibweisen-Ausweichsuche): Wörter + Alternativen (Kürzel ↔ Langform) */
+function knQueryPlain(q){
   const nq = knNorm(q); if(!nq) return null;
   const words = nq.split(' ').filter(Boolean).map(w=>{
     const alts = [w];
@@ -163,6 +164,22 @@ function knQuery(q){
   /* bekannte Kürzel („bab“, „guv“) nur als ganzes Wort – sonst trifft „bab“ auch „Babyboomer“ */
   const exact = new Set(nq.split(' ').filter(w=>KN_ABBR.fw[w] || KN_ACRO_SET.has(w)));
   return {nq, words, whole, near, exact};
+}
+/* Schreibweisen-Ausweichsuche: greift NUR, wenn die normale Suche für keine einzige Karte etwas findet.
+   Stufe 1: Alltagswort durch Fachwort ersetzen (Schlüssel und Werte mit knNorm gefaltet), Stufe 2: Anfrage ohne Leerzeichen vergleichen */
+const KN_SYN = Object.fromEntries(Object.entries({
+  'breakeven':'break even', 'break even point':'break even', 'ecommerce':'e commerce', 'marketingmix':'marketing mix',
+  'mehrwertsteuer':'umsatzsteuer', 'mwst':'umsatzsteuer', 'rückgaberecht':'widerrufsrecht', 'kundenwert':'customer lifetime value',
+  'mitarbeitermotivation':'motivationstheorien', '5 forces':'five forces', 'click and collect':'click & collect'
+}).map(([k,v])=>[knNorm(k), knNorm(v)]));
+const KN_ANY = Q => TERMS.some(t=>knMatchPlain(t, Q));
+function knQuery(q){
+  const Q = knQueryPlain(q);
+  if(!Q || KN_ANY(Q)) return Q;
+  const S = KN_SYN[Q.nq] ? knQueryPlain(KN_SYN[Q.nq]) : null;
+  if(S && KN_ANY(S)) return S;
+  const sq = Q.nq.replace(/ /g,'');
+  return sq.length>=6 ? {...Q, sq} : Q;
 }
 /* Ganzes Wort (mit Beugungsendung) – Position oder -1 */
 const KN_W_RE = {};
@@ -182,6 +199,9 @@ function knGrade(hay, a, Q){
 /* Treffer einer Karte: null oder {rank, field, snip} */
 function knMatch(t, Q){
   if(!Q) return {rank:9};
+  return Q.sq ? knSqMatch(t, Q) : knMatchPlain(t, Q);
+}
+function knMatchPlain(t, Q){
   const F = knFieldsCached(t), all = F.map(f=>f.n.s).join(' | ');
   const hasAll = Q.words.every(alts=>alts.some(a=>knHas(all,a,Q)));
   const inWhole = s => Q.whole.some(k=>knAtWord(s,k)>=0);
@@ -207,6 +227,21 @@ function knMatch(t, Q){
     }
   }
   return {rank, score};
+}
+/* Ausweichsuche Stufe 2: Anfrage und Feldtext ohne Leerzeichen vergleichen (Bindestriche sind nach knFold schon Leerzeichen).
+   Titel → rank 1, übrige Felder → rank 3 mit „Treffer in …“; Markierung über die Positionen der Originalzeichen */
+function knSquashed(n){
+  const s=[], map=[]; for(let i=0;i<n.s.length;i++){ if(n.s[i]===' ') continue; s.push(n.s[i]); map.push(n.map[i]); }
+  return {s:s.join(''), map};
+}
+function knSqMatch(t, Q){
+  const F = knFieldsCached(t);
+  if(F[0].sq.s.indexOf(Q.sq)>=0) return {rank:1, score:0};
+  for(const f of F.slice(1)){
+    const at = f.sq.s.indexOf(Q.sq);
+    if(at>=0) return {rank:3, score:0, field:f.k, snip:knSnippet({raw:f.raw, n:f.sq}, at, Q.sq.length)};
+  }
+  return null;
 }
 /* Sortierung der Treffer: Rang, dann Güte (für views/learn.js und die Köder-Suche) */
 const knHitCmp = (x, y) => (x.rank-y.rank) || ((y.score||0)-(x.score||0));

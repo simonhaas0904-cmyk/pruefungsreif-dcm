@@ -29,7 +29,8 @@ const src = scripts.map(read).join('\n;\n');
 vm.runInContext(src + `
 ;globalThis.__ = { get S(){ return S; }, set S(v){ S = v; }, TERMS, BY_ID, CLASSICS, rate, level, effDue, examCap, EXAM_WINDOW,
   dailyPlan, dueIds, DUE_CAP, Practice, MINI_ROUND, scaffoldHTML, coreSafe, coreForecast, learnDays14, buildStudyPlanICS, backupDue, nextIntervalLabel, mergeState, defaultState, today, localISO, isFocusTerm,
-  exportCode: typeof exportCode==='function'?exportCode:null, importCode: typeof importCode==='function'?importCode:null };`, ctx, { filename: 'bundle.js' });
+  exportCode: typeof exportCode==='function'?exportCode:null, importCode: typeof importCode==='function'?importCode:null,
+  knQuery, knMatch, knHitCmp };`, ctx, { filename: 'bundle.js' });
 const A = ctx.__;
 
 let fails = 0, passes = 0;
@@ -331,6 +332,32 @@ ok(!coreNoKp.length, `alle Kernthemen haben Kernpunkte (fehlen: ${coreNoKp.map(t
   at('2026-10-26T00:00:30+01:00'); ok(L() === 0, 'nach Mitternacht am Prüfungstag: 0');
   A.S.settings.examDate = '2026-10-20'; ok(L() === -6 && A.dailyPlan().newCards === 15, 'Prüfungstag in der Vergangenheit: Tagesziel wie ohne Termin');
   vm.runInContext('Date = __RealDate', ctx); if (tz0 === undefined) delete process.env.TZ; else process.env.TZ = tz0; fresh(); }
+
+/* Suche: Schreibweisen (ui/knowledge.js knQuery/knMatch). Sortierung wie views/learn.js: Rang, dann Kernthema, dann Titel */
+{ const cmpT = vm.runInContext('deCompare', ctx);
+  const run = q => { const Q = A.knQuery(q), hits = {};
+    const list = A.TERMS.filter(t => { const h = A.knMatch(t, Q); if (h) hits[t.id] = h; return !!h; });
+    list.sort((a, b) => A.knHitCmp(hits[a.id], hits[b.id]) || (b.f ? 1 : 0) - (a.f ? 1 : 0) || cmpT(a.t, b.t));
+    return { n: list.length, top: list.slice(0, 3), hits }; };
+  const ids = q => run(q).top.map(t => t.id);
+  /* Ausweichsuche: die passende Karte unter den ersten drei */
+  [['breakeven', t => t.id === 'break-even-analyse'], ['break even point', t => t.id === 'break-even-analyse'],
+   ['ecommerce', t => /E-Commerce/.test(t.t)], ['marketingmix', t => t.id === '4p-des-marketings'],
+   ['supplychain', t => /^Supply Chain Management/.test(t.t)], ['5 forces', t => t.id === 'five-forces-porter-'],
+   ['mehrwertsteuer', t => t.id === 'umsatzsteuer-vorsteuer'], ['mwst', t => t.id === 'umsatzsteuer-vorsteuer'],
+   ['rückgaberecht', t => t.id === 'widerrufsrecht'], ['kundenwert', t => t.id === 'customer-lifetime-value'],
+   ['mitarbeitermotivation', t => /^Bedürfnis- und Motivationstheorien/.test(t.t)], ['click and collect', t => t.id === 'omnichannel-unified-commerce']]
+    .forEach(([q, pred]) => { const r = run(q); ok(r.top.some(pred), `Schreibweise „${q}“ findet die Karte unter den ersten drei (${r.top.map(t => t.t).join(' | ')})`); });
+  ok(run('dekungsbeitrag').n === 0, 'Tippfehler „dekungsbeitrag“ findet weiterhin nichts (Meintest du)');
+  /* Normale Treffer bleiben unverändert (Anzahl und erste Treffer) */
+  const same = (q, n, first) => { const r = run(q); ok(r.n === n && JSON.stringify(r.top.map(t => t.id)) === JSON.stringify(first), `„${q}“ unverändert: ${r.n} Treffer, erste ${r.top.map(t => t.id).join(', ')}`); };
+  same('ebit', 2, ['ebit', 'gewinn-und-verlustrechnung']);
+  same('abc analyse', 2, ['abc-analyse', 'sortimentspolitik']);
+  same('zins', 41, ['leitzins', 'ezb-leitzins-aktuell', 'interne-zinsfu-methode']);
+  /* Ausweichsuche Stufe 2 mit Textfeld: Markierung liegt auf den Originalzeichen („planmäßige Verteilung“ im Feld Kernaussage) */
+  { const r = run('planmäßigeverteilung'), h = r.hits['abschreibung'];
+    const mk = h && /<mark>([\s\S]*?)<\/mark>/.exec(h.snip);
+    ok(h && h.rank === 3 && h.field === 'kern' && mk && mk[1] === 'planmäßige Verteilung', `Zusammengezogene Suche: Markierung auf den Originalzeichen (${mk ? mk[1] : '–'})`); } }
 
 console.log(`${passes} Tests bestanden${fails ? ` · ${fails} fehlgeschlagen` : ''}`);
 process.exit(fails ? 1 : 0);

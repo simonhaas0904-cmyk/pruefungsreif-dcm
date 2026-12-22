@@ -5,17 +5,28 @@ function fmtDate(iso, withYear){ try{ const [y,m,d]=iso.split('-').map(Number); 
 const Start = {
   /* Ideen-Team 2 (#5): ein nächster Schritt statt mehrerer Banner. Höchstens eine Leiste (Fortsetzen hat Vorrang),
      Vorabend/Prüfungstag bleiben als eigene Karte, alles Weitere steht leise in einer einzigen Zeile. */
-  noticesHTML(left){
+  /* Fortsetzen-Leiste und deren Zustand: gemeinsam für noticesHTML (Leiste) und extrasHTML (Installation, Außerdem) */
+  resumeState(){
     const resumeP = Practice.queue.length && Practice.idx<Practice.queue.length, resumeE = Exam.active();
     const bar = resumeP ? `<button class="list-row resume-row sd-bar" type="button" id="resumePractice"><span class="lr-ico">${ico('practice')}</span><span class="lr-main"><b>Übungsrunde fortsetzen</b><span>Begriff ${Practice.idx+1} von ${Practice.queue.length}</span></span><span class="sd-bar-go" aria-hidden="true">Fortsetzen</span></button>`
       : resumeE ? `<button class="list-row resume-row sd-bar" type="button" id="resumeExam"><span class="lr-ico">${ico('exam')}</span><span class="lr-main"><b>Prüfungssimulation pausiert</b><span>Noch ${durLabel(Exam.remaining())} · fortsetzen</span></span><span class="sd-bar-go" aria-hidden="true">Fortsetzen</span></button>` : '';
+    return {resumeP, resumeE, bar};
+  },
+  /* Oben über der Tagesaufgabe: nur Fortsetzen-Leiste und Vorabend/Prüfungstag */
+  noticesHTML(left){
+    const {bar} = this.resumeState();
+    return bar + examDayHTML(left);
+  },
+  /* Unter der Tagesaufgabe (Ideen-Team 2 #5, verschoben): Installationskarte und „Außerdem“-Zeile */
+  extrasHTML(left){
+    const {resumeP, resumeE, bar} = this.resumeState();
     const extra=[];
     if(resumeP && resumeE) extra.push(`<button class="link" type="button" id="resumeExam">Pausierte Simulation fortsetzen</button>`);
     if(!profileFilled() && left!==0) extra.push(`<button class="link" type="button" id="pcGo" aria-haspopup="dialog">Mein Einstieg vorbereiten</button><span class="sd-more-why">&nbsp;– so stellst du dich zu Beginn der Prüfung vor</span>`);
     if(backupDue()) extra.push(`<button class="link" type="button" id="backupRow">Lernstand als Datei sichern</button>`);
     /* Installationshilfe (G5): nicht am Vorabend/Prüfungstag und nicht neben einer Fortsetzen-Leiste */
     const inst = !bar && !(left!==null && left>=0 && left<=1) && typeof installHintDue==='function' && installHintDue() ? installCardHTML() : '';
-    return bar + examDayHTML(left) + inst + (extra.length ? `<p class="sd-more-line"><span class="sd-more-lbl">Außerdem</span>${extra.map(x=>`<span class="sd-more-item">${x}</span>`).join('')}</p>` : '');
+    return inst + (extra.length ? `<p class="sd-more-line"><span class="sd-more-lbl">Außerdem</span>${extra.map(x=>`<span class="sd-more-item">${x}</span>`).join('')}</p>` : '');
   },
   render(){
     const v=this.view.el;
@@ -78,6 +89,7 @@ const Start = {
       </section>
       ${examCard}
       </div>
+      <div class="sd-notices sd-extras">${this.extrasHTML(left)}</div>
       <section class="wgrid stretch kpis sd-kpis" aria-label="Kennzahlen"${left===0?' hidden':''}>
         <div class="wcard kpi c-4"><span class="eyebrow">Begriffe sicher</span><p class="kpi-n">${all.sicher}<small> / ${TERMS.length}</small></p>${stackBar(all, TERMS.length, true)}<p class="fine">${Math.round(all.sicher/TERMS.length*100)} % aller Begriffe</p></div>
         <div class="wcard kpi c-4"><span class="eyebrow">Kernthemen sicher${helpTip('Kernthema')}</span><p class="kpi-n">${cs}<small> / ${CLASSICS.length}</small></p>${stackBar(counts(CLASSICS), CLASSICS.length, true)}${fc?`<p class="fine forecast">${esc(fc)}</p>`:`<p class="fine">${Math.round(cs/CLASSICS.length*100)} % der Kernthemen</p>`}</div>
